@@ -36,13 +36,28 @@ public class URLPath implements Path
     private final static String HEAD = "HEAD";
     private final static String GET = "GET";
 
+    /** Maximum time in milliseconds to wait for a connection. */
+    private final static int CONNECT_TIMEOUT = 30000;
+    /** Maximum time in milliseconds to wait for more data. */
+    private final static int READ_TIMEOUT = 60000;
+
     private final URL m_url;
+    private final int m_readTimeout;
 
     private long m_length;
 
     public URLPath (URL url)
     {
+        this (url, READ_TIMEOUT);
+    }
+
+    /**
+     * For testing with a shorter read timeout.
+     */
+    URLPath (URL url, int readTimeout)
+    {
         m_url = url;
+        m_readTimeout = readTimeout;
         m_length = -1;
     }
 
@@ -59,6 +74,8 @@ public class URLPath implements Path
         // The default Accept header of Java 8 contains an invalid media type
         // ("*"), which some servers reject with 403.
         conn.setRequestProperty ("Accept", "*/*");
+        conn.setConnectTimeout (CONNECT_TIMEOUT);
+        conn.setReadTimeout (m_readTimeout);
         conn.connect ();
         return conn;
     }
