@@ -65,7 +65,9 @@ public class FilePathTest
         Assert.assertTrue (path.exists ());
         Assert.assertFalse (path.isFile ());
 
-        path = path.getRelativePath (File.separator + "tmp");
-        Assert.assertEquals (File.separator + "tmp", path.getCanonicalPath ());
+        // /tmp can be a symbolic link (e.g. to /private/tmp on macOS)
+        File tmp = new File (File.separator + "tmp");
+        path = path.getRelativePath (tmp.getPath ());
+        Assert.assertEquals (tmp.getCanonicalPath (), path.getCanonicalPath ());
     }
 }
