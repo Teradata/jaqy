@@ -34,6 +34,8 @@ import com.teradata.jaqy.interfaces.Path;
 public class URLPath implements Path
 {
     private final static String HEAD = "HEAD";
+    private final static String GET = "GET";
+
     private final URL m_url;
 
     private long m_length;
@@ -54,6 +56,9 @@ public class URLPath implements Path
         HttpURLConnection conn = null;
         conn = (HttpURLConnection) m_url.openConnection ();
         conn.setRequestMethod (method);
+        // The default Accept header of Java 8 contains an invalid media type
+        // ("*"), which some servers reject with 403.
+        conn.setRequestProperty ("Accept", "*/*");
         conn.connect ();
         return conn;
     }
@@ -185,7 +190,7 @@ public class URLPath implements Path
     @Override
     public InputStream getInputStream () throws IOException
     {
-        return m_url.openStream ();
+        return getConnection (GET).getInputStream ();
     }
 
     @Override
