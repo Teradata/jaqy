@@ -20,6 +20,8 @@ jobs:
     env:
       # The expected test results depend on this time zone.
       TZ: America/Los_Angeles
+      # Code coverage is only reported from the copy in coconut2015/jaqy.
+      COVERAGE: ${{ github.repository == 'coconut2015/jaqy' && github.ref == 'refs/heads/master' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -59,10 +61,23 @@ jobs:
           wait_for azurite azurite_ready
 
       - name: Build and run unit tests
-        run: mvn -B -ntp clean package
+        run: mvn -B -ntp clean ${{ env.COVERAGE == 'true' && 'clover:setup' || '' }} package
 
       - name: Run command line tests
         run: tests/bin/testall.sh -c
+
+      - name: Create coverage report
+        if: env.COVERAGE == 'true'
+        run: mvn -B -ntp clover:aggregate clover:clover
+
+      - name: Upload coverage report
+        if: env.COVERAGE == 'true'
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: target/site/clover/clover.xml
+          disable_search: true
+          fail_ci_if_error: true
 
       - name: Show service logs
         if: failure()
