@@ -1,0 +1,44 @@
+name: Copy master to coconut2015/jaqy
+
+# Code coverage is reported from coconut2015/jaqy, so it needs a copy of the
+# master branch.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-master
+
+jobs:
+  mirror:
+    # The copy contains this file as well, but must not run it.
+    if: github.repository == 'Teradata/jaqy'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push master
+        env:
+          # Deploy key with write access to coconut2015/jaqy only
+          MIRROR_DEPLOY_KEY: ${{ secrets.MIRROR_DEPLOY_KEY }}
+          # From https://api.github.com/meta
+          GITHUB_HOST_KEY: github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+        run: |
+          umask 077
+          dir=$(mktemp -d)
+          trap 'rm -rf "$dir"' EXIT
+          printf '%s\n' "$MIRROR_DEPLOY_KEY" > "$dir/key"
+          printf '%s\n' "$GITHUB_HOST_KEY" > "$dir/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $dir/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$dir/known_hosts"
+          # No force: fail if the copy has commits that are not in master.
+          git push git@github.com:coconut2015/jaqy.git HEAD:refs/heads/master
