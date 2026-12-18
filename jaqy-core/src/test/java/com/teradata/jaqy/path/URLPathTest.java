@@ -15,13 +15,19 @@
  */
 package com.teradata.jaqy.path;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.net.URL;
 
 import org.junit.Assert;
 import org.junit.Test;
 
+import com.sun.net.httpserver.HttpServer;
 import com.teradata.jaqy.interfaces.Path;
+import com.teradata.jaqy.utils.FileUtils;
 
 /**
  * @author  Heng Yuan
@@ -95,4 +101,47 @@ public class URLPathTest
         URLPath relPath3 = (URLPath) relPath2.getRelativePath ("jaqy");
         Assert.assertEquals (new URL (relink3), relPath3.getURL ());
 }
+
+    /**
+     * Some servers respond with 403 to the default Accept header of Java 8.
+     */
+    @Test
+    public void testAcceptHeader () throws Exception
+    {
+        byte[] data = "a,b,c".getBytes ("UTF-8");
+        HttpServer server = HttpServer.create (new InetSocketAddress (InetAddress.getLoopbackAddress (), 0), 0);
+        server.createContext ("/", exchange -> {
+            boolean head = "HEAD".equals (exchange.getRequestMethod ());
+            if (!"*/*".equals (exchange.getRequestHeaders ().getFirst ("Accept")))
+            {
+                exchange.sendResponseHeaders (403, -1);
+            }
+            else if (head)
+            {
+                exchange.getResponseHeaders ().set ("Content-Length", String.valueOf (data.length));
+                exchange.sendResponseHeaders (200, -1);
+            }
+            else
+            {
+                exchange.sendResponseHeaders (200, data.length);
+                exchange.getResponseBody ().write (data);
+            }
+            exchange.close ();
+        });
+        server.start ();
+        try
+        {
+            URLPath path = new URLPath (new URL ("http", server.getAddress ().getAddress ().getHostAddress (), server.getAddress ().getPort (), "/test.csv"));
+            try (InputStream is = path.getInputStream ())
+            {
+                Assert.assertEquals (0, FileUtils.compare (new ByteArrayInputStream (data), is));
+            }
+            Assert.assertTrue (path.exists ());
+            Assert.assertEquals (data.length, path.length ());
+        }
+        finally
+        {
+            server.stop (0);
+        }
+    }
 }
