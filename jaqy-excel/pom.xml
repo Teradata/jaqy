@@ -40,12 +40,12 @@
 		<dependency>
 			<groupId>org.dhatim</groupId>
 			<artifactId>fastexcel</artifactId>
-			<version>0.12.11</version>
+			<version>0.20.4</version>
 		</dependency>
 		<dependency>
 			<groupId>org.dhatim</groupId>
 			<artifactId>fastexcel-reader</artifactId>
-			<version>0.12.11</version>
+			<version>0.20.4</version>
 		</dependency>
 		<dependency>
 			<groupId>junit</groupId>
@@ -60,7 +60,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.5.1</version>
+				<version>3.16.0</version>
 				<configuration>
 					<source>1.8</source>
 					<target>1.8</target>

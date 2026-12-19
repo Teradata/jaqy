@@ -139,7 +139,9 @@ class ExcelExporter implements JaqyExporter
                 else if (obj instanceof Date)
                 {
                     headerTypes[i] = Types.TIMESTAMP;
-                    ws.value (row, col, (Date)obj);
+                    // java.sql.Date and java.sql.Time do not support toInstant (),
+                    // which is used by fastexcel.
+                    ws.value (row, col, new Date (((Date)obj).getTime ()));
                 }
                 else if (obj instanceof LocalDate)
                 {
