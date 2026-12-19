@@ -18,8 +18,7 @@ package com.teradata.jaqy.azure;
 import org.junit.Assert;
 import org.junit.Test;
 
-import com.microsoft.azure.storage.blob.CloudBlobClient;
-import com.microsoft.azure.storage.blob.CloudBlobContainer;
+import com.azure.storage.blob.BlobContainerClient;
 import com.teradata.jaqy.Globals;
 import com.teradata.jaqy.JaqyInterpreter;
 
@@ -74,14 +73,14 @@ public class AzureUtilsTest
         AzureUtils.setKey ("Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==", interpreter);
         AzureUtils.setEndPoint ("http://127.0.0.1:10000/devstoreaccount1", interpreter);
 
-        CloudBlobClient client = AzureUtils.getBlobClient (interpreter, "devstoreaccount1");
-        CloudBlobContainer container = client.getContainerReference ("testcontainer");
+        WasbClient client = AzureUtils.getBlobClient (interpreter, "devstoreaccount1");
+        BlobContainerClient container = client.client.getBlobContainerClient ("testcontainer");
         if (!container.exists ())
         {
             container.create ();
         }
 
-        CloudBlobClient client2 = AzureUtils.getBlobClient (interpreter, "devstoreaccount1");
+        WasbClient client2 = AzureUtils.getBlobClient (interpreter, "devstoreaccount1");
         Assert.assertSame (client2, client);
         client2 = AzureUtils.getBlobClient (interpreter, null);
         Assert.assertSame (client2, client);

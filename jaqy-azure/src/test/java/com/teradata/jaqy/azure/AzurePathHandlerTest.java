@@ -20,8 +20,7 @@ import java.io.*;
 import org.junit.Assert;
 import org.junit.Test;
 
-import com.microsoft.azure.storage.blob.CloudBlobClient;
-import com.microsoft.azure.storage.blob.CloudBlobContainer;
+import com.azure.storage.blob.BlobContainerClient;
 import com.teradata.jaqy.Globals;
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.interfaces.Path;
@@ -62,8 +61,8 @@ public class AzurePathHandlerTest
         AzureUtils.setKey ("Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==", interpreter);
         AzureUtils.setEndPoint ("http://127.0.0.1:10000/devstoreaccount1", interpreter);
 
-        CloudBlobClient client = AzureUtils.getBlobClient (interpreter, "devstoreaccount1");
-        CloudBlobContainer container = client.getContainerReference ("testcontainer");
+        WasbClient client = AzureUtils.getBlobClient (interpreter, "devstoreaccount1");
+        BlobContainerClient container = client.client.getBlobContainerClient ("testcontainer");
         container.create ();
 
         Path path = handler.getPath ("wasb://testcontainer@/abc/test.txt", interpreter);

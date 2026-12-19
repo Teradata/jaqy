@@ -24,8 +24,7 @@ services:
     ports:
       - "1433:1433"
   azurite:
-    image: arafato/azurite:2.6.5
+    image: mcr.microsoft.com/azure-storage/azurite:3.38.0
+    command: azurite-blob --blobHost 0.0.0.0
     ports:
       - 10000:10000
-    environment:
-      executable: blob

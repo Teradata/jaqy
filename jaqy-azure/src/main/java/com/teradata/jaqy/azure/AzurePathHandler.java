@@ -17,7 +17,7 @@ package com.teradata.jaqy.azure;
 
 import java.io.IOException;
 
-import com.microsoft.azure.storage.blob.CloudBlobContainer;
+import com.azure.storage.blob.BlobContainerClient;
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.interfaces.Path;
 import com.teradata.jaqy.interfaces.PathHandler;
@@ -35,7 +35,7 @@ class AzurePathHandler implements PathHandler
         if ("wasb".equals (info.protocol) ||
             "wasbs".equals (info.protocol))
         {
-            CloudBlobContainer container = AzureUtils.getContainer (info.account, info.container, interpreter);
+            BlobContainerClient container = AzureUtils.getContainer (info.account, info.container, interpreter);
             try
             {
                 if (!container.exists ())
@@ -49,9 +49,10 @@ class AzurePathHandler implements PathHandler
             }
             catch (Exception ex)
             {
-                throw new IOException (ex.getMessage (), ex);
+                throw AzureUtils.getException (ex);
             }
-            return new WasbPath (container, info.file, interpreter);
+            String account = AzureUtils.getBlobClient (interpreter, info.account).account;
+            return new WasbPath (container, account, info.file, interpreter);
         }
         throw new IOException ("Invalid Azure path: " + path);
     }
