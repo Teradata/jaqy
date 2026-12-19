@@ -1,3 +1,5 @@
+# The health checks use TCP, since the databases only listen on a local socket
+# while they are being initialized.
 services:
   mysql:
     image: mysql:9.7.4
@@ -6,6 +8,10 @@ services:
       - MYSQL_DATABASE=vagrant
     ports:
       - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      start_period: 3m
+      start_interval: 1s
   postgres:
     image: postgres:19.0-alpine
     environment:
@@ -15,6 +21,10 @@ services:
       - PGTZ=GMT+2
     ports:
       - "5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1"]
+      start_period: 3m
+      start_interval: 1s
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2025-CU11-GDR1-ubuntu-24.04
     environment:
@@ -22,8 +32,16 @@ services:
       - SA_PASSWORD=yourStrong(!)Password
     ports:
       - "1433:1433"
+    healthcheck:
+      test: ["CMD-SHELL", '/opt/mssql-tools18/bin/sqlcmd -C -b -S 127.0.0.1 -U sa -P "$$SA_PASSWORD" -Q "SELECT 1"']
+      start_period: 3m
+      start_interval: 1s
   azurite:
     image: mcr.microsoft.com/azure-storage/azurite:3.38.0
     command: azurite-blob --blobHost 0.0.0.0
     ports:
       - 10000:10000
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(10000, '127.0.0.1').on('connect', () => process.exit(0)).on('error', () => process.exit(1))"]
+      start_period: 3m
+      start_interval: 1s

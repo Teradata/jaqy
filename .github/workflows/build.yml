@@ -37,28 +37,7 @@ jobs:
         run: command -v hexdump || (sudo apt-get update && sudo apt-get install -y bsdextrautils)
 
       - name: Start MySQL, PostgreSQL, SQL Server and Azurite
-        run: docker compose up -d --quiet-pull
-
-      - name: Wait for the services
-        timeout-minutes: 3
-        run: |
-          wait_for () {
-            echo "Waiting for $1"
-            shift
-            until "$@" > /dev/null 2>&1; do sleep 2; done
-          }
-          sqlserver_ready () {
-            docker compose logs sqlserver | grep 'SQL Server is now ready for client connections' > /dev/null
-          }
-          azurite_ready () {
-            (: < /dev/tcp/127.0.0.1/10000)
-          }
-          # Use TCP, since the databases only listen on a local socket while
-          # they are being initialized.
-          wait_for mysql docker compose exec -T mysql mysqladmin ping -h 127.0.0.1
-          wait_for postgres docker compose exec -T postgres pg_isready -h 127.0.0.1
-          wait_for sqlserver sqlserver_ready
-          wait_for azurite azurite_ready
+        run: docker compose up -d --quiet-pull --wait --wait-timeout 180
 
       - name: Build and run unit tests
         run: mvn -B -ntp clean ${{ env.COVERAGE == 'true' && 'clover:setup' || '' }} package

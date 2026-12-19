@@ -44,22 +44,32 @@ There are severals jars built.
 Testing Environment
 -------------------
 
-For the unit tests, use `docker-compose <https://docs.docker.com/compose/>`__
-in the jaqy/ directory to start up a testing docker environment.
-
-.. code-block::	bash
-
-	docker-compose up -d
-
-Once the testing environment is set up, just run the following maven command
-to execute the unit tests.
+The tests use the servers in docker-compose.yml, which need
+`Docker <https://docs.docker.com/get-started/get-docker/>`__ to be running.
+The servers are started before the tests, and stopped after them.
 
 .. code-block::	bash
 
 	# run junit tests then build the package
-	mvn clean package
+	./make.sh test
 	# run standalone CLI tests
-	tests/bin/testall.sh
+	./make.sh clitest
+
+To run any other command with the servers, use tests/bin/withservers.sh.  For
+example,
+
+.. code-block::	bash
+
+	tests/bin/withservers.sh mvn clean package
+
+If the servers are already running, they are left running.  To keep them
+running between the tests, start them first.
+
+.. code-block::	bash
+
+	docker compose up -d --wait
+	# when finished
+	docker compose stop
 
 Building the Documentation
 --------------------------

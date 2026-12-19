@@ -7,13 +7,10 @@ if [ -z "$BUILD" ]; then
 fi
 
 #
-# For test, coverage, clitests, need to spin up docker
+# test, clitest and coverage need the servers in docker-compose.yml .
+# withservers.sh starts them, and stops them after the tests.
 #
-# docker-compose up -d --build
-#
-# after the test, it can be shutdown with
-# docker-compose rm -s
-#
+WITHSERVERS=tests/bin/withservers.sh
 
 case "$BUILD" in
 	doc|docs)
@@ -26,15 +23,15 @@ case "$BUILD" in
 		mvn clean package -Dmaven.test.skip=true && cp jaqy-avro/target/jaqy-avro*.jar jaqy-s3/target/jaqy-s3*.jar jaqy-azure/target/jaqy-azure*.jar dist
 		;;
 	test)
-		mvn clean package
+		$WITHSERVERS mvn clean package
 		;;
 	clitest)
 		# Jaqy based tests
 		#
 		# Need to run after ./make.sh pkg build all the jars
-		tests/bin/testall.sh
+		$WITHSERVERS tests/bin/testall.sh
 		;;
 	coverage)
-		mvn clean clover:setup package && tests/bin/testall.sh -c && mvn clover:aggregate clover:clover && rm -rf coverage && mv target/site/clover coverage
+		$WITHSERVERS bash -c 'mvn clean clover:setup package && tests/bin/testall.sh -c' && mvn clover:aggregate clover:clover && rm -rf coverage && mv target/site/clover coverage
 		;;
 esac
