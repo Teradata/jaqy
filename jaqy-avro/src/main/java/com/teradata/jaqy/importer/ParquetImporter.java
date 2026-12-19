@@ -18,6 +18,7 @@ package com.teradata.jaqy.importer;
 import java.io.IOException;
 import java.util.Collection;
 
+import org.apache.avro.generic.GenericData;
 import org.apache.avro.generic.GenericRecord;
 import org.apache.parquet.avro.AvroParquetReader;
 import org.apache.parquet.hadoop.ParquetReader;
@@ -32,6 +33,7 @@ import com.teradata.jaqy.path.FilePath;
 import com.teradata.jaqy.schema.ParameterInfo;
 import com.teradata.jaqy.schema.SchemaInfo;
 import com.teradata.jaqy.utils.AvroUtils;
+import com.teradata.jaqy.utils.JaqyParquetCodecFactory;
 import com.teradata.jaqy.utils.JaqyParquetInputFile;
 import com.teradata.jaqy.utils.JaqyParquetIterator;
 
@@ -43,7 +45,6 @@ class ParquetImporter implements JaqyImporter
     private final Path m_file;
     private final JaqyConnection m_conn;
     private ParquetReader<GenericRecord> m_reader;
-    private boolean m_end;
     private GenericRecord m_record;
     private String[] m_exps;
 
@@ -60,7 +61,10 @@ class ParquetImporter implements JaqyImporter
         {
             throw new IOException (getName () + " only supports file path.");
         }
-        m_reader = AvroParquetReader.genericRecordReader (new JaqyParquetInputFile ((FilePath)file));
+        m_reader = AvroParquetReader.<GenericRecord>builder (new JaqyParquetInputFile ((FilePath)file))
+                .withDataModel (GenericData.get ())
+                .withCodecFactory (new JaqyParquetCodecFactory ())
+                .build ();
     }
 
     @Override
@@ -93,19 +97,8 @@ class ParquetImporter implements JaqyImporter
     @Override
     public boolean next () throws Exception
     {
-        if (m_end)
-            return false;
-        try
-        {
-            m_record = m_reader.read ();
-            return m_record != null;
-        }
-        catch (Exception ex)
-        {
-        }
-        m_end = true;
-        m_reader.close ();
-        return false;
+        m_record = m_reader.read ();
+        return m_record != null;
     }
 
     @Override

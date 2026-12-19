@@ -1,0 +1,268 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- test the compression codecs
+--------------------------------------------------------------------------
+.run ../common/derby_setup.sql
+-- Running script: ../common/derby_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open derby:memory:pqCodecDB;create=true
+-- 0/2 - 0 ----------------------------------------------------------------
+
+CREATE TABLE Src (a INTEGER, b VARCHAR(200), c DOUBLE);
+-- success. update count = 0
+-- 1/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src VALUES (1, 'the quick brown fox the quick brown fox the quick brown fox', 1.5);
+-- success. update count = 1
+-- 2/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src VALUES (2, NULL, -2.5);
+-- success. update count = 1
+-- 3/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src VALUES (3, '', NULL);
+-- success. update count = 1
+-- 4/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src SELECT a + 3, b, c FROM Src;
+-- success. update count = 3
+-- 5/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src SELECT a + 6, b, c FROM Src;
+-- success. update count = 6
+-- 6/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src SELECT a + 12, b, c FROM Src;
+-- success. update count = 12
+-- 7/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src SELECT a + 24, b, c FROM Src;
+-- success. update count = 24
+-- 8/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src SELECT a + 48, b, c FROM Src;
+-- success. update count = 48
+-- 9/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src SELECT a + 96, b, c FROM Src;
+-- success. update count = 96
+-- 10/2 - 0 ---------------------------------------------------------------
+CREATE TABLE Dst (a INTEGER, b VARCHAR(200), c DOUBLE);
+-- success. update count = 0
+-- 11/2 - 0 ---------------------------------------------------------------
+
+.export pq -c snappy c.parquet
+-- 11/3 - 0 ---------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- activity count = 192
+-- 12/3 - 0 ---------------------------------------------------------------
+DELETE FROM Dst;
+-- success. update count = 0
+-- 13/3 - 0 ---------------------------------------------------------------
+.import pq c.parquet
+-- 13/4 - 0 ---------------------------------------------------------------
+INSERT INTO Dst VALUES ({{A}}, {{B}}, {{C}});
+-- success. update count = 1
+-- 14/4 - 0 ---------------------------------------------------------------
+SELECT count(*) AS cnt, sum(a) AS total FROM Dst;
+-- success --
+CNT TOTAL
+--- -----
+192 18528
+-- activity count = 1
+-- 15/4 - 0 ---------------------------------------------------------------
+SELECT count(*) AS missing FROM (SELECT * FROM Src EXCEPT SELECT * FROM Dst) x;
+-- success --
+MISSING
+-------
+      0
+-- activity count = 1
+-- 16/4 - 0 ---------------------------------------------------------------
+
+.export pq -c gzip c.parquet
+-- 16/5 - 0 ---------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- activity count = 192
+-- 17/5 - 0 ---------------------------------------------------------------
+DELETE FROM Dst;
+-- success. update count = 192
+-- 18/5 - 0 ---------------------------------------------------------------
+.import pq c.parquet
+-- 18/6 - 0 ---------------------------------------------------------------
+INSERT INTO Dst VALUES ({{A}}, {{B}}, {{C}});
+-- success. update count = 1
+-- 19/6 - 0 ---------------------------------------------------------------
+SELECT count(*) AS cnt, sum(a) AS total FROM Dst;
+-- success --
+CNT TOTAL
+--- -----
+192 18528
+-- activity count = 1
+-- 20/6 - 0 ---------------------------------------------------------------
+SELECT count(*) AS missing FROM (SELECT * FROM Src EXCEPT SELECT * FROM Dst) x;
+-- success --
+MISSING
+-------
+      0
+-- activity count = 1
+-- 21/6 - 0 ---------------------------------------------------------------
+
+.export pq -c zstd c.parquet
+-- 21/7 - 0 ---------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- activity count = 192
+-- 22/7 - 0 ---------------------------------------------------------------
+DELETE FROM Dst;
+-- success. update count = 192
+-- 23/7 - 0 ---------------------------------------------------------------
+.import pq c.parquet
+-- 23/8 - 0 ---------------------------------------------------------------
+INSERT INTO Dst VALUES ({{A}}, {{B}}, {{C}});
+-- success. update count = 1
+-- 24/8 - 0 ---------------------------------------------------------------
+SELECT count(*) AS cnt, sum(a) AS total FROM Dst;
+-- success --
+CNT TOTAL
+--- -----
+192 18528
+-- activity count = 1
+-- 25/8 - 0 ---------------------------------------------------------------
+SELECT count(*) AS missing FROM (SELECT * FROM Src EXCEPT SELECT * FROM Dst) x;
+-- success --
+MISSING
+-------
+      0
+-- activity count = 1
+-- 26/8 - 0 ---------------------------------------------------------------
+
+.export pq -c lz4 c.parquet
+-- 26/9 - 0 ---------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- activity count = 192
+-- 27/9 - 0 ---------------------------------------------------------------
+DELETE FROM Dst;
+-- success. update count = 192
+-- 28/9 - 0 ---------------------------------------------------------------
+.import pq c.parquet
+-- 28/10 - 0 --------------------------------------------------------------
+INSERT INTO Dst VALUES ({{A}}, {{B}}, {{C}});
+-- success. update count = 1
+-- 29/10 - 0 --------------------------------------------------------------
+SELECT count(*) AS cnt, sum(a) AS total FROM Dst;
+-- success --
+CNT TOTAL
+--- -----
+192 18528
+-- activity count = 1
+-- 30/10 - 0 --------------------------------------------------------------
+SELECT count(*) AS missing FROM (SELECT * FROM Src EXCEPT SELECT * FROM Dst) x;
+-- success --
+MISSING
+-------
+      0
+-- activity count = 1
+-- 31/10 - 0 --------------------------------------------------------------
+
+.export pq -c lz4_raw c.parquet
+-- 31/11 - 0 --------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- activity count = 192
+-- 32/11 - 0 --------------------------------------------------------------
+DELETE FROM Dst;
+-- success. update count = 192
+-- 33/11 - 0 --------------------------------------------------------------
+.import pq c.parquet
+-- 33/12 - 0 --------------------------------------------------------------
+INSERT INTO Dst VALUES ({{A}}, {{B}}, {{C}});
+-- success. update count = 1
+-- 34/12 - 0 --------------------------------------------------------------
+SELECT count(*) AS cnt, sum(a) AS total FROM Dst;
+-- success --
+CNT TOTAL
+--- -----
+192 18528
+-- activity count = 1
+-- 35/12 - 0 --------------------------------------------------------------
+SELECT count(*) AS missing FROM (SELECT * FROM Src EXCEPT SELECT * FROM Dst) x;
+-- success --
+MISSING
+-------
+      0
+-- activity count = 1
+-- 36/12 - 0 --------------------------------------------------------------
+
+.export pq -c lzo c.parquet
+-- 36/13 - 0 --------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- activity count = 192
+-- 37/13 - 0 --------------------------------------------------------------
+DELETE FROM Dst;
+-- success. update count = 192
+-- 38/13 - 0 --------------------------------------------------------------
+.import pq c.parquet
+-- 38/14 - 0 --------------------------------------------------------------
+INSERT INTO Dst VALUES ({{A}}, {{B}}, {{C}});
+-- success. update count = 1
+-- 39/14 - 0 --------------------------------------------------------------
+SELECT count(*) AS cnt, sum(a) AS total FROM Dst;
+-- success --
+CNT TOTAL
+--- -----
+192 18528
+-- activity count = 1
+-- 40/14 - 0 --------------------------------------------------------------
+SELECT count(*) AS missing FROM (SELECT * FROM Src EXCEPT SELECT * FROM Dst) x;
+-- success --
+MISSING
+-------
+      0
+-- activity count = 1
+-- 41/14 - 0 --------------------------------------------------------------
+
+-- cannot be exported
+.export pq -c brotli c.parquet
+-- 41/15 - 0 --------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- error: Exporting with brotli compression is not supported.
+-- 42/15 - 0 --------------------------------------------------------------
+
+-- written by another program
+DELETE FROM Dst;
+-- success. update count = 192
+-- 43/15 - 0 --------------------------------------------------------------
+.import pq data/file2.parquet.br
+-- 43/16 - 0 --------------------------------------------------------------
+INSERT INTO Dst VALUES ({{a}}, {{b}}, {{c}});
+-- success. update count = 1
+-- 44/16 - 0 --------------------------------------------------------------
+SELECT * FROM Dst ORDER BY a;
+-- success --
+A B                                                                                                                                               C
+- -------------------------------------------------------------------------------------------------------------------------------------------- ----
+1 brotli brotli brotli brotli brotli brotli brotli brotli brotli brotli brotli brotli brotli brotli brotli brotli brotli brotli brotli brotli   1.5
+2 ?                                                                                                                                            -2.5
+3                                                                                                                                                 ?
+-- activity count = 3
+-- 45/16 - 0 --------------------------------------------------------------
+
+-- a damaged file has to be reported
+.export pq -c snappy c.parquet
+-- 45/17 - 0 --------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- activity count = 192
+-- 46/17 - 0 --------------------------------------------------------------
+.os dd if=/dev/zero of=c.parquet bs=1 seek=40 count=100 conv=notrunc 2> /dev/null
+-- 46/18 - 0 --------------------------------------------------------------
+DELETE FROM Dst;
+-- success. update count = 3
+-- 47/18 - 0 --------------------------------------------------------------
+.import pq c.parquet
+-- 47/19 - 0 --------------------------------------------------------------
+INSERT INTO Dst VALUES ({{A}}, {{B}}, {{C}});
+-- error: Can not read value at 0 in block -1 in file ./c.parquet
+-- 48/19 - 0 --------------------------------------------------------------
+
+.os rm -f c.parquet
+-- 48/20 - 0 --------------------------------------------------------------
+.close
+-- 48/21 - 0 --------------------------------------------------------------

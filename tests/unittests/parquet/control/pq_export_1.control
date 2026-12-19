@@ -80,7 +80,7 @@ SELECT * FROM MyTable ORDER BY a;
 -- 12/10 - 0 --------------------------------------------------------------
 SELECT * FROM MyTable ORDER BY a;
 -- success --
--- error: Class com.hadoop.compression.lzo.LzoCodec was not found
+-- activity count = 7
 -- 13/10 - 0 --------------------------------------------------------------
 .export pq -c brotli file6.parquet
 -- 13/11 - 0 --------------------------------------------------------------
@@ -88,7 +88,7 @@ SELECT * FROM MyTable ORDER BY a;
 -- 13/12 - 0 --------------------------------------------------------------
 SELECT * FROM MyTable ORDER BY a;
 -- success --
--- error: net/jpountz/lz4/LZ4Factory
+-- activity count = 7
 -- 14/12 - 0 --------------------------------------------------------------
 .export pq -c zstd file8.parquet
 -- 14/13 - 0 --------------------------------------------------------------

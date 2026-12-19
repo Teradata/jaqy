@@ -16,15 +16,19 @@
 package com.teradata.jaqy.exporter;
 
 import java.io.IOException;
+import java.util.Collections;
 
 import org.apache.avro.Schema;
 import org.apache.avro.generic.GenericData;
 import org.apache.avro.generic.GenericRecord;
 import org.apache.parquet.avro.AvroParquetWriter;
+import org.apache.parquet.avro.AvroWriteSupport;
+import org.apache.parquet.conf.PlainParquetConfiguration;
 import org.apache.parquet.hadoop.ParquetWriter;
 import org.apache.parquet.hadoop.metadata.CompressionCodecName;
 
 import com.teradata.jaqy.interfaces.Path;
+import com.teradata.jaqy.utils.JaqyParquetCodecFactory;
 import com.teradata.jaqy.utils.JaqyParquetOutputFile;
 
 /**
@@ -42,7 +46,10 @@ class ParquetExporterOptions
     {
         AvroParquetWriter.Builder<GenericRecord> builder = AvroParquetWriter.<GenericRecord>builder (new JaqyParquetOutputFile (path))
                 .withDataModel(GenericData.get())
+                .withCodecFactory (new JaqyParquetCodecFactory ())
                 .withCompressionCodec (codec)
+                // The old list structure cannot have NULL elements.
+                .withConf (new PlainParquetConfiguration (Collections.singletonMap (AvroWriteSupport.WRITE_OLD_LIST_STRUCTURE, "false")))
                 .withSchema (schema);
 
         if (blockSize > 0)
