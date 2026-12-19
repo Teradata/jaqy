@@ -20,6 +20,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.ServerSocket;
+import java.net.SocketTimeoutException;
 import java.net.URL;
 
 import org.junit.Assert;
@@ -142,6 +144,30 @@ public class URLPathTest
         finally
         {
             server.stop (0);
+        }
+    }
+
+    /**
+     * A server that accepts the connection but never responds should not
+     * block forever.
+     */
+    @Test (timeout = 10000)
+    public void testReadTimeout () throws Exception
+    {
+        try (ServerSocket server = new ServerSocket (0, 10, InetAddress.getLoopbackAddress ()))
+        {
+            URL url = new URL ("http", server.getInetAddress ().getHostAddress (), server.getLocalPort (), "/test.csv");
+            URLPath path = new URLPath (url, 200);
+            Assert.assertFalse (path.exists ());
+            try
+            {
+                path.getInputStream ();
+                Assert.fail ("SocketTimeoutException expected.");
+            }
+            catch (SocketTimeoutException ex)
+            {
+                // expected
+            }
         }
     }
 }
