@@ -20,6 +20,7 @@ Options
 	  * snappy
 	  * bzip2
 	  * xz
+	  * zstandard
 
 Database Type to AVRO Type Mapping
 **********************************
@@ -63,6 +64,8 @@ Database Type to AVRO Type Mapping
 
 		* For PostgreSQL, because such information can be easily guessed, it
 		  is supported for some well known types.
+
+		* Array elements can be NULL.
 
 	* `Struct <https://docs.oracle.com/javase/8/docs/api/java/sql/Array.html>`__
 	  is exported as array of string types.

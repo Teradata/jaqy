@@ -477,6 +477,8 @@ public class DefaultHelper implements JaqyHelper
         infos[0] = new FullColumnInfo ();
         infos[0].type = type;
         infos[0].typeName = typeName;
+        // JDBC does not tell if an array can have NULL elements.
+        infos[0].nullable = ResultSetMetaData.columnNullableUnknown;
         return infos;
     }
 

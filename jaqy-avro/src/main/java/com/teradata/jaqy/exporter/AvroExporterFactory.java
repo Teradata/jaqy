@@ -23,6 +23,7 @@ import org.apache.commons.cli.Option;
 
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.interfaces.JaqyExporter;
+import com.teradata.jaqy.utils.AvroCodec;
 import com.teradata.jaqy.utils.JaqyHandlerFactoryImpl;
 
 /**
@@ -52,6 +53,7 @@ public class AvroExporterFactory extends JaqyHandlerFactoryImpl<JaqyExporter>
                 case 'c':
                 {
                     String value = option.getValue ();
+                    AvroCodec.register ();
                     codecFactory = CodecFactory.fromString (value);
                     break;
                 }

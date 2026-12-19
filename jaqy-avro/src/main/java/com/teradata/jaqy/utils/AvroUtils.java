@@ -231,10 +231,20 @@ public class AvroUtils
                 while (rs.next ())
                 {
                     Object o = rs.getObject (2);
-                    arr.add (getAvroObject (o, childType, columnInfo.children[0], null));
+                    arr.add (o == null ? null : getAvroObject (o, childType, columnInfo.children[0], null));
                 }
                 rs.close ();
                 return arr;
+            }
+            case DOUBLE:
+            {
+                // REAL values can be Float, which AVRO does not accept in a
+                // union with DOUBLE.
+                if (obj instanceof Float)
+                {
+                    return ((Float)obj).doubleValue ();
+                }
+                return obj;
             }
             default:
             {

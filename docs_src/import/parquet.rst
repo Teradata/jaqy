@@ -12,9 +12,8 @@ The current simple implementation requires the entire file to be scanned.
 
 .. note::
 
-	* The compression codec is automatically detected.  LZ4 and LZO
-	  may not be supported.  See `Parquet exporter <../export/parquet.html>`__
-	  for more information.
+	* The compression codec is automatically detected.  See
+	  `Parquet exporter <../export/parquet.html>`__ for more information.
 	* The input path must be a file path.
 
 Example

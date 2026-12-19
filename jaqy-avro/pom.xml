@@ -47,6 +47,23 @@ limitations under the License.
 			<artifactId>avro</artifactId>
 			<version>1.11.5</version>
 		</dependency>
+		<!-- The same version as the one in parquet-jackson, since it is used for
+		     Parquet as well. -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<version>2.19.2</version>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-core</artifactId>
+			<version>2.19.2</version>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-annotations</artifactId>
+			<version>2.19.2</version>
+		</dependency>
 		<dependency>
 			<groupId>org.apache.parquet</groupId>
 			<artifactId>parquet-avro</artifactId>
@@ -69,6 +86,17 @@ limitations under the License.
 			<groupId>org.xerial.snappy</groupId>
 			<artifactId>snappy-java</artifactId>
 			<version>1.1.10.12</version>
+		</dependency>
+		<!-- Newer than the one used by Parquet, for CVE-2025-67721. -->
+		<dependency>
+			<groupId>io.airlift</groupId>
+			<artifactId>aircompressor</artifactId>
+			<version>2.0.3</version>
+		</dependency>
+		<dependency>
+			<groupId>org.brotli</groupId>
+			<artifactId>dec</artifactId>
+			<version>0.1.2</version>
 		</dependency>
 		<dependency>
 			<groupId>org.tukaani</groupId>
@@ -125,88 +153,132 @@ limitations under the License.
 										<exclude>META-INF/*.RSA</exclude>
 									</excludes>
 								</filter>
+                                <!-- jaqy does not use the Hadoop file system, jobs or
+                                     codecs.  These are the classes Parquet refers to,
+                                     and their parents.  Configuration is in jaqy-avro. -->
                                 <filter>
                                     <artifact>org.apache.hadoop:hadoop-common</artifact>
-                                    <excludes>
-                                        <exclude>org/apache/hadoop/conf/Configuration*.class</exclude>
-                                    </excludes>
                                     <includes>
-                                        <include>org/apache/hadoop/conf/ConfigR*.class</include>
-                                        <include>org/apache/hadoop/conf/Configurable*.class</include>
-                                        <include>org/apache/hadoop/conf/Configured*.class</include>
-                                        <include>org/apache/hadoop/io/**</include>
-                                        <include>org/apache/hadoop/fs/*.class</include>
-                                        <include>org/apache/hadoop/fs/impl/**</include>
-                                        <include>org/apache/hadoop/fs/statistics/**</include>
-                                        <include>org/apache/hadoop/security/token/**</include>
-                                        <include>org/apache/hadoop/util/**</include>
+                                        <include>org/apache/hadoop/conf/Configurable.class</include>
+                                        <include>org/apache/hadoop/conf/Configured.class</include>
+                                        <include>org/apache/hadoop/fs/Abortable.class</include>
+                                        <include>org/apache/hadoop/fs/BlockLocation.class</include>
+                                        <include>org/apache/hadoop/fs/BulkDeleteSource.class</include>
+                                        <include>org/apache/hadoop/fs/ByteBuffer*Readable.class</include>
+                                        <include>org/apache/hadoop/fs/Can*.class</include>
+                                        <include>org/apache/hadoop/fs/ChecksumFileSystem*.class</include>
+                                        <include>org/apache/hadoop/fs/FSBuilder.class</include>
+                                        <include>org/apache/hadoop/fs/FSData*Stream*.class</include>
+                                        <include>org/apache/hadoop/fs/FileStatus.class</include>
+                                        <include>org/apache/hadoop/fs/FileSystem.class</include>
+                                        <include>org/apache/hadoop/fs/FilterFileSystem.class</include>
+                                        <include>org/apache/hadoop/fs/FutureDataInputStreamBuilder.class</include>
+                                        <include>org/apache/hadoop/fs/Has*.class</include>
+                                        <include>org/apache/hadoop/fs/LocalFileSystem.class</include>
+                                        <include>org/apache/hadoop/fs/LocatedFileStatus.class</include>
+                                        <include>org/apache/hadoop/fs/Path.class</include>
+                                        <include>org/apache/hadoop/fs/PathCapabilities.class</include>
+                                        <include>org/apache/hadoop/fs/PathFilter.class</include>
+                                        <include>org/apache/hadoop/fs/PositionedReadable.class</include>
+                                        <include>org/apache/hadoop/fs/Seekable.class</include>
+                                        <include>org/apache/hadoop/fs/StreamCapabilities*.class</include>
+                                        <include>org/apache/hadoop/fs/Syncable.class</include>
+                                        <include>org/apache/hadoop/fs/statistics/IOStatisticsSource.class</include>
+                                        <include>org/apache/hadoop/io/Writable.class</include>
+                                        <include>org/apache/hadoop/io/WritableComparable.class</include>
+                                        <include>org/apache/hadoop/io/compress/CodecPool*.class</include>
+                                        <include>org/apache/hadoop/io/compress/Compress*.class</include>
+                                        <include>org/apache/hadoop/io/compress/Decompressor*.class</include>
+                                        <include>org/apache/hadoop/io/compress/DirectDecompress*.class</include>
+                                        <include>org/apache/hadoop/security/token/DelegationTokenIssuer.class</include>
+                                        <include>org/apache/hadoop/util/Progressable.class</include>
+                                        <include>org/apache/hadoop/util/ReflectionUtils*.class</include>
                                     </includes>
                                 </filter>
                                 <filter>
-                                    <artifact>org.apache.avro:avro</artifact>
+                                    <artifact>org.apache.hadoop:hadoop-mapreduce-client-core</artifact>
                                     <includes>
-                                        <include>**</include>
+                                        <include>org/apache/hadoop/mapred/Counters*.class</include>
+                                        <include>org/apache/hadoop/mapred/FileInputFormat*.class</include>
+                                        <include>org/apache/hadoop/mapred/FileOutput*.class</include>
+                                        <include>org/apache/hadoop/mapred/FileSplit.class</include>
+                                        <include>org/apache/hadoop/mapred/ID.class</include>
+                                        <include>org/apache/hadoop/mapred/Input*.class</include>
+                                        <include>org/apache/hadoop/mapred/JobConf.class</include>
+                                        <include>org/apache/hadoop/mapred/JobContext.class</include>
+                                        <include>org/apache/hadoop/mapred/Output*.class</include>
+                                        <include>org/apache/hadoop/mapred/Record*.class</include>
+                                        <include>org/apache/hadoop/mapred/Reporter*.class</include>
+                                        <include>org/apache/hadoop/mapreduce/Counter.class</include>
+                                        <include>org/apache/hadoop/mapreduce/ID.class</include>
+                                        <include>org/apache/hadoop/mapreduce/Input*.class</include>
+                                        <include>org/apache/hadoop/mapreduce/Job.class</include>
+                                        <include>org/apache/hadoop/mapreduce/JobContext.class</include>
+                                        <include>org/apache/hadoop/mapreduce/JobID.class</include>
+                                        <include>org/apache/hadoop/mapreduce/MRJobConfig.class</include>
+                                        <include>org/apache/hadoop/mapreduce/MapContext.class</include>
+                                        <include>org/apache/hadoop/mapreduce/Output*.class</include>
+                                        <include>org/apache/hadoop/mapreduce/Record*.class</include>
+                                        <include>org/apache/hadoop/mapreduce/StatusReporter.class</include>
+                                        <include>org/apache/hadoop/mapreduce/TaskAttempt*.class</include>
+                                        <include>org/apache/hadoop/mapreduce/TaskInputOutputContext.class</include>
+                                        <include>org/apache/hadoop/mapreduce/counters/AbstractCounters*.class</include>
+                                        <include>org/apache/hadoop/mapreduce/counters/CounterGroupBase.class</include>
+                                        <include>org/apache/hadoop/mapreduce/lib/input/FileInputFormat*.class</include>
+                                        <include>org/apache/hadoop/mapreduce/lib/input/FileSplit.class</include>
+                                        <include>org/apache/hadoop/mapreduce/lib/input/InvalidInputException.class</include>
+                                        <include>org/apache/hadoop/mapreduce/lib/output/FileOutput*.class</include>
+                                        <include>org/apache/hadoop/mapreduce/lib/output/PathOutputCommitter.class</include>
+                                        <include>org/apache/hadoop/mapreduce/task/JobContextImpl.class</include>
                                     </includes>
                                 </filter>
-                                <filter>
-                                    <artifact>org.apache.parquet:parquet-avro</artifact>
-                                    <includes>
-                                        <include>**</include>
-                                    </includes>
-                                </filter>
-                                <filter>
-                                    <artifact>org.apache.parquet:parquet-column</artifact>
-                                    <includes>
-                                        <include>**</include>
-                                    </includes>
-                                </filter>
-                                <filter>
-                                    <artifact>org.apache.parquet:parquet-common</artifact>
-                                    <includes>
-                                        <include>**</include>
-                                    </includes>
-                                </filter>
+                                <!-- Some of these are loaded by name. -->
                                 <filter>
                                     <artifact>org.apache.parquet:parquet-encoding</artifact>
                                     <includes>
                                         <include>**</include>
                                     </includes>
                                 </filter>
+                                <!-- Parquet uses it through the relocation below, which
+                                     is not seen when minimizing the jar. -->
                                 <filter>
-                                    <artifact>org.apache.parquet:parquet-hadoop</artifact>
+                                    <artifact>com.fasterxml.jackson.core:*</artifact>
                                     <includes>
-                                        <include>**</include>
+                                        <include>com/fasterxml/**</include>
                                     </includes>
                                 </filter>
-                                <filter>
-                                    <artifact>org.apache.parquet:parquet-jackson</artifact>
-                                    <includes>
-                                        <include>**</include>
-                                    </includes>
-                                </filter>
-                                <filter>
-                                    <artifact>org.apache.parquet:parquet-format-structures</artifact>
-                                    <includes>
-                                        <include>**</include>
-                                    </includes>
-                                </filter>
+                                <!-- Only big endian platforms need the native libraries.
+                                     See CompressionUtils. -->
                                 <filter>
                                     <artifact>com.github.luben:zstd-jni</artifact>
-                                    <includes>
-                                        <include>**</include>
-                                    </includes>
+                                    <excludes>
+                                        <exclude>darwin/**</exclude>
+                                        <exclude>freebsd/**</exclude>
+                                        <exclude>linux/aarch64/**</exclude>
+                                        <exclude>linux/amd64/**</exclude>
+                                        <exclude>linux/arm/**</exclude>
+                                        <exclude>linux/i386/**</exclude>
+                                        <exclude>linux/loongarch64/**</exclude>
+                                        <exclude>linux/ppc64le/**</exclude>
+                                        <exclude>linux/riscv64/**</exclude>
+                                        <exclude>win/**</exclude>
+                                    </excludes>
                                 </filter>
                                 <filter>
                                     <artifact>org.xerial.snappy:snappy-java</artifact>
-                                    <includes>
-                                        <include>**</include>
-                                    </includes>
-                                </filter>
-                                <filter>
-                                    <artifact>org.tukaani:xz</artifact>
-                                    <includes>
-                                        <include>**</include>
-                                    </includes>
+                                    <excludes>
+                                        <exclude>org/xerial/snappy/native/FreeBSD/**</exclude>
+                                        <exclude>org/xerial/snappy/native/Linux/aarch64/**</exclude>
+                                        <exclude>org/xerial/snappy/native/Linux/android-*/**</exclude>
+                                        <exclude>org/xerial/snappy/native/Linux/arm*/**</exclude>
+                                        <exclude>org/xerial/snappy/native/Linux/loongarch64/**</exclude>
+                                        <exclude>org/xerial/snappy/native/Linux/ppc64le/**</exclude>
+                                        <exclude>org/xerial/snappy/native/Linux/riscv64/**</exclude>
+                                        <exclude>org/xerial/snappy/native/Linux/x86*/**</exclude>
+                                        <exclude>org/xerial/snappy/native/Mac/**</exclude>
+                                        <exclude>org/xerial/snappy/native/SunOS/x86*/**</exclude>
+                                        <exclude>org/xerial/snappy/native/Windows/**</exclude>
+                                    </excludes>
                                 </filter>
                                 <filter>
                                     <artifact>org.slf4j:slf4j-nop</artifact>
@@ -221,6 +293,10 @@ limitations under the License.
 							<relocations>
 								<relocation>
 									<pattern>com.fasterxml.jackson</pattern>
+									<shadedPattern>com.teradata.jaqy.avro.shaded.jackson</shadedPattern>
+								</relocation>
+								<relocation>
+									<pattern>shaded.parquet.com.fasterxml.jackson</pattern>
 									<shadedPattern>com.teradata.jaqy.avro.shaded.jackson</shadedPattern>
 								</relocation>
 							</relocations>
@@ -286,10 +362,11 @@ limitations under the License.
                                     <exclude>org.apache.hadoop:hadoop-yarn-api:*</exclude>
                                     <exclude>org.apache.hadoop:hadoop-yarn-client:*</exclude>
                                     <exclude>org.apache.hadoop:hadoop-yarn-common:*</exclude>
-                                    <exclude>org.apache.hadoop.thirdparty:hadoop-shaded-protobuf*</exclude>
+                                    <exclude>org.apache.hadoop.thirdparty:*</exclude>
                                     <exclude>org.apache.htrace:*</exclude>
                                     <exclude>org.apache.httpcomponents:*</exclude>
                                     <exclude>org.apache.kerby:*</exclude>
+                                    <exclude>org.apache.parquet:parquet-jackson</exclude>
                                     <exclude>org.apache.yetus:*</exclude>
                                     <exclude>org.apache.zookeeper:*</exclude>
                                     <exclude>org.bouncycastle:*</exclude>

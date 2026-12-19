@@ -16,6 +16,7 @@
 package com.teradata.jaqy.utils;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.Iterator;
 
 import org.apache.avro.generic.GenericRecord;
@@ -44,8 +45,8 @@ public class JaqyParquetIterator implements Iterator<GenericRecord>
         }
         catch (IOException ex)
         {
+            throw new UncheckedIOException (ex.getMessage (), ex);
         }
-        return false;
     }
 
     @Override

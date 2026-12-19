@@ -1,0 +1,194 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- test the compression codecs
+--------------------------------------------------------------------------
+.run ../common/derby_setup.sql
+-- Running script: ../common/derby_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open derby:memory:avroCodecDB;create=true
+-- 0/2 - 0 ----------------------------------------------------------------
+
+CREATE TABLE Src (a INTEGER, b VARCHAR(200), c DOUBLE);
+-- success. update count = 0
+-- 1/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src VALUES (1, 'the quick brown fox the quick brown fox the quick brown fox', 1.5);
+-- success. update count = 1
+-- 2/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src VALUES (2, NULL, -2.5);
+-- success. update count = 1
+-- 3/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src VALUES (3, '', NULL);
+-- success. update count = 1
+-- 4/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src SELECT a + 3, b, c FROM Src;
+-- success. update count = 3
+-- 5/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src SELECT a + 6, b, c FROM Src;
+-- success. update count = 6
+-- 6/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src SELECT a + 12, b, c FROM Src;
+-- success. update count = 12
+-- 7/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src SELECT a + 24, b, c FROM Src;
+-- success. update count = 24
+-- 8/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src SELECT a + 48, b, c FROM Src;
+-- success. update count = 48
+-- 9/2 - 0 ----------------------------------------------------------------
+INSERT INTO Src SELECT a + 96, b, c FROM Src;
+-- success. update count = 96
+-- 10/2 - 0 ---------------------------------------------------------------
+CREATE TABLE Dst (a INTEGER, b VARCHAR(200), c DOUBLE);
+-- success. update count = 0
+-- 11/2 - 0 ---------------------------------------------------------------
+
+.export avro -c deflate c.avro
+-- 11/3 - 0 ---------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- activity count = 192
+-- 12/3 - 0 ---------------------------------------------------------------
+DELETE FROM Dst;
+-- success. update count = 0
+-- 13/3 - 0 ---------------------------------------------------------------
+.import avro c.avro
+-- 13/4 - 0 ---------------------------------------------------------------
+INSERT INTO Dst VALUES ({{A}}, {{B}}, {{C}});
+-- success. update count = 1
+-- 14/4 - 0 ---------------------------------------------------------------
+SELECT count(*) AS cnt, sum(a) AS total FROM Dst;
+-- success --
+CNT TOTAL
+--- -----
+192 18528
+-- activity count = 1
+-- 15/4 - 0 ---------------------------------------------------------------
+SELECT count(*) AS missing FROM (SELECT * FROM Src EXCEPT SELECT * FROM Dst) x;
+-- success --
+MISSING
+-------
+      0
+-- activity count = 1
+-- 16/4 - 0 ---------------------------------------------------------------
+
+.export avro -c snappy c.avro
+-- 16/5 - 0 ---------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- activity count = 192
+-- 17/5 - 0 ---------------------------------------------------------------
+DELETE FROM Dst;
+-- success. update count = 192
+-- 18/5 - 0 ---------------------------------------------------------------
+.import avro c.avro
+-- 18/6 - 0 ---------------------------------------------------------------
+INSERT INTO Dst VALUES ({{A}}, {{B}}, {{C}});
+-- success. update count = 1
+-- 19/6 - 0 ---------------------------------------------------------------
+SELECT count(*) AS cnt, sum(a) AS total FROM Dst;
+-- success --
+CNT TOTAL
+--- -----
+192 18528
+-- activity count = 1
+-- 20/6 - 0 ---------------------------------------------------------------
+SELECT count(*) AS missing FROM (SELECT * FROM Src EXCEPT SELECT * FROM Dst) x;
+-- success --
+MISSING
+-------
+      0
+-- activity count = 1
+-- 21/6 - 0 ---------------------------------------------------------------
+
+.export avro -c bzip2 c.avro
+-- 21/7 - 0 ---------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- activity count = 192
+-- 22/7 - 0 ---------------------------------------------------------------
+DELETE FROM Dst;
+-- success. update count = 192
+-- 23/7 - 0 ---------------------------------------------------------------
+.import avro c.avro
+-- 23/8 - 0 ---------------------------------------------------------------
+INSERT INTO Dst VALUES ({{A}}, {{B}}, {{C}});
+-- success. update count = 1
+-- 24/8 - 0 ---------------------------------------------------------------
+SELECT count(*) AS cnt, sum(a) AS total FROM Dst;
+-- success --
+CNT TOTAL
+--- -----
+192 18528
+-- activity count = 1
+-- 25/8 - 0 ---------------------------------------------------------------
+SELECT count(*) AS missing FROM (SELECT * FROM Src EXCEPT SELECT * FROM Dst) x;
+-- success --
+MISSING
+-------
+      0
+-- activity count = 1
+-- 26/8 - 0 ---------------------------------------------------------------
+
+.export avro -c xz c.avro
+-- 26/9 - 0 ---------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- activity count = 192
+-- 27/9 - 0 ---------------------------------------------------------------
+DELETE FROM Dst;
+-- success. update count = 192
+-- 28/9 - 0 ---------------------------------------------------------------
+.import avro c.avro
+-- 28/10 - 0 --------------------------------------------------------------
+INSERT INTO Dst VALUES ({{A}}, {{B}}, {{C}});
+-- success. update count = 1
+-- 29/10 - 0 --------------------------------------------------------------
+SELECT count(*) AS cnt, sum(a) AS total FROM Dst;
+-- success --
+CNT TOTAL
+--- -----
+192 18528
+-- activity count = 1
+-- 30/10 - 0 --------------------------------------------------------------
+SELECT count(*) AS missing FROM (SELECT * FROM Src EXCEPT SELECT * FROM Dst) x;
+-- success --
+MISSING
+-------
+      0
+-- activity count = 1
+-- 31/10 - 0 --------------------------------------------------------------
+
+.export avro -c zstandard c.avro
+-- 31/11 - 0 --------------------------------------------------------------
+SELECT * FROM Src ORDER BY a;
+-- success --
+-- activity count = 192
+-- 32/11 - 0 --------------------------------------------------------------
+DELETE FROM Dst;
+-- success. update count = 192
+-- 33/11 - 0 --------------------------------------------------------------
+.import avro c.avro
+-- 33/12 - 0 --------------------------------------------------------------
+INSERT INTO Dst VALUES ({{A}}, {{B}}, {{C}});
+-- success. update count = 1
+-- 34/12 - 0 --------------------------------------------------------------
+SELECT count(*) AS cnt, sum(a) AS total FROM Dst;
+-- success --
+CNT TOTAL
+--- -----
+192 18528
+-- activity count = 1
+-- 35/12 - 0 --------------------------------------------------------------
+SELECT count(*) AS missing FROM (SELECT * FROM Src EXCEPT SELECT * FROM Dst) x;
+-- success --
+MISSING
+-------
+      0
+-- activity count = 1
+-- 36/12 - 0 --------------------------------------------------------------
+
+.os rm -f c.avro
+-- 36/13 - 0 --------------------------------------------------------------
+.close
+-- 36/14 - 0 --------------------------------------------------------------

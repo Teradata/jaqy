@@ -35,6 +35,7 @@ import com.teradata.jaqy.interfaces.Path;
 import com.teradata.jaqy.path.FilePath;
 import com.teradata.jaqy.schema.ParameterInfo;
 import com.teradata.jaqy.schema.SchemaInfo;
+import com.teradata.jaqy.utils.AvroCodec;
 import com.teradata.jaqy.utils.AvroUtils;
 
 /**
@@ -54,6 +55,7 @@ public class AvroImporter implements JaqyImporter
     {
         m_conn = conn;
         m_file = file;
+        AvroCodec.register ();
         openFile (file);
     }
 

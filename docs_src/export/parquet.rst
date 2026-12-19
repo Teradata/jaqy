@@ -6,7 +6,7 @@ This feature requires ``jaqy-avro`` plugin.  It exports
 files.
 
 Unfortunately, due to the fact that parquet has hard code dependency
-on hadoop libraries, the size of this plugin is ~20MB.
+on hadoop libraries, the size of this plugin is ~13MB.
 
 Options
 *******
@@ -31,8 +31,6 @@ Supported Compression Codecs
 +---------------+-----------------+
 | Compression   | extension       |
 +===============+=================+
-| brotli        | .br             |
-+---------------+-----------------+
 | gzip          | .gz             |
 +---------------+-----------------+
 | lz4           | .lz4            |
@@ -47,13 +45,13 @@ Supported Compression Codecs
 * It is possible to specify the compression codec implicitly by using the
   corresponding file extension in the file name.
 
-* LZ4 compression requires the native hadoop installation.  This is one of
-  the things hard coded by the Apache Parquet library.
+* ``lz4`` is the older format used by Hadoop.  ``lz4_raw`` is the
+  replacement, and it is supported by more programs.
 
-* LZO compression requires a separate library due to its
-  `GPL license <https://www.gnu.org/licenses/gpl-3.0.en.html>`__.
-  Please see https://github.com/twitter/hadoop-lzo for the build
-  instruction.
+* LZ4 and LZO compressions are not supported on big endian platforms, such
+  as Linux on IBM Z.
+
+* Brotli compressed files can be imported, but not exported.
 
 Database Type to AVRO Type Mapping
 **********************************
@@ -97,6 +95,10 @@ Database Type to AVRO Type Mapping
 
 		* For PostgreSQL, because such information can be easily guessed, it
 		  is supported for some well known types.
+
+		* Array elements can be NULL.  Arrays are stored using the three-level
+		  list structure of the Parquet format.  Earlier versions of Jaqy used
+		  the older two-level structure, which can still be imported.
 
 	* `Struct <https://docs.oracle.com/javase/8/docs/api/java/sql/Array.html>`__
 	  is exported as array of string types.
