@@ -216,6 +216,14 @@ limitations under the License.
                                 </filter>
 							</filters>
 							<minimizeJar>true</minimizeJar>
+							<!-- Avoid conflicts with the Jackson version of other plugins,
+							     when they are in the same class path. -->
+							<relocations>
+								<relocation>
+									<pattern>com.fasterxml.jackson</pattern>
+									<shadedPattern>com.teradata.jaqy.avro.shaded.jackson</shadedPattern>
+								</relocation>
+							</relocations>
 							<artifactSet>
 								<excludes>
                                     <exclude>com.teradata.jaqy:jaqy-core</exclude>

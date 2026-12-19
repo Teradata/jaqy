@@ -20,11 +20,10 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.logging.Level;
 
-import com.amazonaws.services.s3.AmazonS3;
-import com.amazonaws.services.s3.model.ObjectMetadata;
-import com.amazonaws.services.s3.model.S3Object;
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.interfaces.Path;
+
+import software.amazon.awssdk.services.s3.S3Client;
 
 /**
  * @author Heng Yuan
@@ -34,10 +33,10 @@ public class S3Path implements Path
     private final String m_bucket;
     private final String m_file;
     private long m_length;
-    private final AmazonS3 m_s3;
+    private final S3Client m_s3;
     private final JaqyInterpreter m_interpreter;
 
-    public S3Path (String bucket, String file, JaqyInterpreter interpreter, AmazonS3 s3)
+    public S3Path (String bucket, String file, JaqyInterpreter interpreter, S3Client s3)
     {
         m_bucket = bucket;
         m_file = file;
@@ -60,8 +59,7 @@ public class S3Path implements Path
     {
         try
         {
-            ObjectMetadata meta = m_s3.getObjectMetadata (m_bucket, m_file);
-            m_length = meta.getContentLength ();
+            m_length = m_s3.headObject (b -> b.bucket (m_bucket).key (m_file)).contentLength ();
         }
         catch (Exception ex)
         {
@@ -164,8 +162,7 @@ public class S3Path implements Path
     @Override
     public InputStream getInputStream () throws IOException
     {
-        S3Object o = m_s3.getObject (m_bucket, m_file);
-        return o.getObjectContent ();
+        return m_s3.getObject (b -> b.bucket (m_bucket).key (m_file));
     }
 
     @Override

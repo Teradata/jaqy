@@ -15,13 +15,19 @@
  */
 package com.teradata.jaqy.s3;
 
-import com.amazonaws.auth.AWSStaticCredentialsProvider;
-import com.amazonaws.auth.AnonymousAWSCredentials;
-import com.amazonaws.auth.BasicAWSCredentials;
-import com.amazonaws.services.s3.AmazonS3;
-import com.amazonaws.services.s3.AmazonS3ClientBuilder;
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.interfaces.Variable;
+
+import software.amazon.awssdk.auth.credentials.AnonymousCredentialsProvider;
+import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
+import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
+import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
+import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
+import software.amazon.awssdk.core.exception.SdkClientException;
+import software.amazon.awssdk.http.urlconnection.UrlConnectionHttpClient;
+import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.S3ClientBuilder;
 
 /**
  * @author  Heng Yuan
@@ -49,27 +55,63 @@ public class S3Utils
         interpreter.setVariableValue (S3CLIENT_VAR, null);
     }
 
-    public static AmazonS3ClientBuilder getS3Builder (JaqyInterpreter interpreter)
+    public static void setRegion (String region, JaqyInterpreter interpreter)
+    {
+        // an empty region means using the default one
+        getS3Builder (interpreter).region (region.length () == 0 ? null : Region.of (region));
+
+        // clear the current s3 client
+        interpreter.setVariableValue (S3CLIENT_VAR, null);
+    }
+
+    /**
+     * Use the default credentials.  If there are none, use the anonymous
+     * access, so that publicly accessible buckets can be used without any
+     * settings.
+     */
+    private static AwsCredentialsProvider getDefaultCredentialsProvider ()
+    {
+        AwsCredentialsProvider provider = DefaultCredentialsProvider.builder ().build ();
+        return () ->
+        {
+            try
+            {
+                return provider.resolveCredentials ();
+            }
+            catch (SdkClientException ex)
+            {
+                return AnonymousCredentialsProvider.create ().resolveCredentials ();
+            }
+        };
+    }
+
+    public static S3ClientBuilder getS3Builder (JaqyInterpreter interpreter)
     {
         Object o = interpreter.getVariableValue (S3BUILDER_VAR);
-        if (o instanceof AmazonS3ClientBuilder)
-            return (AmazonS3ClientBuilder)o;
-        AmazonS3ClientBuilder builder = AmazonS3ClientBuilder.standard ();
-        builder.withPathStyleAccessEnabled (true);
+        if (o instanceof S3ClientBuilder)
+            return (S3ClientBuilder)o;
+        S3ClientBuilder builder = S3Client.builder ();
+        // Specify the HTTP client, since the SDK cannot look it up from
+        // the plugin class loader.
+        builder.httpClientBuilder (UrlConnectionHttpClient.builder ());
+        builder.forcePathStyle (true);
+        builder.credentialsProvider (getDefaultCredentialsProvider ());
+        // allow buckets that are not in the configured region
+        builder.crossRegionAccessEnabled (true);
         interpreter.setVariableValue (S3BUILDER_VAR, builder);
         return builder;
     }
 
-    public static AmazonS3 getS3Client (JaqyInterpreter interpreter)
+    public static S3Client getS3Client (JaqyInterpreter interpreter)
     {
         {
             Object o = interpreter.getVariableValue (S3CLIENT_VAR);
-            if (o instanceof AmazonS3)
-                return (AmazonS3)o;
+            if (o instanceof S3Client)
+                return (S3Client)o;
         }
 
         // now we need to setup a new client.
-        AmazonS3ClientBuilder builder = getS3Builder (interpreter);
+        S3ClientBuilder builder = getS3Builder (interpreter);
 
         // check if we need to set up the access / secret key
         String access = null;
@@ -100,15 +142,15 @@ public class S3Utils
                 /*
                  * This is for accessing publicly accessible buckets.
                  */
-                builder.withCredentials (new AWSStaticCredentialsProvider (new AnonymousAWSCredentials()));
+                builder.credentialsProvider (AnonymousCredentialsProvider.create ());
             }
             else
             {
-                builder.withCredentials (new AWSStaticCredentialsProvider (new BasicAWSCredentials (access, secret)));
+                builder.credentialsProvider (StaticCredentialsProvider.create (AwsBasicCredentials.create (access, secret)));
             }
         }
 
-        AmazonS3 client = builder.build ();
+        S3Client client = builder.build ();
 
         // now save the client to s3client variable
         Variable clientVar = interpreter.getVariable (S3CLIENT_VAR);
@@ -116,7 +158,7 @@ public class S3Utils
         {
             clientVar = new Variable ()
             {
-                private AmazonS3 m_client;
+                private S3Client m_client;
 
                 @Override
                 public Object get ()
@@ -127,9 +169,9 @@ public class S3Utils
                 @Override
                 public boolean set (Object value)
                 {
-                    if (value != null && !(value instanceof AmazonS3))
+                    if (value != null && !(value instanceof S3Client))
                         return false;
-                    m_client = (AmazonS3) value;
+                    m_client = (S3Client) value;
                     return true;
                 }
 

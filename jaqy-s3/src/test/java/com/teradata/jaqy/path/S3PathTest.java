@@ -17,13 +17,11 @@ package com.teradata.jaqy.path;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.net.URI;
 
 import org.junit.Assert;
 import org.junit.Test;
 
-import com.amazonaws.client.builder.AwsClientBuilder;
-import com.amazonaws.services.s3.AmazonS3;
-import com.amazonaws.services.s3.AmazonS3ClientBuilder;
 import com.teradata.jaqy.Globals;
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.s3.S3Utils;
@@ -33,6 +31,10 @@ import akka.actor.ActorSystem;
 import akka.actor.CoordinatedShutdown;
 import io.findify.s3mock.S3Mock;
 import io.findify.s3mock.provider.InMemoryProvider;
+import software.amazon.awssdk.core.checksums.RequestChecksumCalculation;
+import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.S3ClientBuilder;
 
 /**
  * @author  Heng Yuan
@@ -56,16 +58,19 @@ public class S3PathTest
         // setup
         Globals globals = new Globals (null, null);
         JaqyInterpreter interpreter = new JaqyInterpreter (globals, null, null);
-        AmazonS3ClientBuilder builder = S3Utils.getS3Builder (interpreter);
-        builder.setEndpointConfiguration (new AwsClientBuilder.EndpointConfiguration("http://localhost:8001", "us-west-2"));
+        S3ClientBuilder builder = S3Utils.getS3Builder (interpreter);
+        builder.endpointOverride (URI.create ("http://localhost:8001"));
+        builder.region (Region.US_WEST_2);
+        // S3Mock does not support the checksums that are sent by default
+        builder.requestChecksumCalculation (RequestChecksumCalculation.WHEN_REQUIRED);
 
         // setup some files in the bucket
-        AmazonS3 s3client = builder.build ();
-        s3client.createBucket("tests");
+        S3Client s3client = builder.build ();
+        s3client.createBucket (b -> b.bucket ("tests"));
         File dir = new File ("../tests/unittests/csv/lib");
-        s3client.putObject ("tests", "unittests/csv/lib/sin.csv", new File (dir, "sin.csv"));
-        s3client.putObject ("tests", "unittests/csv/lib/sin2.csv", new File (dir, "sin2.csv"));
-        s3client.shutdown ();
+        s3client.putObject (b -> b.bucket ("tests").key ("unittests/csv/lib/sin.csv"), new File (dir, "sin.csv").toPath ());
+        s3client.putObject (b -> b.bucket ("tests").key ("unittests/csv/lib/sin2.csv"), new File (dir, "sin2.csv").toPath ());
+        s3client.close ();
 
         S3PathHandler handler = new S3PathHandler ();
 
@@ -111,7 +116,7 @@ public class S3PathTest
 
         s3client = S3Utils.getS3Client (interpreter);
         if (s3client != null)
-            s3client.shutdown ();
+            s3client.close ();
         CoordinatedShutdown.get(actor).runAll ();
         api.stop ();
     }
