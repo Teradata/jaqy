@@ -130,7 +130,7 @@ SELECT * FROM XmlTable ORDER BY a;
 .set batchsize 3000
 -- 15/20 - 1 --------------------------------------------------------------
 INSERT INTO XmlTable VALUES (?, ?);
--- success. update count = 1
+-- success. update count = 0
 -- 16/20 - 1 --------------------------------------------------------------
 
 SELECT * FROM XmlTable ORDER BY a;

@@ -105,7 +105,7 @@ DELETE FROM MyTable;
 .import csv -h wasb:///file1.csv
 -- 10/20 - 0 --------------------------------------------------------------
 INSERT INTO MyTable VALUES ({{a}}, {{b}}, {{c}});
--- success. update count = 1
+-- success. update count = 0
 -- 11/20 - 0 --------------------------------------------------------------
 SELECT * FROM MyTable ORDER BY a;
 -- success --

@@ -21,7 +21,7 @@ CREATE TABLE unicodeTable1
 -- success. update count = 0
 -- INSERTION --
 INSERT INTO unicodeTable1 VALUES (?,?)
--- success. update count = 1
+-- success. update count = 0
 -- 2/4 - 0 ----------------------------------------------------------------
 
 .desc unicodeTable1
@@ -55,7 +55,7 @@ CREATE TABLE unicodeTable2
 -- success. update count = 1
 -- INSERTION --
 INSERT INTO unicodeTable2 VALUES (?,?)
--- success. update count = 1
+-- success. update count = 0
 -- 6/7 - 0 ----------------------------------------------------------------
 
 .desc unicodeTable2
@@ -89,7 +89,7 @@ CREATE TABLE unicodeTable3
 -- success. update count = 1
 -- INSERTION --
 INSERT INTO unicodeTable3 VALUES (?,?)
--- success. update count = 1
+-- success. update count = 0
 -- 10/10 - 0 --------------------------------------------------------------
 
 .desc unicodeTable3

@@ -61,7 +61,7 @@ CREATE TABLE MyTable
 -- success. update count = 0
 -- INSERTION --
 INSERT INTO MyTable VALUES (?,?,?)
--- success. update count = 1
+-- success. update count = 0
 -- 8/10 - 0 ---------------------------------------------------------------
 SELECT * FROM MyTable ORDER BY 1;
 -- success --
@@ -90,7 +90,7 @@ CREATE TABLE MyTable
 -- success. update count = 1
 -- INSERTION --
 INSERT INTO MyTable VALUES (?,?,?)
--- success. update count = 1
+-- success. update count = 0
 -- 12/12 - 0 --------------------------------------------------------------
 SELECT * FROM MyTable ORDER BY 1;
 -- success --

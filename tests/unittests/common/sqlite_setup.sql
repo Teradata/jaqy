@@ -1,1 +1,1 @@
-.@classpath sqlite ../drivers/sqlite-jdbc-3.36.0.1.jar
+.@classpath sqlite ../drivers/sqlite-jdbc-3.55.0.0.jar

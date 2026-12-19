@@ -34,8 +34,8 @@ Driver Version Compliant
 .driver
 Driver                   Version Compliant
 ------------------------ ------- ---------
-org.sqlite.JDBC           3.36   F
-com.mysql.cj.jdbc.Driver  8.0    F
+org.sqlite.JDBC           3.55   F
+com.mysql.cj.jdbc.Driver 26.10   F
 -- 0/10 - 0 ---------------------------------------------------------------
 
 .run ../common/postgresql_setup.sql
@@ -49,8 +49,8 @@ com.mysql.cj.jdbc.Driver  8.0    F
 .driver
 Driver                   Version Compliant
 ------------------------ ------- ---------
-org.sqlite.JDBC           3.36   F
-com.mysql.cj.jdbc.Driver  8.0    F
-org.postgresql.Driver    42.2    F
+org.sqlite.JDBC           3.55   F
+com.mysql.cj.jdbc.Driver 26.10   F
+org.postgresql.Driver    42.7    F
 -- 0/14 - 0 ---------------------------------------------------------------
 

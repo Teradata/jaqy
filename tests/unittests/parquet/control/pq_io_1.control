@@ -6,7 +6,7 @@ Jaqy Console 1.2.0
 .run ../common/sqlserver_setup.sql
 -- Running script: ../common/sqlserver_setup.sql
 -- 0/1 - 0 ----------------------------------------------------------------
-.open -u sa -p yourStrong(!)Password sqlserver://localhost
+.open -u sa -p yourStrong(!)Password sqlserver://localhost;encrypt=false
 -- 0/2 - 0 ----------------------------------------------------------------
 
 CREATE TABLE MyTable(a INTEGER, b BIT, c REAL, d FLOAT, e varbinary (100));
@@ -108,6 +108,7 @@ DROP TABLE MyTable;
 -- 14/11 - 0 --------------------------------------------------------------
 SELECT * FROM MyTable ORDER BY a;
 -- failure 208: [S0002] Invalid object name 'MyTable'.
+-- cause   11501: [S0002] The batch could not be analyzed because of compile errors.
 -- 15/11 - 0 --------------------------------------------------------------
 
 DROP TABLE MyTable;

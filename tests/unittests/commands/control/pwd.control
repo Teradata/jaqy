@@ -16,7 +16,7 @@ No detailed help information.
 .open -u postgres postgresql://localhost/?stringtype=unspecified
 -- 0/4 - 0 ----------------------------------------------------------------
 .pwd
-schema : public
+database : postgres, schema : public
 -- 0/5 - 0 ----------------------------------------------------------------
 .close
 -- 0/6 - 0 ----------------------------------------------------------------
