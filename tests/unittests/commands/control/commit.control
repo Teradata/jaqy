@@ -88,7 +88,7 @@ INSERT INTO MyTable VALUES (3, '4');
 -- success. update count = 1
 -- 9/13 - 0 ---------------------------------------------------------------
 INSERT INTO MyTable VALUES (3, '4');
--- failure 1062: [23000] Duplicate entry '3' for key 'PRIMARY'
+-- failure 1062: [23000] Duplicate entry '3' for key 'MyTable.PRIMARY'
 -- 10/13 - 0 --------------------------------------------------------------
 .rollback
 -- failure 0: [08003] Can't call rollback when autocommit=true

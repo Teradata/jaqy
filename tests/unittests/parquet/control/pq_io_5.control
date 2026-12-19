@@ -27,7 +27,7 @@ CREATE TABLE BinTable
 .desc BinTable
 Field Type              Null Key Default Extra
 ----- ----------------- ---- --- ------- -----
-a     int(11)           YES      ?       
+a     int               YES      ?       
 c1    binary(10)        YES      ?       
 c2    varbinary(10)     YES      ?       
 c3    blob              YES      ?       
@@ -35,12 +35,12 @@ c4    enum('a','b','c') YES      ?
 -- 2/4 - 0 ----------------------------------------------------------------
 .desc -s BinTable
 CREATE TABLE `BinTable` (
-  `a` int(11) DEFAULT NULL,
+  `a` int DEFAULT NULL,
   `c1` binary(10) DEFAULT NULL,
   `c2` varbinary(10) DEFAULT NULL,
   `c3` blob,
-  `c4` enum('a','b','c') CHARACTER SET binary DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci
+  `c4` enum('a','b','c') CHARACTER SET binary COLLATE binary DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
 -- 2/5 - 0 ----------------------------------------------------------------
 
 INSERT INTO BinTable VALUES (1, X'deadbeef', X'deadbeef', X'deadbeef', 'a');

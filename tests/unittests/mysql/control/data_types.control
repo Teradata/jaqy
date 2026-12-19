@@ -32,32 +32,32 @@ CREATE TABLE NumTable
 .format table
 -- 2/4 - 0 ----------------------------------------------------------------
 .desc NumTable
-Field Type         Null Key Default Extra
------ ------------ ---- --- ------- -----
-a     int(11)      YES      ?       
-c1    bit(64)      YES      ?       
-c2    tinyint(4)   YES      ?       
-c3    tinyint(1)   YES      ?       
-c4    smallint(6)  YES      ?       
-c5    mediumint(9) YES      ?       
-c6    int(11)      YES      ?       
-c7    bigint(20)   YES      ?       
-c8    float        YES      ?       
-c9    double       YES      ?       
+Field Type       Null Key Default Extra
+----- ---------- ---- --- ------- -----
+a     int        YES      ?       
+c1    bit(64)    YES      ?       
+c2    tinyint    YES      ?       
+c3    tinyint(1) YES      ?       
+c4    smallint   YES      ?       
+c5    mediumint  YES      ?       
+c6    int        YES      ?       
+c7    bigint     YES      ?       
+c8    float      YES      ?       
+c9    double     YES      ?       
 -- 2/5 - 0 ----------------------------------------------------------------
 .desc -s NumTable
 CREATE TABLE `NumTable` (
-  `a` int(11) DEFAULT NULL,
+  `a` int DEFAULT NULL,
   `c1` bit(64) DEFAULT NULL,
-  `c2` tinyint(4) DEFAULT NULL,
+  `c2` tinyint DEFAULT NULL,
   `c3` tinyint(1) DEFAULT NULL,
-  `c4` smallint(6) DEFAULT NULL,
-  `c5` mediumint(9) DEFAULT NULL,
-  `c6` int(11) DEFAULT NULL,
-  `c7` bigint(20) DEFAULT NULL,
+  `c4` smallint DEFAULT NULL,
+  `c5` mediumint DEFAULT NULL,
+  `c6` int DEFAULT NULL,
+  `c7` bigint DEFAULT NULL,
   `c8` float DEFAULT NULL,
   `c9` double DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
 -- 2/6 - 0 ----------------------------------------------------------------
 
 INSERT INTO NumTable VALUES (1, 12, -127, true, -12345, -123456, -123456789, -1234567890, -1234.5, -4.5e15);
@@ -566,7 +566,7 @@ CREATE TABLE DecTable
 .desc DecTable
 Field Type          Null Key Default Extra
 ----- ------------- ---- --- ------- -----
-a     int(11)       YES      ?       
+a     int           YES      ?       
 c1    decimal(3,2)  YES      ?       
 c2    decimal(9,2)  YES      ?       
 c3    decimal(22,2) YES      ?       
@@ -574,12 +574,12 @@ c4    decimal(31,2) YES      ?
 -- 9/10 - 0 ---------------------------------------------------------------
 .desc -s DecTable
 CREATE TABLE `DecTable` (
-  `a` int(11) DEFAULT NULL,
+  `a` int DEFAULT NULL,
   `c1` decimal(3,2) DEFAULT NULL,
   `c2` decimal(9,2) DEFAULT NULL,
   `c3` decimal(22,2) DEFAULT NULL,
   `c4` decimal(31,2) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
 -- 9/11 - 0 ---------------------------------------------------------------
 
 INSERT INTO DecTable VALUES (1, -1.23, -1234567.89, -12345678901234567890.12, -12345678901234567890123456789.01);
@@ -864,7 +864,7 @@ CREATE TABLE StrTable
 .desc StrTable
 Field Type             Null Key Default Extra
 ----- ---------------- ---- --- ------- -----
-a     int(11)          YES      ?       
+a     int              YES      ?       
 c1    varchar(255)     YES      ?       
 c2    char(1)          YES      ?       
 c3    char(5)          YES      ?       
@@ -873,13 +873,13 @@ c5    set('one','two') YES      ?
 -- 16/15 - 0 --------------------------------------------------------------
 .desc -s StrTable
 CREATE TABLE `StrTable` (
-  `a` int(11) DEFAULT NULL,
-  `c1` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `c2` char(1) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `c3` char(5) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `c4` text COLLATE utf8_unicode_ci,
-  `c5` set('one','two') COLLATE utf8_unicode_ci DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci
+  `a` int DEFAULT NULL,
+  `c1` varchar(255) DEFAULT NULL,
+  `c2` char(1) DEFAULT NULL,
+  `c3` char(5) DEFAULT NULL,
+  `c4` text,
+  `c5` set('one','two') DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
 -- 16/16 - 0 --------------------------------------------------------------
 
 INSERT INTO StrTable VALUES (1, 'aa', 'A', 'abcde', 'aaaaa', 'one');
@@ -989,8 +989,8 @@ ResultSet Column Count                       6
     Catalog                                      vagrant
     Schema                                       
     Table Name                                   StrTable
-    Display Size                                 21845
-    Precision                                    21845
+    Display Size                                 16383
+    Precision                                    16383
     Scale                                        0
     Auto Increment                               N
     Case Sensitive                               N
@@ -1126,8 +1126,8 @@ ResultSet Column Count                       6
     Catalog                                      vagrant
     Schema                                       
     Table Name                                   StrTable
-    Display Size                                 21845
-    Precision                                    21845
+    Display Size                                 16383
+    Precision                                    16383
     Scale                                        0
     Auto Increment                               N
     Case Sensitive                               N
@@ -1208,7 +1208,7 @@ CREATE TABLE BinTable
 .desc BinTable
 Field Type              Null Key Default Extra
 ----- ----------------- ---- --- ------- -----
-a     int(11)           YES      ?       
+a     int               YES      ?       
 c1    binary(10)        YES      ?       
 c2    varbinary(10)     YES      ?       
 c3    blob              YES      ?       
@@ -1216,12 +1216,12 @@ c4    enum('a','b','c') YES      ?
 -- 23/20 - 0 --------------------------------------------------------------
 .desc -s BinTable
 CREATE TABLE `BinTable` (
-  `a` int(11) DEFAULT NULL,
+  `a` int DEFAULT NULL,
   `c1` binary(10) DEFAULT NULL,
   `c2` varbinary(10) DEFAULT NULL,
   `c3` blob,
-  `c4` enum('a','b','c') CHARACTER SET binary DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci
+  `c4` enum('a','b','c') CHARACTER SET binary COLLATE binary DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
 -- 23/21 - 0 --------------------------------------------------------------
 
 INSERT INTO BinTable VALUES (1, X'deadbeef', X'deadbeef', X'deadbeef', 'a');
@@ -1504,14 +1504,14 @@ CREATE TABLE TimeTable
 .format table
 -- 30/24 - 0 --------------------------------------------------------------
 .desc TimeTable
-Field Type      Null Key Default           Extra
------ --------- ---- --- ----------------- ---------------------------
-a     int(11)   YES      ?                 
-c1    date      YES      ?                 
-c2    time      YES      ?                 
-c3    datetime  YES      ?                 
-c4    timestamp NO       CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP
-c5    year(4)   YES      ?                 
+Field Type      Null Key Default Extra
+----- --------- ---- --- ------- -----
+a     int       YES      ?       
+c1    date      YES      ?       
+c2    time      YES      ?       
+c3    datetime  YES      ?       
+c4    timestamp YES      ?       
+c5    year      YES      ?       
 -- 30/25 - 0 --------------------------------------------------------------
 
 INSERT INTO TimeTable VALUES (1, '2001-02-03', '12:34:56', '2001-02-03 12:34:56', '2001-02-03 12:34:56', 2001);
@@ -1628,7 +1628,7 @@ ResultSet Column Count                       6
     Case Sensitive                               N
     Currency                                     N
     Definitely Writable                          Y
-    Nullable                                     0
+    Nullable                                     1
     Read Only                                    N
     Searchable                                   Y
     Signed                                       N
@@ -1765,7 +1765,7 @@ ResultSet Column Count                       6
     Case Sensitive                               N
     Currency                                     N
     Definitely Writable                          Y
-    Nullable                                     0
+    Nullable                                     1
     Read Only                                    N
     Searchable                                   Y
     Signed                                       N
