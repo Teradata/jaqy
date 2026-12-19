@@ -24,9 +24,6 @@ import org.apache.parquet.hadoop.metadata.CompressionCodecName;
 
 import com.teradata.jaqy.JaqyException;
 
-import io.airlift.compress.lz4.Lz4HadoopStreams;
-import io.airlift.compress.lzo.LzoHadoopStreams;
-
 /**
  * Parquet codecs which do not need Hadoop or, on most platforms, native
  * libraries.
@@ -61,9 +58,9 @@ public class JaqyParquetCodecFactory implements CompressionCodecFactory
                 case LZ4_RAW:
                     return BytesInput.from (CompressionUtils.compressLz4 (bytes));
                 case LZ4:
-                    return BytesInput.from (CompressionUtils.compressHadoop (new Lz4HadoopStreams (), bytes));
+                    return BytesInput.from (CompressionUtils.compressLz4Hadoop (bytes));
                 case LZO:
-                    return BytesInput.from (CompressionUtils.compressHadoop (new LzoHadoopStreams (), bytes));
+                    return BytesInput.from (CompressionUtils.compressLzo (bytes));
                 default:
                     throw new IOException (m_name + " compression is not supported.");
             }
@@ -110,10 +107,10 @@ public class JaqyParquetCodecFactory implements CompressionCodecFactory
                     result = CompressionUtils.decompressLz4 (bytes, size);
                     break;
                 case LZ4:
-                    result = CompressionUtils.decompressHadoop (new Lz4HadoopStreams (), bytes, size);
+                    result = CompressionUtils.decompressLz4Hadoop (bytes, size);
                     break;
                 case LZO:
-                    result = CompressionUtils.decompressHadoop (new LzoHadoopStreams (), bytes, size);
+                    result = CompressionUtils.decompressLzo (bytes, size);
                     break;
                 case BROTLI:
                     result = CompressionUtils.decompressBrotli (bytes, size);
@@ -154,9 +151,8 @@ public class JaqyParquetCodecFactory implements CompressionCodecFactory
         // Fail before anything is written.
         if (name == CompressionCodecName.BROTLI)
             throw new JaqyException ("Exporting with brotli compression is not supported.");
-        if (!CompressionUtils.PURE_JAVA &&
-            (name == CompressionCodecName.LZ4 || name == CompressionCodecName.LZ4_RAW || name == CompressionCodecName.LZO))
-            throw new JaqyException ("LZ4 and LZO compression are not supported on big endian platforms.");
+        if (name == CompressionCodecName.LZO && !CompressionUtils.PURE_JAVA)
+            throw new JaqyException ("LZO compression is not supported on big endian platforms.");
         return new CompressorImpl (name);
     }
 

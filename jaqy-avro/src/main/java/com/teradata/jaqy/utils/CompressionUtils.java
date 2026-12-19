@@ -17,15 +17,21 @@ package com.teradata.jaqy.utils;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.BufferOverflowException;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.Arrays;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
+import org.apache.commons.compress.compressors.lz4.BlockLZ4CompressorInputStream;
+import org.apache.commons.compress.compressors.lz4.BlockLZ4CompressorOutputStream;
 import org.brotli.dec.BrotliInputStream;
 import org.tukaani.xz.LZMA2Options;
 import org.tukaani.xz.XZInputStream;
@@ -39,6 +45,8 @@ import io.airlift.compress.Decompressor;
 import io.airlift.compress.hadoop.HadoopStreams;
 import io.airlift.compress.lz4.Lz4Compressor;
 import io.airlift.compress.lz4.Lz4Decompressor;
+import io.airlift.compress.lz4.Lz4HadoopStreams;
+import io.airlift.compress.lzo.LzoHadoopStreams;
 import io.airlift.compress.snappy.SnappyCompressor;
 import io.airlift.compress.snappy.SnappyDecompressor;
 import io.airlift.compress.zstd.ZstdCompressor;
@@ -50,7 +58,8 @@ import io.airlift.compress.zstd.ZstdInputStream;
  *
  * The pure Java library is used where possible, so that the native libraries
  * for most platforms do not have to be in the plugin.  It only works on little
- * endian platforms.  The native libraries are used for the others.
+ * endian platforms.  The others use the native libraries for Snappy and
+ * Zstandard, and commons-compress, which is in jaqy, for LZ4.
  *
  * @author  Heng Yuan
  */
@@ -58,14 +67,7 @@ public class CompressionUtils
 {
     public final static boolean PURE_JAVA = ByteOrder.nativeOrder () == ByteOrder.LITTLE_ENDIAN;
 
-    /**
-     * LZ4 and LZO do not have native libraries to fall back on.
-     */
-    private static void checkPureJava () throws IOException
-    {
-        if (!PURE_JAVA)
-            throw new IOException ("LZ4 and LZO compression are not supported on big endian platforms.");
-    }
+    private final static int HADOOP_BLOCK_SIZE = 128 * 1024;
 
     private static byte[] compress (Compressor compressor, byte[] bytes)
     {
@@ -147,22 +149,127 @@ public class CompressionUtils
 
     public static byte[] compressLz4 (byte[] bytes) throws IOException
     {
-        checkPureJava ();
-        return compress (new Lz4Compressor (), bytes);
+        if (PURE_JAVA)
+            return compress (new Lz4Compressor (), bytes);
+        return compressLz4Portable (bytes, 0, bytes.length);
     }
 
     public static byte[] decompressLz4 (byte[] bytes, int size) throws IOException
     {
-        checkPureJava ();
-        return decompress (new Lz4Decompressor (), bytes, size);
+        if (PURE_JAVA)
+            return decompress (new Lz4Decompressor (), bytes, size);
+        return decompressLz4Portable (bytes, 0, bytes.length);
+    }
+
+    /**
+     * LZ4 compression which works on all platforms, but is slower.
+     */
+    static byte[] compressLz4Portable (byte[] bytes, int offset, int length) throws IOException
+    {
+        // commons-compress cannot handle empty data.
+        if (length == 0)
+            return new byte[1];
+        ByteArrayOutputStream bos = new ByteArrayOutputStream ();
+        try (OutputStream os = new BlockLZ4CompressorOutputStream (bos))
+        {
+            os.write (bytes, offset, length);
+        }
+        return bos.toByteArray ();
+    }
+
+    static byte[] decompressLz4Portable (byte[] bytes, int offset, int length) throws IOException
+    {
+        try (InputStream is = new BlockLZ4CompressorInputStream (new ByteArrayInputStream (bytes, offset, length)))
+        {
+            return readFully (is);
+        }
+    }
+
+    public static byte[] compressLz4Hadoop (byte[] bytes) throws IOException
+    {
+        if (PURE_JAVA)
+            return compressHadoop (new Lz4HadoopStreams (), bytes);
+        return compressLz4HadoopPortable (bytes);
+    }
+
+    public static byte[] decompressLz4Hadoop (byte[] bytes, int size) throws IOException
+    {
+        if (PURE_JAVA)
+            return decompressHadoop (new Lz4HadoopStreams (), bytes, size);
+        return decompressLz4HadoopPortable (bytes, size);
+    }
+
+    /**
+     * Each block has the uncompressed size, followed by one or more chunks.
+     * Each chunk has the compressed size, followed by the compressed data.
+     */
+    static byte[] compressLz4HadoopPortable (byte[] bytes) throws IOException
+    {
+        ByteArrayOutputStream bos = new ByteArrayOutputStream ();
+        DataOutputStream os = new DataOutputStream (bos);
+        for (int offset = 0; offset < bytes.length; offset += HADOOP_BLOCK_SIZE)
+        {
+            int length = Math.min (HADOOP_BLOCK_SIZE, bytes.length - offset);
+            byte[] compressed = compressLz4Portable (bytes, offset, length);
+            os.writeInt (length);
+            os.writeInt (compressed.length);
+            os.write (compressed);
+        }
+        return bos.toByteArray ();
+    }
+
+    static byte[] decompressLz4HadoopPortable (byte[] bytes, int size) throws IOException
+    {
+        ByteBuffer input = ByteBuffer.wrap (bytes);
+        ByteBuffer output = ByteBuffer.allocate (size);
+        try
+        {
+            while (output.hasRemaining ())
+            {
+                int end = output.position () + input.getInt ();
+                while (output.position () < end)
+                {
+                    int length = input.getInt ();
+                    if (length <= 0 || length > input.remaining ())
+                        throw new IOException ("Invalid LZ4 data.");
+                    output.put (decompressLz4Portable (bytes, input.position (), length));
+                    input.position (input.position () + length);
+                }
+            }
+        }
+        catch (BufferUnderflowException | BufferOverflowException ex)
+        {
+            throw new IOException ("Invalid LZ4 data.", ex);
+        }
+        return output.array ();
+    }
+
+    public static byte[] compressLzo (byte[] bytes) throws IOException
+    {
+        checkLzo ();
+        return compressHadoop (new LzoHadoopStreams (), bytes);
+    }
+
+    public static byte[] decompressLzo (byte[] bytes, int size) throws IOException
+    {
+        checkLzo ();
+        return decompressHadoop (new LzoHadoopStreams (), bytes, size);
+    }
+
+    /**
+     * There is no alternative to the pure Java library for LZO.
+     */
+    private static void checkLzo () throws IOException
+    {
+        if (!PURE_JAVA)
+            throw new IOException ("LZO compression is not supported on big endian platforms.");
     }
 
     /**
      * Compresses the data in the block format of Hadoop.
      */
-    public static byte[] compressHadoop (HadoopStreams streams, byte[] bytes) throws IOException
+    private static byte[] compressHadoop (HadoopStreams streams, byte[] bytes) throws IOException
     {
-        checkPureJava ();
         ByteArrayOutputStream bos = new ByteArrayOutputStream ();
         try (OutputStream os = streams.createOutputStream (bos))
         {
@@ -171,9 +278,8 @@ public class CompressionUtils
         return bos.toByteArray ();
     }
 
-    public static byte[] decompressHadoop (HadoopStreams streams, byte[] bytes, int size) throws IOException
+    private static byte[] decompressHadoop (HadoopStreams streams, byte[] bytes, int size) throws IOException
     {
-        checkPureJava ();
         try (InputStream is = streams.createInputStream (new ByteArrayInputStream (bytes)))
         {
             return readFully (is, size);

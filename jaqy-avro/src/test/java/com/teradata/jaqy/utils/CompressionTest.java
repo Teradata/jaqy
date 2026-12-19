@@ -98,6 +98,37 @@ public class CompressionTest
         }
     }
 
+    /**
+     * The code used on big endian platforms has to understand the one used on
+     * the others, and vice versa.
+     */
+    @Test
+    public void testPortableLz4 () throws IOException
+    {
+        for (byte[] sample : getSamples ())
+        {
+            int size = sample.length;
+            byte[] compressed = CompressionUtils.compressLz4Portable (sample, 0, size);
+            Assert.assertArrayEquals (sample, CompressionUtils.decompressLz4Portable (compressed, 0, compressed.length));
+            Assert.assertArrayEquals (sample, CompressionUtils.decompressLz4 (compressed, size));
+            compressed = CompressionUtils.compressLz4 (sample);
+            Assert.assertArrayEquals (sample, CompressionUtils.decompressLz4Portable (compressed, 0, compressed.length));
+
+            compressed = CompressionUtils.compressLz4HadoopPortable (sample);
+            Assert.assertArrayEquals (sample, CompressionUtils.decompressLz4HadoopPortable (compressed, size));
+            Assert.assertArrayEquals (sample, CompressionUtils.decompressLz4Hadoop (compressed, size));
+            compressed = CompressionUtils.compressLz4Hadoop (sample);
+            Assert.assertArrayEquals (sample, CompressionUtils.decompressLz4HadoopPortable (compressed, size));
+        }
+    }
+
+    @Test (expected = IOException.class)
+    public void testPortableLz4Truncated () throws IOException
+    {
+        byte[] compressed = CompressionUtils.compressLz4HadoopPortable (new byte[1000]);
+        CompressionUtils.decompressLz4HadoopPortable (Arrays.copyOf (compressed, compressed.length - 1), 1000);
+    }
+
     private static Codec createCodec (CodecFactory factory) throws Exception
     {
         Method method = CodecFactory.class.getDeclaredMethod ("createInstance");
