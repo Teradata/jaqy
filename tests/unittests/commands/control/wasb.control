@@ -74,7 +74,7 @@ INSERT INTO MyTable VALUES (7, 'a       b', 'c,d');
 -- error: missing container name.
 -- 8/13 - 0 ---------------------------------------------------------------
 .wasb create A#!@#$
--- error: Bad Request
+-- error: The specified resource name contains invalid characters.
 -- 8/14 - 0 ---------------------------------------------------------------
 
 .export csv -c utf-8 wasb://testcontainer@/file1.csv
@@ -146,6 +146,7 @@ a,b,c
 -- error: missing container name.
 -- 12/29 - 0 --------------------------------------------------------------
 .wasb delete A#@%
+-- error: The specified resource name contains invalid characters.
 -- 12/30 - 0 --------------------------------------------------------------
 .close
 -- 12/31 - 0 --------------------------------------------------------------

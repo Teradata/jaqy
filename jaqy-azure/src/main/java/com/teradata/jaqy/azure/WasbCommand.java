@@ -15,10 +15,9 @@
  */
 package com.teradata.jaqy.azure;
 
-import com.microsoft.azure.storage.blob.CloudBlob;
-import com.microsoft.azure.storage.blob.CloudBlobClient;
-import com.microsoft.azure.storage.blob.CloudBlobContainer;
-import com.microsoft.azure.storage.blob.ListBlobItem;
+import com.azure.storage.blob.BlobClient;
+import com.azure.storage.blob.BlobContainerClient;
+import com.azure.storage.blob.models.BlobItem;
 import com.teradata.jaqy.CommandArgumentType;
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.PropertyTable;
@@ -95,20 +94,22 @@ class WasbCommand extends JaqyCommandAdapter
             {
                 interpreter.error (ErrorMessage.CONTAINER_NAME_MISSING);
             }
-            CloudBlobClient client = AzureUtils.getBlobClient (interpreter, null);
-            CloudBlobContainer container = client.getContainerReference (args[1]);
-            if (!container.exists ())
-            {
-                interpreter.error (ErrorMessage.CONTAINER_NOT_EXIST);
-            }
-            Iterable<ListBlobItem> items = container.listBlobs ();
             PropertyTable pt = new PropertyTable (new String[]{ "URIs" });
-            String prefix = container.getUri ().toString ();
-            int prefixLen = prefix.length () + 1;
-            for (ListBlobItem item : items)
+            try
             {
-                String n = item.getUri ().toString ().substring (prefixLen);
-                pt.addRow (new String[]{ n });
+                BlobContainerClient container = AzureUtils.getContainer (null, args[1], interpreter);
+                if (!container.exists ())
+                {
+                    interpreter.error (ErrorMessage.CONTAINER_NOT_EXIST);
+                }
+                for (BlobItem item : container.listBlobsByHierarchy (""))
+                {
+                    pt.addRow (new String[]{ item.getName () });
+                }
+            }
+            catch (RuntimeException ex)
+            {
+                throw AzureUtils.getException (ex);
             }
             interpreter.print (pt);
         }
@@ -124,26 +125,29 @@ class WasbCommand extends JaqyCommandAdapter
             {
                 interpreter.error (ErrorMessage.PROTOCOL_INVALID);
             }
-            CloudBlobContainer container = AzureUtils.getContainer(info.account, info.container, interpreter);
-            if (!container.exists ())
+            try
             {
-                interpreter.error (ErrorMessage.CONTAINER_NOT_EXIST);
+                BlobContainerClient container = AzureUtils.getContainer (info.account, info.container, interpreter);
+                if (!container.exists ())
+                {
+                    interpreter.error (ErrorMessage.CONTAINER_NOT_EXIST);
+                }
+                if (info.file == null ||
+                    info.file.length () == 0)
+                {
+                    interpreter.error (ErrorMessage.BLOB_INVALID_NAME);
+                }
+                BlobClient blob = container.getBlobClient (info.file);
+                if (!blob.exists ())
+                {
+                    interpreter.error (ErrorMessage.BLOB_NOT_EXIST);
+                }
+                blob.delete ();
             }
-            if (info.file == null ||
-                info.file.length () == 0)
+            catch (RuntimeException ex)
             {
-                interpreter.error (ErrorMessage.BLOB_INVALID_NAME);
+                throw AzureUtils.getException (ex);
             }
-            //
-            // We use getBlockBlobReference call here since it does not check
-            // if the blob's type
-            //
-            CloudBlob blob = container.getBlockBlobReference (info.file);
-            if (!blob.exists ())
-            {
-                interpreter.error (ErrorMessage.BLOB_NOT_EXIST);
-            }
-            blob.delete ();
         }
         else
         {
