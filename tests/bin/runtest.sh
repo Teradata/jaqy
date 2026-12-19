@@ -60,7 +60,7 @@ if [ -f /usr/lib/jvm/java-8-openjdk-amd64/bin/java ]; then
 	JAVA=/usr/lib/jvm/java-8-openjdk-amd64/bin/java
 fi
 
-CODECOV_STR="${JAQY_HOME}/lib/clover-runtime-4.4.1.jar"
+CODECOV_STR="${JAQY_HOME}/lib/clover-runtime-5.1.1.jar"
 JAQY_STR="-classpath ${JAQY_HOME}/dist/jaqy-1.2.0.jar:${JAQY_HOME}/jaqy-s3/target/jaqy-s3-1.2.0.jar:${JAQY_HOME}/jaqy-azure/target/jaqy-azure-1.2.0.jar:${JAQY_HOME}/jaqy-avro/target/jaqy-avro-1.2.0.jar"
 MAIN_STR="com.teradata.jaqy.Main"
 
