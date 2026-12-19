@@ -34,16 +34,16 @@ INSERT INTO numTable1 VALUES (?,?,?,?,?,?,?,?)
 -- 3/4 - 0 ----------------------------------------------------------------
 
 .desc numTable1
-Field Type    Null Key Default Extra
------ ------- ---- --- ------- -----
-id    int(11) NO       ?       
-int1  int(11) NO       ?       
-int2  int(11) NO       ?       
-int4  int(11) NO       ?       
-int8  double  NO       ?       
-dec   double  NO       ?       
-f4    double  NO       ?       
-f8    double  NO       ?       
+Field Type   Null Key Default Extra
+----- ------ ---- --- ------- -----
+id    int    NO       ?       
+int1  int    NO       ?       
+int2  int    NO       ?       
+int4  int    NO       ?       
+int8  double NO       ?       
+dec   double NO       ?       
+f4    double NO       ?       
+f8    double NO       ?       
 -- 3/5 - 0 ----------------------------------------------------------------
 SELECT * FROM numTable1 ORDER BY 1;
 -- success --
@@ -80,11 +80,11 @@ INSERT INTO numTable1 VALUES (?, ?, ?, ?, ?, ?, ?, ?);
 .desc numTable1
 Field Type         Null Key Default Extra
 ----- ------------ ---- --- ------- -----
-id    int(11)      YES      ?       
-int1  tinyint(4)   YES      ?       
-int2  smallint(6)  YES      ?       
-int4  int(11)      YES      ?       
-int8  bigint(20)   YES      ?       
+id    int          YES      ?       
+int1  tinyint      YES      ?       
+int2  smallint     YES      ?       
+int4  int          YES      ?       
+int8  bigint       YES      ?       
 dec   decimal(5,2) YES      ?       
 f4    float        YES      ?       
 f8    double       YES      ?       

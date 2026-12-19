@@ -1,23 +1,22 @@
 services:
   mysql:
-    image: circleci/mysql:5.7
+    image: mysql:9.7.4
     environment:
-      - MYSQL_ROOT_PASSWORD=
       - MYSQL_ALLOW_EMPTY_PASSWORD=true
       - MYSQL_DATABASE=vagrant
     ports:
       - "3306:3306"
   postgres:
-    image: circleci/postgres:10-alpine-postgis
+    image: postgres:19.0-alpine
     environment:
       - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=
+      - POSTGRES_HOST_AUTH_METHOD=trust
       - TZ=GMT+2
       - PGTZ=GMT+2
     ports:
       - "5432:5432"
   sqlserver:
-    image: mcr.microsoft.com/mssql/server:2017-CU8-ubuntu
+    image: mcr.microsoft.com/mssql/server:2025-CU11-GDR1-ubuntu-24.04
     environment:
       - ACCEPT_EULA=Y
       - SA_PASSWORD=yourStrong(!)Password

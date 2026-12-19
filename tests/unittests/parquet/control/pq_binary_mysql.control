@@ -18,7 +18,7 @@ CREATE TABLE MyTable(a INTEGER, b binary(10), e varbinary (10));
 .desc MyTable
 Field Type          Null Key Default Extra
 ----- ------------- ---- --- ------- -----
-a     int(11)       YES      ?       
+a     int           YES      ?       
 b     binary(10)    YES      ?       
 e     varbinary(10) YES      ?       
 -- 2/3 - 0 ----------------------------------------------------------------

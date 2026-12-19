@@ -28,10 +28,10 @@ INSERT INTO unicodeTable1 VALUES (?,?)
 -- 3/4 - 0 ----------------------------------------------------------------
 
 .desc unicodeTable1
-Field Type    Null Key Default Extra
------ ------- ---- --- ------- -----
-甲     int(11) NO       ?       
-乙     text    NO       ?       
+Field Type Null Key Default Extra
+----- ---- ---- --- ------- -----
+甲     int  NO       ?       
+乙     text NO       ?       
 -- 3/5 - 0 ----------------------------------------------------------------
 SELECT * FROM unicodeTable1 ORDER BY 1;
 -- success --
@@ -62,10 +62,10 @@ INSERT INTO unicodeTable2 VALUES (?,?)
 -- 7/7 - 0 ----------------------------------------------------------------
 
 .desc unicodeTable2
-Field Type    Null Key Default Extra
------ ------- ---- --- ------- -----
-a     int(11) NO       ?       
-b     text    NO       ?       
+Field Type Null Key Default Extra
+----- ---- ---- --- ------- -----
+a     int  NO       ?       
+b     text NO       ?       
 -- 7/8 - 0 ----------------------------------------------------------------
 SELECT * FROM unicodeTable2 ORDER BY 1;
 -- success --
@@ -96,10 +96,10 @@ INSERT INTO unicodeTable3 VALUES (?,?)
 -- 11/10 - 0 --------------------------------------------------------------
 
 .desc unicodeTable3
-Field Type    Null Key Default Extra
------ ------- ---- --- ------- -----
-a     int(11) NO       ?       
-b     text    NO       ?       
+Field Type Null Key Default Extra
+----- ---- ---- --- ------- -----
+a     int  NO       ?       
+b     text NO       ?       
 -- 11/11 - 0 --------------------------------------------------------------
 SELECT * FROM unicodeTable3 ORDER BY 1;
 -- success --

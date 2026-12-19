@@ -18,7 +18,7 @@ CREATE TABLE MyTable(a TINYINT, b NVARCHAR(100), c REAL);
 .desc MyTable
 Field Type         Null Key Default Extra
 ----- ------------ ---- --- ------- -----
-a     tinyint(4)   YES      ?       
+a     tinyint      YES      ?       
 b     varchar(100) YES      ?       
 c     double       YES      ?       
 -- 2/3 - 0 ----------------------------------------------------------------
@@ -96,11 +96,11 @@ INSERT INTO MyTable VALUES (?,?,?)
 -- 13/8 - 0 ---------------------------------------------------------------
 
 .desc MyTable
-Field Type    Null Key Default Extra
------ ------- ---- --- ------- -----
-a     int(11) YES      ?       
-b     text    YES      ?       
-c     double  YES      ?       
+Field Type   Null Key Default Extra
+----- ------ ---- --- ------- -----
+a     int    YES      ?       
+b     text   YES      ?       
+c     double YES      ?       
 -- 13/9 - 0 ---------------------------------------------------------------
 SELECT * FROM MyTable ORDER BY a;
 -- success --
