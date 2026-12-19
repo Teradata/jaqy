@@ -60,3 +60,18 @@ to execute the unit tests.
 	mvn clean package
 	# run standalone CLI tests
 	tests/bin/testall.sh
+
+Building the Documentation
+--------------------------
+
+The documentation is in docs_src/.  When it is changed in the master branch,
+GitHub Actions builds it and updates https://teradata.github.io/jaqy/ .
+
+To see the changes locally, use Python 3.13 or later.
+
+.. code-block::	bash
+
+	pip install -r docs_src/requirements.txt
+	./make.sh docs
+
+The result is in docs_src/_build/html/.

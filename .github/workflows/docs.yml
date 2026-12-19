@@ -1,0 +1,65 @@
+name: Documentation
+
+# Build the documentation in docs_src, and publish it to
+# https://teradata.github.io/jaqy/ when it is changed in the master branch.
+
+on:
+  pull_request:
+    paths:
+      - docs_src/**
+      - LICENSE.txt
+      - .github/workflows/docs.yml
+  push:
+    branches: [master]
+    paths:
+      - docs_src/**
+      - LICENSE.txt
+      - .github/workflows/docs.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # The copy in coconut2015/jaqy does not have a web site.
+    if: github.repository == 'Teradata/jaqy'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: docs_src/requirements.txt
+
+      - name: Install Sphinx
+        run: pip install -r docs_src/requirements.txt
+
+      - name: Build
+        run: make -C docs_src html SPHINXOPTS="--fail-on-warning --keep-going"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs_src/_build/html
+
+  publish:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

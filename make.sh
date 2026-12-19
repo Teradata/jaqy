@@ -18,7 +18,9 @@ fi
 case "$BUILD" in
 	doc|docs)
 		cd docs_src
-		make docs
+		# The output is in docs_src/_build/html.  The web site is updated by
+		# .github/workflows/docs.yml .
+		make clean html
 		;;
 	pkg)
 		mvn clean package -Dmaven.test.skip=true && cp jaqy-avro/target/jaqy-avro*.jar jaqy-s3/target/jaqy-s3*.jar jaqy-azure/target/jaqy-azure*.jar dist
