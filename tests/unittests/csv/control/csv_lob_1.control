@@ -74,7 +74,7 @@ DELETE FROM MyTable;
 .import csv -h -e UTF-16LE -j2 -k3 file1.csv
 -- 11/8 - 0 ---------------------------------------------------------------
 INSERT INTO MyTable VALUES (?, ?, ?);
--- success. update count = 1
+-- success. update count = 0
 -- 12/8 - 0 ---------------------------------------------------------------
 
 SELECT * FROM MyTable ORDER BY a;

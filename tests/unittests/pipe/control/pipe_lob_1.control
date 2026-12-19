@@ -169,33 +169,9 @@ SELECT * FROM LobTable ORDER BY a;
 INSERT INTO LobTable VALUES (?, ?, ?);
 Parameter Count                              3
   Index                                        1
-    Type                                         VARCHAR
-    SQL Type                                     VARCHAR
-    Java Class                                   java.lang.String
-    Precision                                    0
-    Scale                                        0
-    Nullable                                     1
-    Signed                                       Y
-    Mode                                         IN
   Index                                        2
-    Type                                         VARCHAR
-    SQL Type                                     VARCHAR
-    Java Class                                   java.lang.String
-    Precision                                    0
-    Scale                                        0
-    Nullable                                     1
-    Signed                                       Y
-    Mode                                         IN
   Index                                        3
-    Type                                         VARCHAR
-    SQL Type                                     VARCHAR
-    Java Class                                   java.lang.String
-    Precision                                    0
-    Scale                                        0
-    Nullable                                     1
-    Signed                                       Y
-    Mode                                         IN
--- success. update count = 1
+-- success. update count = 0
 -- 20/26 - 1 --------------------------------------------------------------
 
 SELECT * FROM LobTable ORDER BY a;

@@ -6,7 +6,7 @@ Jaqy Console 1.2.0
 .run ../common/sqlserver_setup.sql
 -- Running script: ../common/sqlserver_setup.sql
 -- 0/1 - 0 ----------------------------------------------------------------
-.open -u sa -p yourStrong(!)Password sqlserver://localhost
+.open -u sa -p yourStrong(!)Password sqlserver://localhost;encrypt=false
 -- 0/2 - 0 ----------------------------------------------------------------
 .run ../common/ansi_types.sql
 -- Running script: ../common/ansi_types.sql
@@ -245,9 +245,11 @@ Test
 -- 32/3 - 0 ---------------------------------------------------------------
 SELECT CAST('12:03:04-08:00' AS TIME WITH TIME ZONE) AS Test;
 -- failure 156: [S0001] Incorrect syntax near the keyword 'WITH'.
+-- cause   319: [S0001] Incorrect syntax near the keyword 'with'. If this statement is a common table expression, an xmlnamespaces clause or a change tracking context clause, the previous statement must be terminated with a semicolon.
 -- 33/3 - 0 ---------------------------------------------------------------
 SELECT CAST('12:03:04.12-08:00' AS TIME(2) WITH TIME ZONE) AS Test;
 -- failure 156: [S0001] Incorrect syntax near the keyword 'WITH'.
+-- cause   319: [S0001] Incorrect syntax near the keyword 'with'. If this statement is a common table expression, an xmlnamespaces clause or a change tracking context clause, the previous statement must be terminated with a semicolon.
 -- 34/3 - 0 ---------------------------------------------------------------
 SELECT CAST('2001-02-03 12:03:04' AS TIMESTAMP) AS Test;
 -- success --
@@ -258,12 +260,15 @@ Test
 -- 35/3 - 0 ---------------------------------------------------------------
 SELECT CAST('2001-02-03 12:03:04.12' AS TIMESTAMP(2)) AS Test;
 -- failure 291: [S0001] CAST or CONVERT: invalid attributes specified for type 'timestamp'
+-- cause   16945: [S0001] The cursor was not declared.
 -- 36/3 - 0 ---------------------------------------------------------------
 SELECT CAST('2001-02-03 12:03:04-08:00' AS TIMESTAMP WITH TIME ZONE) AS Test;
 -- failure 156: [S0001] Incorrect syntax near the keyword 'WITH'.
+-- cause   319: [S0001] Incorrect syntax near the keyword 'with'. If this statement is a common table expression, an xmlnamespaces clause or a change tracking context clause, the previous statement must be terminated with a semicolon.
 -- 37/3 - 0 ---------------------------------------------------------------
 SELECT CAST('2001-02-03 12:03:04.12-08:00' AS TIMESTAMP(2) WITH TIME ZONE) AS Test;
 -- failure 156: [S0001] Incorrect syntax near the keyword 'WITH'.
+-- cause   319: [S0001] Incorrect syntax near the keyword 'with'. If this statement is a common table expression, an xmlnamespaces clause or a change tracking context clause, the previous statement must be terminated with a semicolon.
 -- 38/3 - 0 ---------------------------------------------------------------
 
 --------------------------------------------------------------------------
@@ -273,9 +278,11 @@ SELECT CAST('2001-02-03 12:03:04.12-08:00' AS TIMESTAMP(2) WITH TIME ZONE) AS Te
 -- Boolean type
 SELECT TRUE AS Test;
 -- failure 207: [S0001] Invalid column name 'TRUE'.
+-- cause   16945: [S0001] The cursor was not declared.
 -- 39/3 - 0 ---------------------------------------------------------------
 SELECT FALSE AS Test;
 -- failure 207: [S0001] Invalid column name 'FALSE'.
+-- cause   16945: [S0001] The cursor was not declared.
 -- 40/3 - 0 ---------------------------------------------------------------
 
 -- Distinct Types
@@ -285,6 +292,7 @@ CREATE TYPE MyInt AS INTEGER FINAL;
 
 SELECT CAST(123 AS MyINT) AS Test;
 -- failure 243: [S0001] Type MyINT is not a defined system type.
+-- cause   16945: [S0001] The cursor was not declared.
 -- 42/3 - 0 ---------------------------------------------------------------
 
 DROP TYPE MyInt;
@@ -312,9 +320,11 @@ SELECT XMLELEMENT(NAME 'Customer', XMLATTRIBUTES('123' AS id), XMLFOREST('Joe' A
 --------------------------------------------------------------------------
 SELECT CAST('POINT(1 1)' AS ST_GEOMETRY) AS Test;
 -- failure 243: [S0001] Type ST_GEOMETRY is not a defined system type.
+-- cause   16945: [S0001] The cursor was not declared.
 -- 46/3 - 0 ---------------------------------------------------------------
 SELECT CAST('POINT(1 1)' AS ST_GEOMETRY).ST_MBR () AS Test;
 -- failure 243: [S0001] Type ST_GEOMETRY is not a defined system type.
+-- cause   16945: [S0001] The cursor was not declared.
 -- 47/3 - 0 ---------------------------------------------------------------
 .close
 -- 47/4 - 0 ---------------------------------------------------------------

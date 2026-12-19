@@ -9,7 +9,7 @@ Jaqy Console 1.2.0
 .open -u postgres postgresql://localhost/?stringtype=unspecified
 -- 0/2 - 0 ----------------------------------------------------------------
 
--- Listing tables: .public.mytable
+-- Listing tables: postgres.public.mytable
 
 CREATE TABLE MyTable
 (

@@ -24,7 +24,7 @@ CREATE TABLE MyTable
 -- success. update count = 0
 -- INSERTION --
 INSERT INTO MyTable VALUES (?,?,?,?,?)
--- success. update count = 1
+-- success. update count = 0
 -- 2/4 - 0 ----------------------------------------------------------------
 
 SELECT * FROM MyTable ORDER BY 1;

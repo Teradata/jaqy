@@ -19,6 +19,7 @@ import java.sql.Array;
 import java.sql.SQLException;
 import java.sql.SQLXML;
 import java.sql.Types;
+import java.util.Arrays;
 import java.util.Collection;
 
 import com.teradata.jaqy.Globals;
@@ -45,7 +46,22 @@ class PostgresHelper extends DefaultHelper
         String name = paramInfo.typeName;
         if (name.startsWith ("_"))
             name = name.substring (1);
+        if ("bytea".equals (name))
+            elements = toByteArrays (elements);
         return getConnection ().createArrayOf (name, elements);
+    }
+
+    /**
+     * PostgreSQL JDBC only accepts binary elements in a byte[][].
+     */
+    private static Object[] toByteArrays (Object[] elements)
+    {
+        for (Object element : elements)
+        {
+            if (element != null && !(element instanceof byte[]))
+                return elements;
+        }
+        return Arrays.copyOf (elements, elements.length, byte[][].class);
     }
 
     @Override

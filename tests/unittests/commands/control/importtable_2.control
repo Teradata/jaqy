@@ -51,7 +51,7 @@ CREATE TABLE MyTable2(a INTEGER PRIMARY KEY, b VARCHAR(200));
 .importtable -c MyTable2
 -- INSERTION --
 INSERT INTO MyTable2 VALUES (?,?)
--- failure 20: [SQLITE_MISMATCH]  Data type mismatch (datatype mismatch)
+-- failure 20: [SQLITE_MISMATCH] Data type mismatch (datatype mismatch)
 -- 11/5 - 0 ---------------------------------------------------------------
 SELECT * FROM MyTable2 ORDER BY a;
 -- success --

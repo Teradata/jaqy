@@ -27,7 +27,7 @@ CREATE TABLE numTable1
 -- success. update count = 0
 -- INSERTION --
 INSERT INTO numTable1 VALUES (?,?,?,?,?,?,?,?)
--- success. update count = 1
+-- success. update count = 0
 -- 2/4 - 0 ----------------------------------------------------------------
 
 .desc numTable1
@@ -71,7 +71,7 @@ CREATE TABLE numTable1
 .import csv -h ../common/data/number_1.csv
 -- 5/6 - 0 ----------------------------------------------------------------
 INSERT INTO numTable1 VALUES (?, ?, ?, ?, ?, ?, ?, ?);
--- success. update count = 1
+-- success. update count = 0
 -- 6/6 - 0 ----------------------------------------------------------------
 
 .desc numTable1

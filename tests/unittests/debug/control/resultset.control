@@ -53,8 +53,8 @@ ResultSet Column Count                       2
     Label                                        Test
     Type                                         INTEGER
     SQL Type                                     INTEGER
-    Java Class                                   java.lang.Object
-    Catalog                                      MyTable
+    Java Class                                   java.lang.Integer
+    Catalog                                      
     Schema                                       
     Table Name                                   MyTable
     Display Size                                 2147483647
@@ -74,8 +74,8 @@ ResultSet Column Count                       2
     Label                                        b
     Type                                         INTEGER
     SQL Type                                     INTEGER
-    Java Class                                   java.lang.Object
-    Catalog                                      MyTable
+    Java Class                                   java.lang.Integer
+    Catalog                                      
     Schema                                       
     Table Name                                   MyTable
     Display Size                                 2147483647

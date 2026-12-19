@@ -88,6 +88,7 @@ INSERT INTO BinTable VALUES ({{a}}, {{c1}});
 -- ignore begin
 SELECT * FROM BinTable ORDER BY a;
 -- ignore end
+SELECT a, encode(c1[1], 'hex') AS v FROM BinTable ORDER BY a;
 
 DROP TABLE BinTable;
 

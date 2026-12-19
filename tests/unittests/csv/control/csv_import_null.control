@@ -19,7 +19,7 @@ CREATE TABLE MyTable(a INTEGER, b INTEGER, c INTEGER, d VARCHAR(100), e VARCHAR(
 .import csv -h -f -j5 -k6 -j7 -k8 lib/null.csv
 -- 1/4 - 0 ----------------------------------------------------------------
 INSERT INTO MyTable VALUES (?, ?, ?, ?, ?, ?, ?, ?);
--- success. update count = 1
+-- success. update count = 0
 -- 2/4 - 0 ----------------------------------------------------------------
 
 SELECT * FROM MyTable ORDER BY a;

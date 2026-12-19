@@ -32,8 +32,11 @@ LOB update on copy            Yes
 -- 0/3 - 0 ----------------------------------------------------------------
 .info catalog
 TABLE_CAT
----------
-
+----------------
+circle_test
+postgres
+template1
+template_postgis
 -- 0/4 - 0 ----------------------------------------------------------------
 .info client
 NAME            MAX_LEN DEFAULT_VALUE DESCRIPTION
@@ -155,11 +158,11 @@ Max user name length         63
 Max logical LOB size         0
 -- 0/9 - 0 ----------------------------------------------------------------
 .info schema
-table_schem        table_catalog
+TABLE_SCHEM        TABLE_CATALOG
 ------------------ -------------
-information_schema ?
-pg_catalog         ?
-public             ?
+information_schema postgres
+pg_catalog         postgres
+public             postgres
 -- 0/10 - 0 ---------------------------------------------------------------
 .info server
 Name                     Value
@@ -172,7 +175,7 @@ Database product version 10.10
 Database major version   10
 Database major version   10
 Driver name              PostgreSQL JDBC Driver
-Driver version           42.2.23
+Driver version           42.7.15
 JDBC major version       4
 JDBC minor version       2
 -- 0/11 - 0 ---------------------------------------------------------------
@@ -418,7 +421,7 @@ _interval,2003,0,',',,1,t,3,t,f,f,,0,0,,,10
 _numeric,2003,1000,',',,1,f,3,f,f,f,,0,0,,,10
 _timetz,2003,6,',',,1,f,3,t,f,f,,0,0,,,10
 _bit,2003,83886080,',',,1,f,3,t,f,f,,0,0,,,10
-_varbit,2003,0,',',,1,t,3,t,f,f,,0,0,,,10
+_varbit,2003,83886080,',',,1,f,3,t,f,f,,0,0,,,10
 _refcursor,2003,0,',',,1,t,3,t,f,f,,0,0,,,10
 _regprocedure,2003,0,',',,1,t,3,t,f,f,,0,0,,,10
 _regoper,2003,0,',',,1,t,3,t,f,f,,0,0,,,10

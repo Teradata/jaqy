@@ -159,7 +159,7 @@ CREATE TABLE MyTable2
 -- success. update count = 1
 -- INSERTION --
 INSERT INTO MyTable2 VALUES (?,?,?,?)
--- success. update count = 1
+-- success. update count = 0
 -- 11/15 - 0 --------------------------------------------------------------
 SELECT * FROM MyTable2 ORDER BY a;
 -- success --
@@ -209,7 +209,7 @@ CREATE TABLE MyTable3
 -- success. update count = 1
 -- INSERTION --
 INSERT INTO MyTable3 VALUES (?,?,?,?)
--- success. update count = 1
+-- success. update count = 0
 -- 14/20 - 0 --------------------------------------------------------------
 SELECT * FROM MyTable3 ORDER BY a;
 -- success --
