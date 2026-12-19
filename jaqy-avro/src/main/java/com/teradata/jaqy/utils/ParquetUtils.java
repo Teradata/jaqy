@@ -69,6 +69,11 @@ public class ParquetUtils
 
     public static CompressionCodecName getCompressionCodecFromExtension (String name)
     {
+        // Newer versions of Parquet use .lz4hadoop instead.
+        if (name.endsWith (".lz4"))
+        {
+            return CompressionCodecName.LZ4;
+        }
         for (CompressionCodecName c : CompressionCodecName.values ())
         {
             if (c == CompressionCodecName.UNCOMPRESSED)

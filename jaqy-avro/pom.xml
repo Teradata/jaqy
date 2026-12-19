@@ -45,12 +45,12 @@ limitations under the License.
 		<dependency>
 			<groupId>org.apache.avro</groupId>
 			<artifactId>avro</artifactId>
-			<version>1.10.2</version>
+			<version>1.11.5</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.parquet</groupId>
 			<artifactId>parquet-avro</artifactId>
-			<version>1.12.0</version>
+			<version>1.16.0</version>
 		</dependency>
 		<!-- WARNING: Do not deviate from 3.3.0 for hadoop-common and
 		     hadoop-mapreduce-client-core as newer versions would add
@@ -58,27 +58,27 @@ limitations under the License.
 		<dependency>
 			<groupId>org.apache.hadoop</groupId>
 			<artifactId>hadoop-common</artifactId>
-			<version>3.3.0</version>
+			<version>3.4.3</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.hadoop</groupId>
 			<artifactId>hadoop-mapreduce-client-core</artifactId>
-			<version>3.3.0</version>
+			<version>3.4.3</version>
 		</dependency>
 		<dependency>
 			<groupId>org.xerial.snappy</groupId>
 			<artifactId>snappy-java</artifactId>
-			<version>1.1.8.4</version>
+			<version>1.1.10.12</version>
 		</dependency>
 		<dependency>
 			<groupId>org.tukaani</groupId>
 			<artifactId>xz</artifactId>
-			<version>1.9</version>
+			<version>1.13</version>
 		</dependency>
 		<dependency>
 			<groupId>org.slf4j</groupId>
 			<artifactId>slf4j-nop</artifactId>
-			<version>1.7.32</version>
+			<version>1.7.36</version>
 		</dependency>
 		<dependency>
 			<groupId>junit</groupId>
@@ -136,6 +136,8 @@ limitations under the License.
                                         <include>org/apache/hadoop/conf/Configured*.class</include>
                                         <include>org/apache/hadoop/io/**</include>
                                         <include>org/apache/hadoop/fs/*.class</include>
+                                        <include>org/apache/hadoop/fs/impl/**</include>
+                                        <include>org/apache/hadoop/fs/statistics/**</include>
                                         <include>org/apache/hadoop/security/token/**</include>
                                         <include>org/apache/hadoop/util/**</include>
                                     </includes>
@@ -223,6 +225,7 @@ limitations under the License.
 
                                     <!-- Parquet Related -->
                                     <exclude>aopalliance:*</exclude>
+                                    <exclude>ch.qos.reload4j:*</exclude>
                                     <exclude>commons-beanutils:*</exclude>
 									<exclude>commons-cli:*</exclude>
                                     <exclude>commons-codec:*</exclude>
@@ -235,6 +238,7 @@ limitations under the License.
                                     <exclude>com.fasterxml.jackson.module:*</exclude>
                                     <exclude>com.fasterxml.woodstox:*</exclude>
                                     <exclude>com.github.stephenc.jcip:*</exclude>
+                                    <exclude>com.github.pjfanning:*</exclude>
                                     <exclude>com.google.code.gson:*</exclude>
                                     <exclude>com.google.guava:failureaccess:*</exclude>
                                     <exclude>com.google.guava:listenablefuture:*</exclude>
@@ -252,6 +256,7 @@ limitations under the License.
                                     <exclude>com.sun.xml.bind:*</exclude>
                                     <exclude>dnsjava:*</exclude>
                                     <exclude>io.netty:*</exclude>
+                                    <exclude>io.dropwizard.metrics:*</exclude>
                                     <exclude>jakarta.activation:*</exclude>
                                     <exclude>jakarta.xml.bind:*</exclude>
                                     <exclude>javax.annotation:*</exclude>
@@ -273,12 +278,13 @@ limitations under the License.
                                     <exclude>org.apache.hadoop:hadoop-yarn-api:*</exclude>
                                     <exclude>org.apache.hadoop:hadoop-yarn-client:*</exclude>
                                     <exclude>org.apache.hadoop:hadoop-yarn-common:*</exclude>
-                                    <exclude>org.apache.hadoop.thirdparty:*</exclude>
+                                    <exclude>org.apache.hadoop.thirdparty:hadoop-shaded-protobuf*</exclude>
                                     <exclude>org.apache.htrace:*</exclude>
                                     <exclude>org.apache.httpcomponents:*</exclude>
                                     <exclude>org.apache.kerby:*</exclude>
                                     <exclude>org.apache.yetus:*</exclude>
                                     <exclude>org.apache.zookeeper:*</exclude>
+                                    <exclude>org.bouncycastle:*</exclude>
                                     <exclude>org.checkerframework:*</exclude>
                                     <exclude>org.codehaus.jackson:*</exclude>
                                     <exclude>org.codehaus.jettison:*</exclude>
@@ -288,6 +294,7 @@ limitations under the License.
                                     <exclude>org.eclipse.jetty.websocket:*</exclude>
                                     <exclude>org.ow2.asm:*</exclude>
                                     <exclude>org.slf4j:slf4j-log4j12:*</exclude>
+                                    <exclude>org.slf4j:slf4j-reload4j</exclude>
 								</excludes>
 							</artifactSet>
 							<transformers>
