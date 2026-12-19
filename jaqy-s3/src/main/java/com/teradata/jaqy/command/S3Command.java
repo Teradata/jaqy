@@ -64,7 +64,7 @@ public class S3Command extends JaqyCommandAdapter
         }
         else if ("region".equals (type))
         {
-            S3Utils.getS3Builder (interpreter).setRegion (setting);
+            S3Utils.setRegion (setting, interpreter);
         }
         else
         {

@@ -7,16 +7,19 @@ Both getting and uploading files are supported.  Uploading data to s3 requires
 local caching of the content in a file first.
 
 For the default credentials, please refer to
-`Working with AWS Credentials <https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/credentials.html>`__
-for the proper setup.
+`Default credentials provider chain <https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/credentials-chain.html>`__
+for the proper setup.  If there are no credentials, anonymous access is used,
+which works for publicly accessible buckets.
 
 `.s3 <command/s3.html>`__ command can be used to configure the access
-credential and region if needed.
+credential and region if needed.  A region must be set, either with this
+command or in the AWS configuration.  The bucket can be in a different region.
 
 Variables
 *********
 
-The following variables are used / set up by the path handler.
+The following variables are used / set up by the path handler.  The builder and
+the client are ``S3ClientBuilder`` and ``S3Client`` of AWS SDK for Java 2.x.
 
 +---------------+----------------------------------------------------+
 | Variable      | Description                                        |
@@ -54,4 +57,4 @@ See Also
 ********
 
 * `.s3 <command/s3.html>`__ command
-* `Working with AWS Credentials <https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/credentials.html>`__
+* `Default credentials provider chain <https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/credentials-chain.html>`__

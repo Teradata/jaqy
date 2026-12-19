@@ -20,8 +20,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
-import com.amazonaws.services.s3.AmazonS3;
 import com.teradata.jaqy.utils.FileUtils;
+
+import software.amazon.awssdk.services.s3.S3Client;
 
 /**
  * @author Heng Yuan
@@ -32,9 +33,9 @@ class S3UploadStream extends OutputStream
     private final String m_file;
     private final File m_tmpFile;
     private final FileOutputStream m_os;
-    private final AmazonS3 m_s3;
+    private final S3Client m_s3;
 
-    S3UploadStream (String bucket, String file, AmazonS3 s3) throws IOException
+    S3UploadStream (String bucket, String file, S3Client s3) throws IOException
     {
         m_bucket = bucket;
         m_file = file;
@@ -73,7 +74,7 @@ class S3UploadStream extends OutputStream
         m_os.close ();
         try
         {
-            m_s3.putObject (m_bucket, m_file, m_tmpFile);
+            m_s3.putObject (b -> b.bucket (m_bucket).key (m_file), m_tmpFile.toPath ());
         }
         finally
         {

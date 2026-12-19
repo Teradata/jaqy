@@ -89,13 +89,6 @@ hours to import the data.
 * The default schema detection algorithm works fine for the data.
 * Or just manually specify the import INSERT statement.
 
-.. warning::
-
-	For `S3 Path <../path/s3.html>`__, the early scan termination can generate
-	warnings.  See
-	`abort() <https://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/services/s3/model/S3ObjectInputStream.html#abort-->`__
-	of S3ObjectInputStream.
-
 Example
 *******
 
