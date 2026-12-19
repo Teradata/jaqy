@@ -48,8 +48,8 @@ Supported Compression Codecs
 * ``lz4`` is the older format used by Hadoop.  ``lz4_raw`` is the
   replacement, and it is supported by more programs.
 
-* LZ4 and LZO compressions are not supported on big endian platforms, such
-  as Linux on IBM Z.
+* LZO compression is not supported on big endian platforms, such as Linux on
+  IBM Z.
 
 * Brotli compressed files can be imported, but not exported.
 
