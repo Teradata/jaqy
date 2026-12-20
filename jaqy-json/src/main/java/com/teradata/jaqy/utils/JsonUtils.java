@@ -88,6 +88,8 @@ public class JsonUtils
             }
             else if (obj instanceof byte[])
                 g.write ((byte[])obj);
+            else if (obj instanceof SQLXML)
+                g.write (((SQLXML)obj).getString ());
             else
             {
                 g.write (obj.toString ());

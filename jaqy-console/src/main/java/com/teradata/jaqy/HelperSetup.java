@@ -20,6 +20,7 @@ import java.io.IOException;
 import com.teradata.jaqy.helper.DuckDBHelperFactory;
 import com.teradata.jaqy.helper.H2HelperFactory;
 import com.teradata.jaqy.helper.PostgresHelperFactory;
+import com.teradata.jaqy.helper.SQLServerHelperFactory;
 import com.teradata.jaqy.helper.TeradataHelperFactory;
 
 /**
@@ -33,6 +34,7 @@ class HelperSetup
         manager.addHelperFactory ("duckdb", new DuckDBHelperFactory ());
         manager.addHelperFactory ("h2", new H2HelperFactory ());
         manager.addHelperFactory ("postgresql", new PostgresHelperFactory ());
+        manager.addHelperFactory ("sqlserver", new SQLServerHelperFactory ());
         manager.addHelperFactory ("teradata", new TeradataHelperFactory ());
 //      HelperConfigUtils.load (manager, DefaultHelperFactory.class.getResourceAsStream ("mysql.json"));
 //      HelperConfigUtils.load (manager, DefaultHelperFactory.class.getResourceAsStream ("sqlite.json"));

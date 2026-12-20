@@ -1374,5 +1374,1224 @@ DROP TABLE TimeTable;
 -- success. update count = 0
 -- 31/13 - 0 --------------------------------------------------------------
 
+CREATE TYPE Mood AS ENUM ('sad', 'happy');
+-- success. update count = 0
+-- 32/13 - 0 --------------------------------------------------------------
+CREATE TABLE MiscArray
+(
+	a   INTEGER,
+	c1  BOOLEAN[],
+	c2  REAL[],
+	c3  NUMERIC[],
+	c4  UUID[],
+	c5  INTERVAL[],
+	c6  JSON[],
+	c7  JSONB[],
+	c8  INET[],
+	c9  INT4RANGE[],
+	c10 Mood[],
+	c11 INTEGER[][],
+	c12 XML[],
+	c13 POINT[],
+	c14 BIT(3)[],
+	c15 MONEY[]
+);
+-- success. update count = 0
+-- 33/13 - 0 --------------------------------------------------------------
+.format table
+-- 33/14 - 0 --------------------------------------------------------------
+.desc MiscArray
+Column Type       Nullable
+------ ---------- --------
+a      int4       Yes
+c1     _bool      Yes
+c2     _float4    Yes
+c3     _numeric   Yes
+c4     _uuid      Yes
+c5     _interval  Yes
+c6     _json      Yes
+c7     _jsonb     Yes
+c8     _inet      Yes
+c9     _int4range Yes
+c10    _mood      Yes
+c11    _int4      Yes
+c12    _xml       Yes
+c13    _point     Yes
+c14    _bit       Yes
+c15    _money     Yes
+-- 33/15 - 0 --------------------------------------------------------------
+.desc -s MiscArray
+CREATE TABLE MiscArray
+(
+	"a" int4,
+	"c1" _bool,
+	"c2" _float4,
+	"c3" _numeric,
+	"c4" _uuid,
+	"c5" _interval,
+	"c6" _json,
+	"c7" _jsonb,
+	"c8" _inet,
+	"c9" _int4range,
+	"c10" _mood,
+	"c11" _int4,
+	"c12" _xml,
+	"c13" _point,
+	"c14" _bit,
+	"c15" _money
+)
+-- 33/16 - 0 --------------------------------------------------------------
+
+INSERT INTO MiscArray VALUES (1, '{t,f}', '{1.5,NULL}', '{1.5,NULL}', '{12345678-1234-1234-1234-123456789abc}', '{1 day,2 years}', '{"{\"a\":1}"}', '{"{\"a\": 1}"}', '{10.0.0.1,::1}', '{"[1,3)"}', '{sad,happy}', '{{1,2},{3,4}}', '{<a/>}', '{"(1,2)"}', '{101}', '{$1.50}');
+-- success. update count = 1
+-- 34/16 - 0 --------------------------------------------------------------
+INSERT INTO MiscArray VALUES (2, '{}', '{}', '{}', '{NULL}', '{}', '{}', '{}', '{}', '{}', '{}', '{}', '{}', '{}', '{}', '{}');
+-- success. update count = 1
+-- 35/16 - 0 --------------------------------------------------------------
+INSERT INTO MiscArray VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 36/16 - 0 --------------------------------------------------------------
+
+.format table
+-- 36/17 - 0 --------------------------------------------------------------
+SELECT * FROM MiscArray ORDER BY a;
+ResultSet Column Count                       16
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     int4
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         ARRAY
+    SQL Type                                     _bool
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 1
+    Precision                                    1
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         ARRAY
+    SQL Type                                     _float4
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 15
+    Precision                                    8
+    Scale                                        8
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         ARRAY
+    SQL Type                                     _numeric
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 131089
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         ARRAY
+    SQL Type                                     _uuid
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         ARRAY
+    SQL Type                                     _interval
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         ARRAY
+    SQL Type                                     _json
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         ARRAY
+    SQL Type                                     _jsonb
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         ARRAY
+    SQL Type                                     _inet
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         ARRAY
+    SQL Type                                     _int4range
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        11
+    Name                                         c10
+    Label                                        c10
+    Type                                         ARRAY
+    SQL Type                                     _mood
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        12
+    Name                                         c11
+    Label                                        c11
+    Type                                         ARRAY
+    SQL Type                                     _int4
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        13
+    Name                                         c12
+    Label                                        c12
+    Type                                         ARRAY
+    SQL Type                                     _xml
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        14
+    Name                                         c13
+    Label                                        c13
+    Type                                         ARRAY
+    SQL Type                                     _point
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        15
+    Name                                         c14
+    Label                                        c14
+    Type                                         ARRAY
+    SQL Type                                     _bit
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 3
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        16
+    Name                                         c15
+    Label                                        c15
+    Type                                         ARRAY
+    SQL Type                                     _money
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a c1 c2         c3         c4                                     c5                  c6            c7             c8             c9        c10         c11           c12    c13       c14   c15
+- -- ---------- ---------- -------------------------------------- ------------------- ------------- -------------- -------------- --------- ----------- ------------- ------ --------- ----- -------
+1 {t {1.5,NULL} {1.5,NULL} {12345678-1234-1234-1234-123456789abc} {"1 day","2 years"} {"{\"a\":1}"} {"{\"a\": 1}"} {10.0.0.1,::1} {"[1,3)"} {sad,happy} {{1,2},{3,4}} {<a/>} {"(1,2)"} {101} {$1.50}
+2 {} {}         {}         {NULL}                                 {}                  {}            {}             {}             {}        {}          {}            {}     {}        {}    {}
+3 ?  ?          ?          ?                                      ?                   ?             ?              ?              ?         ?           ?             ?      ?         ?     ?
+-- activity count = 3
+-- 37/17 - 0 --------------------------------------------------------------
+.format csv
+-- 37/18 - 0 --------------------------------------------------------------
+SELECT * FROM MiscArray ORDER BY a;
+ResultSet Column Count                       16
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     int4
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         ARRAY
+    SQL Type                                     _bool
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 1
+    Precision                                    1
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         ARRAY
+    SQL Type                                     _float4
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 15
+    Precision                                    8
+    Scale                                        8
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         ARRAY
+    SQL Type                                     _numeric
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 131089
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         ARRAY
+    SQL Type                                     _uuid
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         ARRAY
+    SQL Type                                     _interval
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         ARRAY
+    SQL Type                                     _json
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         ARRAY
+    SQL Type                                     _jsonb
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         ARRAY
+    SQL Type                                     _inet
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         ARRAY
+    SQL Type                                     _int4range
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        11
+    Name                                         c10
+    Label                                        c10
+    Type                                         ARRAY
+    SQL Type                                     _mood
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        12
+    Name                                         c11
+    Label                                        c11
+    Type                                         ARRAY
+    SQL Type                                     _int4
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        13
+    Name                                         c12
+    Label                                        c12
+    Type                                         ARRAY
+    SQL Type                                     _xml
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        14
+    Name                                         c13
+    Label                                        c13
+    Type                                         ARRAY
+    SQL Type                                     _point
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        15
+    Name                                         c14
+    Label                                        c14
+    Type                                         ARRAY
+    SQL Type                                     _bit
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 3
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        16
+    Name                                         c15
+    Label                                        c15
+    Type                                         ARRAY
+    SQL Type                                     _money
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15
+1,"{t,f}","{1.5,NULL}","{1.5,NULL}",{12345678-1234-1234-1234-123456789abc},"{""1 day"",""2 years""}","{""{\""a\"":1}""}","{""{\""a\"": 1}""}","{10.0.0.1,::1}","{""[1,3)""}","{sad,happy}","{{1,2},{3,4}}",{<a/>},"{""(1,2)""}",{101},{$1.50}
+2,{},{},{},{NULL},{},{},{},{},{},{},{},{},{},{},{}
+3,,,,,,,,,,,,,,,
+-- activity count = 3
+-- 38/18 - 0 --------------------------------------------------------------
+.format json -p on
+-- 38/19 - 0 --------------------------------------------------------------
+SELECT * FROM MiscArray ORDER BY a;
+ResultSet Column Count                       16
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     int4
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         ARRAY
+    SQL Type                                     _bool
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 1
+    Precision                                    1
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         ARRAY
+    SQL Type                                     _float4
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 15
+    Precision                                    8
+    Scale                                        8
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         ARRAY
+    SQL Type                                     _numeric
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 131089
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         ARRAY
+    SQL Type                                     _uuid
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         ARRAY
+    SQL Type                                     _interval
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         ARRAY
+    SQL Type                                     _json
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         ARRAY
+    SQL Type                                     _jsonb
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         ARRAY
+    SQL Type                                     _inet
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         ARRAY
+    SQL Type                                     _int4range
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        11
+    Name                                         c10
+    Label                                        c10
+    Type                                         ARRAY
+    SQL Type                                     _mood
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        12
+    Name                                         c11
+    Label                                        c11
+    Type                                         ARRAY
+    SQL Type                                     _int4
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        13
+    Name                                         c12
+    Label                                        c12
+    Type                                         ARRAY
+    SQL Type                                     _xml
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        14
+    Name                                         c13
+    Label                                        c13
+    Type                                         ARRAY
+    SQL Type                                     _point
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        15
+    Name                                         c14
+    Label                                        c14
+    Type                                         ARRAY
+    SQL Type                                     _bit
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 3
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        16
+    Name                                         c15
+    Label                                        c15
+    Type                                         ARRAY
+    SQL Type                                     _money
+    Java Class                                   java.sql.Array
+    Catalog                                      
+    Schema                                       
+    Table Name                                   miscarray
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : [
+			true,
+			false
+		],
+		"c2" : [
+			1.5,
+			null
+		],
+		"c3" : [
+			1.5,
+			null
+		],
+		"c4" : [
+			"12345678-1234-1234-1234-123456789abc"
+		],
+		"c5" : [
+			"1 days",
+			"2 years"
+		],
+		"c6" : [
+			"{\"a\":1}"
+		],
+		"c7" : [
+			"{\"a\": 1}"
+		],
+		"c8" : [
+			"10.0.0.1",
+			"::1"
+		],
+		"c9" : [
+			"[1,3)"
+		],
+		"c10" : [
+			"sad",
+			"happy"
+		],
+		"c11" : [
+			"{\"1\",\"2\"}",
+			"{\"3\",\"4\"}"
+		],
+		"c12" : [
+			"<a/>"
+		],
+		"c13" : [
+			"(1.0,2.0)"
+		],
+		"c14" : [
+			"101"
+		],
+		"c15" : [
+			1.5
+		]
+	},
+	{
+		"a" : 2,
+		"c1" : [],
+		"c2" : [],
+		"c3" : [],
+		"c4" : [
+			null
+		],
+		"c5" : [],
+		"c6" : [],
+		"c7" : [],
+		"c8" : [],
+		"c9" : [],
+		"c10" : [],
+		"c11" : [],
+		"c12" : [],
+		"c13" : [],
+		"c14" : [],
+		"c15" : []
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null,
+		"c4" : null,
+		"c5" : null,
+		"c6" : null,
+		"c7" : null,
+		"c8" : null,
+		"c9" : null,
+		"c10" : null,
+		"c11" : null,
+		"c12" : null,
+		"c13" : null,
+		"c14" : null,
+		"c15" : null
+	}
+]
+-- activity count = 3
+-- 39/19 - 0 --------------------------------------------------------------
+
+DROP TABLE MiscArray;
+-- success. update count = 0
+-- 40/19 - 0 --------------------------------------------------------------
+DROP TYPE Mood;
+-- success. update count = 0
+-- 41/19 - 0 --------------------------------------------------------------
+
 .close
--- 31/14 - 0 --------------------------------------------------------------
+-- 41/20 - 0 --------------------------------------------------------------

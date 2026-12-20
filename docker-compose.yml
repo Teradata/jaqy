@@ -25,7 +25,7 @@ services:
       start_period: 3m
       start_interval: 1s
   postgres:
-    image: postgres:19.0-alpine
+    build: tests/docker/postgres
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_HOST_AUTH_METHOD=trust

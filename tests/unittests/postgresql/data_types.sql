@@ -283,4 +283,305 @@ SELECT * FROM MiscTable2 ORDER BY a;
 
 DROP TABLE MiscTable2;
 
+CREATE TABLE NumTable2
+(
+	a  INTEGER,
+	c1 REAL,
+	c2 NUMERIC
+);
+.format table
+.desc NumTable2
+.desc -s NumTable2
+
+INSERT INTO NumTable2 VALUES (1, -1234.5, -12345678901234567890.123);
+INSERT INTO NumTable2 VALUES (2, 1234.5, 0.00001);
+INSERT INTO NumTable2 VALUES (3, NULL, NULL);
+
+.format table
+SELECT * FROM NumTable2 ORDER BY a;
+.format csv
+SELECT * FROM NumTable2 ORDER BY a;
+.format json -p on
+SELECT * FROM NumTable2 ORDER BY a;
+
+DROP TABLE NumTable2;
+
+CREATE TABLE StrTable2
+(
+	a  INTEGER,
+	c1 "char",
+	c2 NAME
+);
+.format table
+.desc StrTable2
+.desc -s StrTable2
+
+INSERT INTO StrTable2 VALUES (1, 'a', 'aa');
+INSERT INTO StrTable2 VALUES (2, 'b', 'bbb');
+INSERT INTO StrTable2 VALUES (3, NULL, NULL);
+
+.format table
+SELECT * FROM StrTable2 ORDER BY a;
+.format csv
+SELECT * FROM StrTable2 ORDER BY a;
+.format json -p on
+SELECT * FROM StrTable2 ORDER BY a;
+
+DROP TABLE StrTable2;
+
+CREATE TABLE TimeTable2
+(
+	a  INTEGER,
+	c1 TIME(3),
+	c2 TIMESTAMP(3),
+	c3 INTERVAL,
+	c4 INTERVAL YEAR TO MONTH,
+	c5 INTERVAL DAY TO SECOND
+);
+.format table
+.desc TimeTable2
+.desc -s TimeTable2
+
+INSERT INTO TimeTable2 VALUES (1, '12:34:56.123', '2001-02-03 12:34:56.123', '1 year 2 days 03:04:05.6', '1-2', '1 02:03:04');
+INSERT INTO TimeTable2 VALUES (2, '23:59:59.999', '2002-03-04 12:34:56', '-6 months', '-3-4', '-6 07:08:09');
+INSERT INTO TimeTable2 VALUES (3, NULL, NULL, NULL, NULL, NULL);
+
+.format table
+SELECT * FROM TimeTable2 ORDER BY a;
+.format csv
+SELECT * FROM TimeTable2 ORDER BY a;
+.format json -p on
+SELECT * FROM TimeTable2 ORDER BY a;
+
+DROP TABLE TimeTable2;
+
+CREATE TABLE JsonTable2
+(
+	a  INTEGER,
+	c1 JSONB,
+	c2 JSONPATH
+);
+.format table
+.desc JsonTable2
+.desc -s JsonTable2
+
+INSERT INTO JsonTable2 VALUES (1, '{"a":[1,2]}', '$.a[*]');
+INSERT INTO JsonTable2 VALUES (2, '[]', '$.b');
+INSERT INTO JsonTable2 VALUES (3, NULL, NULL);
+
+.format table
+SELECT * FROM JsonTable2 ORDER BY a;
+.format csv
+SELECT * FROM JsonTable2 ORDER BY a;
+.format json -p on
+SELECT * FROM JsonTable2 ORDER BY a;
+
+DROP TABLE JsonTable2;
+
+CREATE TABLE GeoTable2
+(
+	a  INTEGER,
+	c1 LINE
+);
+.format table
+.desc GeoTable2
+.desc -s GeoTable2
+
+INSERT INTO GeoTable2 VALUES (1, '{1,2,3}');
+INSERT INTO GeoTable2 VALUES (2, '{-1,0,2.5}');
+INSERT INTO GeoTable2 VALUES (3, NULL);
+
+.format table
+SELECT * FROM GeoTable2 ORDER BY a;
+.format csv
+SELECT * FROM GeoTable2 ORDER BY a;
+.format json -p on
+SELECT * FROM GeoTable2 ORDER BY a;
+
+DROP TABLE GeoTable2;
+
+CREATE TABLE NetTable2
+(
+	a  INTEGER,
+	c1 MACADDR8
+);
+.format table
+.desc NetTable2
+.desc -s NetTable2
+
+INSERT INTO NetTable2 VALUES (1, '08:00:2b:01:02:03:04:05');
+INSERT INTO NetTable2 VALUES (2, '08:00:2b:ff:fe:01:02:03');
+INSERT INTO NetTable2 VALUES (3, NULL);
+
+.format table
+SELECT * FROM NetTable2 ORDER BY a;
+.format csv
+SELECT * FROM NetTable2 ORDER BY a;
+.format json -p on
+SELECT * FROM NetTable2 ORDER BY a;
+
+DROP TABLE NetTable2;
+
+CREATE TABLE RangeTable2
+(
+	a  INTEGER,
+	c1 INT4MULTIRANGE,
+	c2 INT8MULTIRANGE,
+	c3 NUMMULTIRANGE,
+	c4 TSMULTIRANGE,
+	c5 TSTZMULTIRANGE,
+	c6 DATEMULTIRANGE
+);
+.format table
+.desc RangeTable2
+.desc -s RangeTable2
+
+INSERT INTO RangeTable2 VALUES (1, '{[1,3),[5,8)}', '{[1,3),[5,8)}', '{[1.5,3),[5,8)}', '{[2001-02-03 00:00:00,2001-02-04 00:00:00)}', '{[2001-02-03 00:00:00+00,2001-02-04 00:00:00+00)}', '{[2001-02-03,2001-02-05)}');
+INSERT INTO RangeTable2 VALUES (2, '{}', '{}', '{}', '{}', '{}', '{}');
+INSERT INTO RangeTable2 VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL);
+
+.format table
+SELECT * FROM RangeTable2 ORDER BY a;
+.format csv
+SELECT * FROM RangeTable2 ORDER BY a;
+.format json -p on
+SELECT * FROM RangeTable2 ORDER BY a;
+
+DROP TABLE RangeTable2;
+
+CREATE TABLE BitTable
+(
+	a  INTEGER,
+	c1 BIT,
+	c2 BIT(4),
+	c3 BIT VARYING
+);
+.format table
+.desc BitTable
+.desc -s BitTable
+
+INSERT INTO BitTable VALUES (1, B'1', B'1010', B'10101');
+INSERT INTO BitTable VALUES (2, B'0', B'0001', B'');
+INSERT INTO BitTable VALUES (3, NULL, NULL, NULL);
+
+.format table
+SELECT * FROM BitTable ORDER BY a;
+.format csv
+SELECT * FROM BitTable ORDER BY a;
+.format json -p on
+SELECT * FROM BitTable ORDER BY a;
+
+DROP TABLE BitTable;
+
+CREATE TABLE IdTable
+(
+	a   INTEGER,
+	c1  OID,
+	c2  OID8,
+	c3  XID,
+	c4  XID8,
+	c5  CID,
+	c6  TID,
+	c7  PG_LSN,
+	c8  PG_SNAPSHOT,
+	c9  REGCLASS,
+	c10 REGTYPE,
+	c11 REGPROC,
+	c12 REGROLE,
+	c13 REGNAMESPACE
+);
+.format table
+.desc IdTable
+.desc -s IdTable
+
+INSERT INTO IdTable VALUES (1, 1, '1', '1', '1', '1', '(0,1)', '16/B374D848', '10:20:10,14,15', 'pg_class', 'integer', 'now', 'postgres', 'public');
+INSERT INTO IdTable VALUES (2, 2, '18446744073709551615', '2', '18446744073709551615', '2', '(2,3)', '0/0', '1:1:', 'pg_type', 'text', 'version', 'pg_monitor', 'pg_catalog');
+INSERT INTO IdTable VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+
+.format table
+SELECT * FROM IdTable ORDER BY a;
+.format csv
+SELECT * FROM IdTable ORDER BY a;
+.format json -p on
+SELECT * FROM IdTable ORDER BY a;
+
+DROP TABLE IdTable;
+
+CREATE TYPE Mood AS ENUM ('sad', 'happy');
+CREATE DOMAIN Posint AS INTEGER CHECK (VALUE > 0);
+CREATE TYPE FloatRange AS RANGE (subtype = float8);
+CREATE TABLE UserTable
+(
+	a  INTEGER,
+	c1 Mood,
+	c2 Posint,
+	c3 FloatRange
+);
+.format table
+.desc UserTable
+.desc -s UserTable
+
+INSERT INTO UserTable VALUES (1, 'sad', '1', '[1.5,2.5)');
+INSERT INTO UserTable VALUES (2, 'happy', '2', 'empty');
+INSERT INTO UserTable VALUES (3, NULL, NULL, NULL);
+
+.format table
+SELECT * FROM UserTable ORDER BY a;
+.format csv
+SELECT * FROM UserTable ORDER BY a;
+.format json -p on
+SELECT * FROM UserTable ORDER BY a;
+
+DROP TABLE UserTable;
+DROP TYPE Mood;
+DROP DOMAIN Posint;
+DROP TYPE FloatRange;
+
+CREATE EXTENSION hstore;
+CREATE EXTENSION citext;
+CREATE EXTENSION ltree;
+CREATE TABLE ExtTable
+(
+	a  INTEGER,
+	c1 HSTORE,
+	c2 CITEXT,
+	c3 LTREE
+);
+.format table
+.desc ExtTable
+.desc -s ExtTable
+
+INSERT INTO ExtTable VALUES (1, '"a"=>"1", "b"=>NULL', 'Aa', 'a.b.c');
+INSERT INTO ExtTable VALUES (2, '', 'Bbb', 'a');
+INSERT INTO ExtTable VALUES (3, NULL, NULL, NULL);
+
+.format table
+SELECT * FROM ExtTable ORDER BY a;
+.format csv
+SELECT * FROM ExtTable ORDER BY a;
+.format json -p on
+SELECT * FROM ExtTable ORDER BY a;
+
+DROP TABLE ExtTable;
+DROP EXTENSION hstore;
+DROP EXTENSION citext;
+DROP EXTENSION ltree;
+
+-- the largest integers
+CREATE TABLE BigTable
+(
+	a  INTEGER,
+	c1 BIGINT
+);
+INSERT INTO BigTable VALUES (1, -9223372036854775808);
+INSERT INTO BigTable VALUES (2, 9223372036854775807);
+INSERT INTO BigTable VALUES (3, NULL);
+
+.format table
+SELECT * FROM BigTable ORDER BY a;
+.format csv
+SELECT * FROM BigTable ORDER BY a;
+
+DROP TABLE BigTable;
+
 .close

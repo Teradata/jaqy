@@ -98,4 +98,42 @@ SELECT * FROM TimeTable ORDER BY c1;
 
 DROP TABLE TimeTable;
 
+CREATE TYPE Mood AS ENUM ('sad', 'happy');
+CREATE TABLE MiscArray
+(
+	a   INTEGER,
+	c1  BOOLEAN[],
+	c2  REAL[],
+	c3  NUMERIC[],
+	c4  UUID[],
+	c5  INTERVAL[],
+	c6  JSON[],
+	c7  JSONB[],
+	c8  INET[],
+	c9  INT4RANGE[],
+	c10 Mood[],
+	c11 INTEGER[][],
+	c12 XML[],
+	c13 POINT[],
+	c14 BIT(3)[],
+	c15 MONEY[]
+);
+.format table
+.desc MiscArray
+.desc -s MiscArray
+
+INSERT INTO MiscArray VALUES (1, '{t,f}', '{1.5,NULL}', '{1.5,NULL}', '{12345678-1234-1234-1234-123456789abc}', '{1 day,2 years}', '{"{\"a\":1}"}', '{"{\"a\": 1}"}', '{10.0.0.1,::1}', '{"[1,3)"}', '{sad,happy}', '{{1,2},{3,4}}', '{<a/>}', '{"(1,2)"}', '{101}', '{$1.50}');
+INSERT INTO MiscArray VALUES (2, '{}', '{}', '{}', '{NULL}', '{}', '{}', '{}', '{}', '{}', '{}', '{}', '{}', '{}', '{}', '{}');
+INSERT INTO MiscArray VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+
+.format table
+SELECT * FROM MiscArray ORDER BY a;
+.format csv
+SELECT * FROM MiscArray ORDER BY a;
+.format json -p on
+SELECT * FROM MiscArray ORDER BY a;
+
+DROP TABLE MiscArray;
+DROP TYPE Mood;
+
 .close

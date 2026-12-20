@@ -1,6 +1,8 @@
 duckdb_data_types.sql
 h2_data_types.sql
 mariadb_data_types.sql
+mysql_data_types.sql
+postgresql_data_types_2.sql
 pq_export_error.sql
 postgresql_array_nulls.sql
 postgresql_array_types.sql
@@ -19,3 +21,5 @@ pq_io_4.sql
 pq_io_5.sql
 pq_io_large.sql
 pq_schema_derby.sql
+sqlite_data_types.sql
+sqlserver_data_types.sql

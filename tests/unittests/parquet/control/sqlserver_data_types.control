@@ -1,0 +1,310 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- export and import SQL Server data types
+--------------------------------------------------------------------------
+.run ../common/sqlserver_setup.sql
+-- Running script: ../common/sqlserver_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open -u sa -p yourStrong(!)Password sqlserver://localhost;encrypt=false
+-- 0/2 - 0 ----------------------------------------------------------------
+.format csv
+-- 0/3 - 0 ----------------------------------------------------------------
+
+-- These types are not here, since they are not the same after the import:
+-- TIME, DATETIMEOFFSET, JSON, HIERARCHYID, SQL_VARIANT, GEOMETRY,
+-- GEOGRAPHY
+
+CREATE TABLE NumTable
+(
+	a  INTEGER,
+	c1 BIT,
+	c2 TINYINT,
+	c3 SMALLINT,
+	c4 INT,
+	c5 BIGINT,
+	c6 REAL,
+	c7 FLOAT
+);
+-- success. update count = 0
+-- 1/3 - 0 ----------------------------------------------------------------
+INSERT INTO NumTable VALUES (1, 1, 0, -12345, -123456789, -1234567890, -1234.5, -4.5e15);
+-- success. update count = 1
+-- 2/3 - 0 ----------------------------------------------------------------
+INSERT INTO NumTable VALUES (2, 0, 255, 12345, 123456789, 1234567890, 1234.5, 4.5e15);
+-- success. update count = 1
+-- 3/3 - 0 ----------------------------------------------------------------
+INSERT INTO NumTable VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 4/3 - 0 ----------------------------------------------------------------
+
+.export pq t.parquet
+-- 4/4 - 0 ----------------------------------------------------------------
+SELECT * FROM NumTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 5/4 - 0 ----------------------------------------------------------------
+DELETE FROM NumTable;
+-- success. update count = 3
+-- 6/4 - 0 ----------------------------------------------------------------
+.import pq t.parquet
+-- 6/5 - 0 ----------------------------------------------------------------
+INSERT INTO NumTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}}, {{c5}}, {{c6}}, {{c7}});
+-- 7/5 - 0 ----------------------------------------------------------------
+SELECT * FROM NumTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,c5,c6,c7
+1,1,0,-12345,-123456789,-1234567890,-1234.5,-4500000000000000
+2,0,255,12345,123456789,1234567890,1234.5,4500000000000000
+3,,,,,,,
+-- activity count = 3
+-- 8/5 - 0 ----------------------------------------------------------------
+
+DROP TABLE NumTable;
+-- success. update count = 0
+-- 9/5 - 0 ----------------------------------------------------------------
+
+CREATE TABLE DecTable
+(
+	a  INTEGER,
+	c1 DECIMAL(3,2),
+	c2 NUMERIC(9,2),
+	c3 DECIMAL(22,2),
+	c4 DECIMAL(31,2),
+	c5 SMALLMONEY,
+	c6 MONEY
+);
+-- success. update count = 0
+-- 10/5 - 0 ---------------------------------------------------------------
+INSERT INTO DecTable VALUES (1, -1.23, -1234567.89, -12345678901234567890.12, -12345678901234567890123456789.01, -1234.5678, -1234567890.1234);
+-- success. update count = 1
+-- 11/5 - 0 ---------------------------------------------------------------
+INSERT INTO DecTable VALUES (2, 1.23, 1234567.89, 12345678901234567890.12, 12345678901234567890123456789.01, 1234.5678, 1234567890.1234);
+-- success. update count = 1
+-- 12/5 - 0 ---------------------------------------------------------------
+INSERT INTO DecTable VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 13/5 - 0 ---------------------------------------------------------------
+
+.export pq t.parquet
+-- 13/6 - 0 ---------------------------------------------------------------
+SELECT * FROM DecTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 14/6 - 0 ---------------------------------------------------------------
+DELETE FROM DecTable;
+-- success. update count = 3
+-- 15/6 - 0 ---------------------------------------------------------------
+.import pq t.parquet
+-- 15/7 - 0 ---------------------------------------------------------------
+INSERT INTO DecTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}}, {{c5}}, {{c6}});
+-- 16/7 - 0 ---------------------------------------------------------------
+SELECT * FROM DecTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,c5,c6
+1,-1.23,-1234567.89,-12345678901234567890.12,-12345678901234567890123456789.01,-1234.5678,-1234567890.1234
+2,1.23,1234567.89,12345678901234567890.12,12345678901234567890123456789.01,1234.5678,1234567890.1234
+3,,,,,,
+-- activity count = 3
+-- 17/7 - 0 ---------------------------------------------------------------
+
+DROP TABLE DecTable;
+-- success. update count = 0
+-- 18/7 - 0 ---------------------------------------------------------------
+
+CREATE TABLE StrTable
+(
+	a  INTEGER,
+	c1 CHAR(5),
+	c2 VARCHAR(255),
+	c3 VARCHAR(MAX),
+	c4 TEXT,
+	c5 NCHAR(5),
+	c6 NVARCHAR(255),
+	c7 NVARCHAR(MAX),
+	c8 NTEXT,
+	c9 SYSNAME NULL
+);
+-- success. update count = 0
+-- 19/7 - 0 ---------------------------------------------------------------
+INSERT INTO StrTable VALUES (1, 'abcde', 'abcde', 'abcde', 'abcde', 'abcde', 'abcde', 'abcde', 'abcde', 'abcde');
+-- success. update count = 1
+-- 20/7 - 0 ---------------------------------------------------------------
+INSERT INTO StrTable VALUES (2, 'fghij', 'fghij', 'fghij', 'fghij', 'fghij', 'fghij', 'fghij', 'fghij', 'fghij');
+-- success. update count = 1
+-- 21/7 - 0 ---------------------------------------------------------------
+INSERT INTO StrTable VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 22/7 - 0 ---------------------------------------------------------------
+
+.export pq t.parquet
+-- 22/8 - 0 ---------------------------------------------------------------
+SELECT * FROM StrTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 23/8 - 0 ---------------------------------------------------------------
+DELETE FROM StrTable;
+-- success. update count = 3
+-- 24/8 - 0 ---------------------------------------------------------------
+.import pq t.parquet
+-- 24/9 - 0 ---------------------------------------------------------------
+INSERT INTO StrTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}}, {{c5}}, {{c6}}, {{c7}}, {{c8}}, {{c9}});
+-- 25/9 - 0 ---------------------------------------------------------------
+SELECT * FROM StrTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,c5,c6,c7,c8,c9
+1,abcde,abcde,abcde,abcde,abcde,abcde,abcde,abcde,abcde
+2,fghij,fghij,fghij,fghij,fghij,fghij,fghij,fghij,fghij
+3,,,,,,,,,
+-- activity count = 3
+-- 26/9 - 0 ---------------------------------------------------------------
+
+DROP TABLE StrTable;
+-- success. update count = 0
+-- 27/9 - 0 ---------------------------------------------------------------
+
+CREATE TABLE BinTable
+(
+	a  INTEGER,
+	c1 BINARY(4),
+	c2 VARBINARY(10),
+	c3 VARBINARY(MAX),
+	c4 IMAGE
+);
+-- success. update count = 0
+-- 28/9 - 0 ---------------------------------------------------------------
+INSERT INTO BinTable VALUES (1, 0xdeadbeef, 0xdeadbeef, 0xdeadbeef, 0xdeadbeef);
+-- success. update count = 1
+-- 29/9 - 0 ---------------------------------------------------------------
+INSERT INTO BinTable VALUES (2, 0xfacefeed, 0xfacefeed, 0xfacefeed, 0xfacefeed);
+-- success. update count = 1
+-- 30/9 - 0 ---------------------------------------------------------------
+INSERT INTO BinTable VALUES (3, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 31/9 - 0 ---------------------------------------------------------------
+
+.export pq t.parquet
+-- 31/10 - 0 --------------------------------------------------------------
+SELECT * FROM BinTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 32/10 - 0 --------------------------------------------------------------
+DELETE FROM BinTable;
+-- success. update count = 3
+-- 33/10 - 0 --------------------------------------------------------------
+.import pq t.parquet
+-- 33/11 - 0 --------------------------------------------------------------
+INSERT INTO BinTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}});
+-- 34/11 - 0 --------------------------------------------------------------
+SELECT * FROM BinTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4
+1,deadbeef,deadbeef,deadbeef,deadbeef
+2,facefeed,facefeed,facefeed,facefeed
+3,,,,
+-- activity count = 3
+-- 35/11 - 0 --------------------------------------------------------------
+
+DROP TABLE BinTable;
+-- success. update count = 0
+-- 36/11 - 0 --------------------------------------------------------------
+
+CREATE TABLE TimeTable
+(
+	a  INTEGER,
+	c1 DATE,
+	c2 TIME(0),
+	c3 SMALLDATETIME,
+	c4 DATETIME,
+	c5 DATETIME2
+);
+-- success. update count = 0
+-- 37/11 - 0 --------------------------------------------------------------
+INSERT INTO TimeTable VALUES (1, '2001-02-03', '12:34:56', '2001-02-03 12:34:00', '2001-02-03 12:34:56.123', '2001-02-03 12:34:56.1234567');
+-- success. update count = 1
+-- 38/11 - 0 --------------------------------------------------------------
+INSERT INTO TimeTable VALUES (2, '2001-03-04', '23:59:59', '2002-03-04 12:34:00', '2002-03-04 12:34:56', '2002-03-04 12:34:56');
+-- success. update count = 1
+-- 39/11 - 0 --------------------------------------------------------------
+INSERT INTO TimeTable VALUES (3, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 40/11 - 0 --------------------------------------------------------------
+
+.export pq t.parquet
+-- 40/12 - 0 --------------------------------------------------------------
+SELECT * FROM TimeTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 41/12 - 0 --------------------------------------------------------------
+DELETE FROM TimeTable;
+-- success. update count = 3
+-- 42/12 - 0 --------------------------------------------------------------
+.import pq t.parquet
+-- 42/13 - 0 --------------------------------------------------------------
+INSERT INTO TimeTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}}, {{c5}});
+-- 43/13 - 0 --------------------------------------------------------------
+SELECT * FROM TimeTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,c5
+1,2001-02-03,12:34:56,2001-02-03 12:34:00.0,2001-02-03 12:34:56.123,2001-02-03 12:34:56.1234567
+2,2001-03-04,23:59:59,2002-03-04 12:34:00.0,2002-03-04 12:34:56.0,2002-03-04 12:34:56.0000000
+3,,,,,
+-- activity count = 3
+-- 44/13 - 0 --------------------------------------------------------------
+
+DROP TABLE TimeTable;
+-- success. update count = 0
+-- 45/13 - 0 --------------------------------------------------------------
+
+CREATE TYPE PhoneNumber FROM VARCHAR(20);
+-- 46/13 - 0 --------------------------------------------------------------
+CREATE TABLE OtherTable
+(
+	a  INTEGER,
+	c1 UNIQUEIDENTIFIER,
+	c2 XML,
+	c3 VECTOR(2),
+	c4 PhoneNumber
+);
+-- success. update count = 0
+-- 47/13 - 0 --------------------------------------------------------------
+INSERT INTO OtherTable VALUES (1, '12345678-1234-1234-1234-123456789ABC', '<a>1</a>', '[1,2]', '555-1234');
+-- success. update count = 1
+-- 48/13 - 0 --------------------------------------------------------------
+INSERT INTO OtherTable VALUES (2, '87654321-4321-4321-4321-CBA987654321', '<b/>', '[-0.5,4]', '555-4321');
+-- success. update count = 1
+-- 49/13 - 0 --------------------------------------------------------------
+INSERT INTO OtherTable VALUES (3, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 50/13 - 0 --------------------------------------------------------------
+
+.export pq t.parquet
+-- 50/14 - 0 --------------------------------------------------------------
+SELECT * FROM OtherTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 51/14 - 0 --------------------------------------------------------------
+DELETE FROM OtherTable;
+-- success. update count = 3
+-- 52/14 - 0 --------------------------------------------------------------
+.import pq t.parquet
+-- 52/15 - 0 --------------------------------------------------------------
+INSERT INTO OtherTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}});
+-- 53/15 - 0 --------------------------------------------------------------
+SELECT * FROM OtherTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4
+1,12345678-1234-1234-1234-123456789ABC,<a>1</a>,"[1.0, 2.0]",555-1234
+2,87654321-4321-4321-4321-CBA987654321,<b/>,"[-0.5, 4.0]",555-4321
+3,,,,
+-- activity count = 3
+-- 54/15 - 0 --------------------------------------------------------------
+
+DROP TABLE OtherTable;
+-- success. update count = 0
+-- 55/15 - 0 --------------------------------------------------------------
+DROP TYPE PhoneNumber;
+-- 56/15 - 0 --------------------------------------------------------------
+
+.close
+-- 56/16 - 0 --------------------------------------------------------------

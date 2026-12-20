@@ -1824,5 +1824,2574 @@ ResultSet Column Count                       6
 DROP TABLE TimeTable;
 -- success. update count = 0
 -- 36/27 - 0 --------------------------------------------------------------
+
+CREATE TABLE BitTable
+(
+	a  INTEGER,
+	c1 BIT(1),
+	c2 REAL,
+	c3 SERIAL
+);
+-- success. update count = 0
+-- 37/27 - 0 --------------------------------------------------------------
+.format table
+-- 37/28 - 0 --------------------------------------------------------------
+.desc BitTable
+Field Type            Null Key Default Extra
+----- --------------- ---- --- ------- --------------
+a     int             YES      ?       
+c1    bit(1)          YES      ?       
+c2    double          YES      ?       
+c3    bigint unsigned NO   PRI ?       auto_increment
+-- 37/29 - 0 --------------------------------------------------------------
+.desc -s BitTable
+CREATE TABLE `BitTable` (
+  `a` int DEFAULT NULL,
+  `c1` bit(1) DEFAULT NULL,
+  `c2` double DEFAULT NULL,
+  `c3` bigint unsigned NOT NULL AUTO_INCREMENT,
+  UNIQUE KEY `c3` (`c3`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+-- 37/30 - 0 --------------------------------------------------------------
+
+INSERT INTO BitTable VALUES (1, b'1', -4.5e15, 1);
+-- success. update count = 1
+-- 38/30 - 0 --------------------------------------------------------------
+INSERT INTO BitTable VALUES (2, b'0', 4.5e15, 2);
+-- success. update count = 1
+-- 39/30 - 0 --------------------------------------------------------------
+INSERT INTO BitTable VALUES (3, NULL, NULL, 3);
+-- success. update count = 1
+-- 40/30 - 0 --------------------------------------------------------------
+
+.format table
+-- 40/31 - 0 --------------------------------------------------------------
+SELECT * FROM BitTable ORDER BY a;
+ResultSet Column Count                       4
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BitTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         BIT
+    SQL Type                                     BIT
+    Java Class                                   java.lang.Boolean
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BitTable
+    Display Size                                 1
+    Precision                                    1
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         DOUBLE
+    SQL Type                                     DOUBLE
+    Java Class                                   java.lang.Double
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BitTable
+    Display Size                                 22
+    Precision                                    22
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         BIGINT
+    SQL Type                                     BIGINT UNSIGNED
+    Java Class                                   java.math.BigInteger
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BitTable
+    Display Size                                 20
+    Precision                                    20
+    Scale                                        0
+    Auto Increment                               Y
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     0
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a c1                c2 c3
+- -- ----------------- --
+1 1  -4500000000000000  1
+2 0   4500000000000000  2
+3 ?                  ?  3
+-- activity count = 3
+-- 41/31 - 0 --------------------------------------------------------------
+.format csv
+-- 41/32 - 0 --------------------------------------------------------------
+SELECT * FROM BitTable ORDER BY a;
+ResultSet Column Count                       4
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BitTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         BIT
+    SQL Type                                     BIT
+    Java Class                                   java.lang.Boolean
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BitTable
+    Display Size                                 1
+    Precision                                    1
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         DOUBLE
+    SQL Type                                     DOUBLE
+    Java Class                                   java.lang.Double
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BitTable
+    Display Size                                 22
+    Precision                                    22
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         BIGINT
+    SQL Type                                     BIGINT UNSIGNED
+    Java Class                                   java.math.BigInteger
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BitTable
+    Display Size                                 20
+    Precision                                    20
+    Scale                                        0
+    Auto Increment                               Y
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     0
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a,c1,c2,c3
+1,1,-4500000000000000,1
+2,0,4500000000000000,2
+3,,,3
+-- activity count = 3
+-- 42/32 - 0 --------------------------------------------------------------
+.format json -p on
+-- 42/33 - 0 --------------------------------------------------------------
+SELECT * FROM BitTable ORDER BY a;
+ResultSet Column Count                       4
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BitTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         BIT
+    SQL Type                                     BIT
+    Java Class                                   java.lang.Boolean
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BitTable
+    Display Size                                 1
+    Precision                                    1
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         DOUBLE
+    SQL Type                                     DOUBLE
+    Java Class                                   java.lang.Double
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BitTable
+    Display Size                                 22
+    Precision                                    22
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         BIGINT
+    SQL Type                                     BIGINT UNSIGNED
+    Java Class                                   java.math.BigInteger
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BitTable
+    Display Size                                 20
+    Precision                                    20
+    Scale                                        0
+    Auto Increment                               Y
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     0
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : true,
+		"c2" : -4500000000000000,
+		"c3" : 1
+	},
+	{
+		"a" : 2,
+		"c1" : false,
+		"c2" : 4500000000000000,
+		"c3" : 2
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : 3
+	}
+]
+-- activity count = 3
+-- 43/33 - 0 --------------------------------------------------------------
+
+DROP TABLE BitTable;
+-- success. update count = 0
+-- 44/33 - 0 --------------------------------------------------------------
+
+CREATE TABLE UnsignedTable
+(
+	a  INTEGER,
+	c1 TINYINT UNSIGNED,
+	c2 SMALLINT UNSIGNED,
+	c3 MEDIUMINT UNSIGNED,
+	c4 INTEGER UNSIGNED,
+	c5 BIGINT UNSIGNED
+);
+-- success. update count = 0
+-- 45/33 - 0 --------------------------------------------------------------
+.format table
+-- 45/34 - 0 --------------------------------------------------------------
+.desc UnsignedTable
+Field Type               Null Key Default Extra
+----- ------------------ ---- --- ------- -----
+a     int                YES      ?       
+c1    tinyint unsigned   YES      ?       
+c2    smallint unsigned  YES      ?       
+c3    mediumint unsigned YES      ?       
+c4    int unsigned       YES      ?       
+c5    bigint unsigned    YES      ?       
+-- 45/35 - 0 --------------------------------------------------------------
+.desc -s UnsignedTable
+CREATE TABLE `UnsignedTable` (
+  `a` int DEFAULT NULL,
+  `c1` tinyint unsigned DEFAULT NULL,
+  `c2` smallint unsigned DEFAULT NULL,
+  `c3` mediumint unsigned DEFAULT NULL,
+  `c4` int unsigned DEFAULT NULL,
+  `c5` bigint unsigned DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+-- 45/36 - 0 --------------------------------------------------------------
+
+INSERT INTO UnsignedTable VALUES (1, 0, 0, 0, 0, 0);
+-- success. update count = 1
+-- 46/36 - 0 --------------------------------------------------------------
+INSERT INTO UnsignedTable VALUES (2, 255, 65535, 16777215, 123456789, 1234567890);
+-- success. update count = 1
+-- 47/36 - 0 --------------------------------------------------------------
+INSERT INTO UnsignedTable VALUES (3, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 48/36 - 0 --------------------------------------------------------------
+
+.format table
+-- 48/37 - 0 --------------------------------------------------------------
+SELECT * FROM UnsignedTable ORDER BY a;
+ResultSet Column Count                       6
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         TINYINT
+    SQL Type                                     TINYINT UNSIGNED
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 3
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         SMALLINT
+    SQL Type                                     SMALLINT UNSIGNED
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 5
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         INTEGER
+    SQL Type                                     MEDIUMINT UNSIGNED
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 8
+    Precision                                    8
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         INTEGER
+    SQL Type                                     INT UNSIGNED
+    Java Class                                   java.lang.Long
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         BIGINT
+    SQL Type                                     BIGINT UNSIGNED
+    Java Class                                   java.math.BigInteger
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 20
+    Precision                                    20
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a   c1    c2       c3        c4         c5
+- ---- ----- -------- --------- ----------
+1    0     0        0         0          0
+2  255 65535 16777215 123456789 1234567890
+3    ?     ?        ?         ?          ?
+-- activity count = 3
+-- 49/37 - 0 --------------------------------------------------------------
+.format csv
+-- 49/38 - 0 --------------------------------------------------------------
+SELECT * FROM UnsignedTable ORDER BY a;
+ResultSet Column Count                       6
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         TINYINT
+    SQL Type                                     TINYINT UNSIGNED
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 3
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         SMALLINT
+    SQL Type                                     SMALLINT UNSIGNED
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 5
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         INTEGER
+    SQL Type                                     MEDIUMINT UNSIGNED
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 8
+    Precision                                    8
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         INTEGER
+    SQL Type                                     INT UNSIGNED
+    Java Class                                   java.lang.Long
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         BIGINT
+    SQL Type                                     BIGINT UNSIGNED
+    Java Class                                   java.math.BigInteger
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 20
+    Precision                                    20
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a,c1,c2,c3,c4,c5
+1,0,0,0,0,0
+2,255,65535,16777215,123456789,1234567890
+3,,,,,
+-- activity count = 3
+-- 50/38 - 0 --------------------------------------------------------------
+.format json -p on
+-- 50/39 - 0 --------------------------------------------------------------
+SELECT * FROM UnsignedTable ORDER BY a;
+ResultSet Column Count                       6
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         TINYINT
+    SQL Type                                     TINYINT UNSIGNED
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 3
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         SMALLINT
+    SQL Type                                     SMALLINT UNSIGNED
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 5
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         INTEGER
+    SQL Type                                     MEDIUMINT UNSIGNED
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 8
+    Precision                                    8
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         INTEGER
+    SQL Type                                     INT UNSIGNED
+    Java Class                                   java.lang.Long
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         BIGINT
+    SQL Type                                     BIGINT UNSIGNED
+    Java Class                                   java.math.BigInteger
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   UnsignedTable
+    Display Size                                 20
+    Precision                                    20
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : 0,
+		"c2" : 0,
+		"c3" : 0,
+		"c4" : 0,
+		"c5" : 0
+	},
+	{
+		"a" : 2,
+		"c1" : 255,
+		"c2" : 65535,
+		"c3" : 16777215,
+		"c4" : 123456789,
+		"c5" : 1234567890
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null,
+		"c4" : null,
+		"c5" : null
+	}
+]
+-- activity count = 3
+-- 51/39 - 0 --------------------------------------------------------------
+
+DROP TABLE UnsignedTable;
+-- success. update count = 0
+-- 52/39 - 0 --------------------------------------------------------------
+
+CREATE TABLE StrTable2
+(
+	a  INTEGER,
+	c1 NCHAR(5),
+	c2 NVARCHAR(255),
+	c3 TINYTEXT,
+	c4 MEDIUMTEXT,
+	c5 LONGTEXT,
+	c6 ENUM('one', 'two')
+);
+-- success. update count = 0
+-- 53/39 - 0 --------------------------------------------------------------
+.format table
+-- 53/40 - 0 --------------------------------------------------------------
+.desc StrTable2
+Field Type              Null Key Default Extra
+----- ----------------- ---- --- ------- -----
+a     int               YES      ?       
+c1    char(5)           YES      ?       
+c2    varchar(255)      YES      ?       
+c3    tinytext          YES      ?       
+c4    mediumtext        YES      ?       
+c5    longtext          YES      ?       
+c6    enum('one','two') YES      ?       
+-- 53/41 - 0 --------------------------------------------------------------
+.desc -s StrTable2
+CREATE TABLE `StrTable2` (
+  `a` int DEFAULT NULL,
+  `c1` char(5) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT NULL,
+  `c2` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT NULL,
+  `c3` tinytext,
+  `c4` mediumtext,
+  `c5` longtext,
+  `c6` enum('one','two') DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+-- 53/42 - 0 --------------------------------------------------------------
+
+INSERT INTO StrTable2 VALUES (1, 'aa', 'aa', 'aa', 'aa', 'aa', 'one');
+-- success. update count = 1
+-- 54/42 - 0 --------------------------------------------------------------
+INSERT INTO StrTable2 VALUES (2, 'bbb', 'bbb', 'bbb', 'bbb', 'bbb', 'two');
+-- success. update count = 1
+-- 55/42 - 0 --------------------------------------------------------------
+INSERT INTO StrTable2 VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 56/42 - 0 --------------------------------------------------------------
+
+.format table
+-- 56/43 - 0 --------------------------------------------------------------
+SELECT * FROM StrTable2 ORDER BY a;
+ResultSet Column Count                       7
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         CHAR
+    SQL Type                                     CHAR
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 5
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         VARCHAR
+    SQL Type                                     VARCHAR
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 255
+    Precision                                    255
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         VARCHAR
+    SQL Type                                     TINYTEXT
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 63
+    Precision                                    63
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         LONGVARCHAR
+    SQL Type                                     MEDIUMTEXT
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 4194303
+    Precision                                    4194303
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         LONGVARCHAR
+    SQL Type                                     LONGTEXT
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 536870911
+    Precision                                    536870911
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         CHAR
+    SQL Type                                     CHAR
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 3
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a c1   c2   c3   c4   c5   c6
+- ---- ---- ---- ---- ---- ----
+1 aa   aa   aa   aa   aa   one
+2 bbb  bbb  bbb  bbb  bbb  two
+3 ?    ?    ?    ?    ?    ?
+-- activity count = 3
+-- 57/43 - 0 --------------------------------------------------------------
+.format csv
+-- 57/44 - 0 --------------------------------------------------------------
+SELECT * FROM StrTable2 ORDER BY a;
+ResultSet Column Count                       7
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         CHAR
+    SQL Type                                     CHAR
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 5
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         VARCHAR
+    SQL Type                                     VARCHAR
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 255
+    Precision                                    255
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         VARCHAR
+    SQL Type                                     TINYTEXT
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 63
+    Precision                                    63
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         LONGVARCHAR
+    SQL Type                                     MEDIUMTEXT
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 4194303
+    Precision                                    4194303
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         LONGVARCHAR
+    SQL Type                                     LONGTEXT
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 536870911
+    Precision                                    536870911
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         CHAR
+    SQL Type                                     CHAR
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 3
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a,c1,c2,c3,c4,c5,c6
+1,aa,aa,aa,aa,aa,one
+2,bbb,bbb,bbb,bbb,bbb,two
+3,,,,,,
+-- activity count = 3
+-- 58/44 - 0 --------------------------------------------------------------
+.format json -p on
+-- 58/45 - 0 --------------------------------------------------------------
+SELECT * FROM StrTable2 ORDER BY a;
+ResultSet Column Count                       7
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         CHAR
+    SQL Type                                     CHAR
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 5
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         VARCHAR
+    SQL Type                                     VARCHAR
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 255
+    Precision                                    255
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         VARCHAR
+    SQL Type                                     TINYTEXT
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 63
+    Precision                                    63
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         LONGVARCHAR
+    SQL Type                                     MEDIUMTEXT
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 4194303
+    Precision                                    4194303
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         LONGVARCHAR
+    SQL Type                                     LONGTEXT
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 536870911
+    Precision                                    536870911
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         CHAR
+    SQL Type                                     CHAR
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   StrTable2
+    Display Size                                 3
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : "aa",
+		"c2" : "aa",
+		"c3" : "aa",
+		"c4" : "aa",
+		"c5" : "aa",
+		"c6" : "one"
+	},
+	{
+		"a" : 2,
+		"c1" : "bbb",
+		"c2" : "bbb",
+		"c3" : "bbb",
+		"c4" : "bbb",
+		"c5" : "bbb",
+		"c6" : "two"
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null,
+		"c4" : null,
+		"c5" : null,
+		"c6" : null
+	}
+]
+-- activity count = 3
+-- 59/45 - 0 --------------------------------------------------------------
+
+DROP TABLE StrTable2;
+-- success. update count = 0
+-- 60/45 - 0 --------------------------------------------------------------
+
+CREATE TABLE BinTable2
+(
+	a  INTEGER,
+	c1 TINYBLOB,
+	c2 MEDIUMBLOB,
+	c3 LONGBLOB,
+	c4 VECTOR(2)
+);
+-- success. update count = 0
+-- 61/45 - 0 --------------------------------------------------------------
+.format table
+-- 61/46 - 0 --------------------------------------------------------------
+.desc BinTable2
+Field Type       Null Key Default Extra
+----- ---------- ---- --- ------- -----
+a     int        YES      ?       
+c1    tinyblob   YES      ?       
+c2    mediumblob YES      ?       
+c3    longblob   YES      ?       
+c4    vector(2)  YES      ?       
+-- 61/47 - 0 --------------------------------------------------------------
+.desc -s BinTable2
+CREATE TABLE `BinTable2` (
+  `a` int DEFAULT NULL,
+  `c1` tinyblob,
+  `c2` mediumblob,
+  `c3` longblob,
+  `c4` vector(2) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+-- 61/48 - 0 --------------------------------------------------------------
+
+INSERT INTO BinTable2 VALUES (1, X'deadbeef', X'deadbeef', X'deadbeef', STRING_TO_VECTOR('[1,2]'));
+-- success. update count = 1
+-- 62/48 - 0 --------------------------------------------------------------
+INSERT INTO BinTable2 VALUES (2, X'facefeed', X'facefeed', X'facefeed', STRING_TO_VECTOR('[-0.5,4]'));
+-- success. update count = 1
+-- 63/48 - 0 --------------------------------------------------------------
+INSERT INTO BinTable2 VALUES (3, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 64/48 - 0 --------------------------------------------------------------
+
+.format table
+-- 64/49 - 0 --------------------------------------------------------------
+SELECT * FROM BinTable2 ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         VARBINARY
+    SQL Type                                     TINYBLOB
+    Java Class                                   [B
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 255
+    Precision                                    255
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         LONGVARBINARY
+    SQL Type                                     MEDIUMBLOB
+    Java Class                                   [B
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 16777215
+    Precision                                    16777215
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         LONGVARBINARY
+    SQL Type                                     LONGBLOB
+    Java Class                                   [B
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         LONGVARBINARY
+    SQL Type                                     VECTOR
+    Java Class                                   [B
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 8
+    Precision                                    8
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a c1       c2       c3       c4
+- -------- -------- -------- ----------------
+1 deadbeef deadbeef deadbeef 0000803f00000040
+2 facefeed facefeed facefeed 000000bf00008040
+3 ?        ?        ?        ?
+-- activity count = 3
+-- 65/49 - 0 --------------------------------------------------------------
+.format csv
+-- 65/50 - 0 --------------------------------------------------------------
+SELECT * FROM BinTable2 ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         VARBINARY
+    SQL Type                                     TINYBLOB
+    Java Class                                   [B
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 255
+    Precision                                    255
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         LONGVARBINARY
+    SQL Type                                     MEDIUMBLOB
+    Java Class                                   [B
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 16777215
+    Precision                                    16777215
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         LONGVARBINARY
+    SQL Type                                     LONGBLOB
+    Java Class                                   [B
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         LONGVARBINARY
+    SQL Type                                     VECTOR
+    Java Class                                   [B
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 8
+    Precision                                    8
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a,c1,c2,c3,c4
+1,deadbeef,deadbeef,deadbeef,0000803f00000040
+2,facefeed,facefeed,facefeed,000000bf00008040
+3,,,,
+-- activity count = 3
+-- 66/50 - 0 --------------------------------------------------------------
+.format json -p on
+-- 66/51 - 0 --------------------------------------------------------------
+SELECT * FROM BinTable2 ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         VARBINARY
+    SQL Type                                     TINYBLOB
+    Java Class                                   [B
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 255
+    Precision                                    255
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         LONGVARBINARY
+    SQL Type                                     MEDIUMBLOB
+    Java Class                                   [B
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 16777215
+    Precision                                    16777215
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         LONGVARBINARY
+    SQL Type                                     LONGBLOB
+    Java Class                                   [B
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         LONGVARBINARY
+    SQL Type                                     VECTOR
+    Java Class                                   [B
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BinTable2
+    Display Size                                 8
+    Precision                                    8
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : "3q2+7w==",
+		"c2" : "3q2+7w==",
+		"c3" : "3q2+7w==",
+		"c4" : "AACAPwAAAEA="
+	},
+	{
+		"a" : 2,
+		"c1" : "+s7+7Q==",
+		"c2" : "+s7+7Q==",
+		"c3" : "+s7+7Q==",
+		"c4" : "AAAAvwAAgEA="
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null,
+		"c4" : null
+	}
+]
+-- activity count = 3
+-- 67/51 - 0 --------------------------------------------------------------
+
+DROP TABLE BinTable2;
+-- success. update count = 0
+-- 68/51 - 0 --------------------------------------------------------------
+
+CREATE TABLE TimeTable2
+(
+	a  INTEGER,
+	c1 TIME(3),
+	c2 DATETIME(6),
+	c3 TIMESTAMP(6) NULL
+);
+-- success. update count = 0
+-- 69/51 - 0 --------------------------------------------------------------
+.format table
+-- 69/52 - 0 --------------------------------------------------------------
+.desc TimeTable2
+Field Type         Null Key Default Extra
+----- ------------ ---- --- ------- -----
+a     int          YES      ?       
+c1    time(3)      YES      ?       
+c2    datetime(6)  YES      ?       
+c3    timestamp(6) YES      ?       
+-- 69/53 - 0 --------------------------------------------------------------
+.desc -s TimeTable2
+CREATE TABLE `TimeTable2` (
+  `a` int DEFAULT NULL,
+  `c1` time(3) DEFAULT NULL,
+  `c2` datetime(6) DEFAULT NULL,
+  `c3` timestamp(6) NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+-- 69/54 - 0 --------------------------------------------------------------
+
+INSERT INTO TimeTable2 VALUES (1, '12:34:56.123', '2001-02-03 12:34:56.123456', '2001-02-03 12:34:56.123456');
+-- success. update count = 1
+-- 70/54 - 0 --------------------------------------------------------------
+INSERT INTO TimeTable2 VALUES (2, '23:59:59.999', '2002-03-04 12:34:56.654321', '2002-03-04 12:34:56.654321');
+-- success. update count = 1
+-- 71/54 - 0 --------------------------------------------------------------
+INSERT INTO TimeTable2 VALUES (3, NULL, NULL, NULL);
+-- success. update count = 1
+-- 72/54 - 0 --------------------------------------------------------------
+
+.format table
+-- 72/55 - 0 --------------------------------------------------------------
+SELECT * FROM TimeTable2 ORDER BY a;
+ResultSet Column Count                       4
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   TimeTable2
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         TIME
+    SQL Type                                     TIME
+    Java Class                                   java.sql.Time
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   TimeTable2
+    Display Size                                 14
+    Precision                                    14
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         TIMESTAMP
+    SQL Type                                     DATETIME
+    Java Class                                   java.time.LocalDateTime
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   TimeTable2
+    Display Size                                 26
+    Precision                                    26
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   TimeTable2
+    Display Size                                 26
+    Precision                                    26
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a c1           c2                         c3
+- ------------ -------------------------- --------------------------
+1 12:34:56.123 2001-02-03 12:34:56.123456 2001-02-03 12:34:56.123456
+2 23:59:59.999 2002-03-04 12:34:56.654321 2002-03-04 12:34:56.654321
+3 ?            ?                          ?
+-- activity count = 3
+-- 73/55 - 0 --------------------------------------------------------------
+.format csv
+-- 73/56 - 0 --------------------------------------------------------------
+SELECT * FROM TimeTable2 ORDER BY a;
+ResultSet Column Count                       4
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   TimeTable2
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         TIME
+    SQL Type                                     TIME
+    Java Class                                   java.sql.Time
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   TimeTable2
+    Display Size                                 14
+    Precision                                    14
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         TIMESTAMP
+    SQL Type                                     DATETIME
+    Java Class                                   java.time.LocalDateTime
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   TimeTable2
+    Display Size                                 26
+    Precision                                    26
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   TimeTable2
+    Display Size                                 26
+    Precision                                    26
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a,c1,c2,c3
+1,12:34:56.123,2001-02-03 12:34:56.123456,2001-02-03 12:34:56.123456
+2,23:59:59.999,2002-03-04 12:34:56.654321,2002-03-04 12:34:56.654321
+3,,,
+-- activity count = 3
+-- 74/56 - 0 --------------------------------------------------------------
+.format json -p on
+-- 74/57 - 0 --------------------------------------------------------------
+SELECT * FROM TimeTable2 ORDER BY a;
+ResultSet Column Count                       4
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   TimeTable2
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         TIME
+    SQL Type                                     TIME
+    Java Class                                   java.sql.Time
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   TimeTable2
+    Display Size                                 14
+    Precision                                    14
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         TIMESTAMP
+    SQL Type                                     DATETIME
+    Java Class                                   java.time.LocalDateTime
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   TimeTable2
+    Display Size                                 26
+    Precision                                    26
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   TimeTable2
+    Display Size                                 26
+    Precision                                    26
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : "12:34:56",
+		"c2" : "2001-02-03T12:34:56.123456",
+		"c3" : "2001-02-03 12:34:56.123456"
+	},
+	{
+		"a" : 2,
+		"c1" : "23:59:59",
+		"c2" : "2002-03-04T12:34:56.654321",
+		"c3" : "2002-03-04 12:34:56.654321"
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null
+	}
+]
+-- activity count = 3
+-- 75/57 - 0 --------------------------------------------------------------
+
+DROP TABLE TimeTable2;
+-- success. update count = 0
+-- 76/57 - 0 --------------------------------------------------------------
+
+CREATE TABLE JsonTable
+(
+	a  INTEGER,
+	c1 JSON
+);
+-- success. update count = 0
+-- 77/57 - 0 --------------------------------------------------------------
+.format table
+-- 77/58 - 0 --------------------------------------------------------------
+.desc JsonTable
+Field Type Null Key Default Extra
+----- ---- ---- --- ------- -----
+a     int  YES      ?       
+c1    json YES      ?       
+-- 77/59 - 0 --------------------------------------------------------------
+.desc -s JsonTable
+CREATE TABLE `JsonTable` (
+  `a` int DEFAULT NULL,
+  `c1` json DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+-- 77/60 - 0 --------------------------------------------------------------
+
+INSERT INTO JsonTable VALUES (1, '{"a":[1,2]}');
+-- success. update count = 1
+-- 78/60 - 0 --------------------------------------------------------------
+INSERT INTO JsonTable VALUES (2, '[]');
+-- success. update count = 1
+-- 79/60 - 0 --------------------------------------------------------------
+INSERT INTO JsonTable VALUES (3, NULL);
+-- success. update count = 1
+-- 80/60 - 0 --------------------------------------------------------------
+
+.format table
+-- 80/61 - 0 --------------------------------------------------------------
+SELECT * FROM JsonTable ORDER BY a;
+ResultSet Column Count                       2
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   JsonTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         LONGVARCHAR
+    SQL Type                                     JSON
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   JsonTable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a c1
+- -------------
+1 {"a": [1, 2]}
+2 []
+3 ?
+-- activity count = 3
+-- 81/61 - 0 --------------------------------------------------------------
+.format csv
+-- 81/62 - 0 --------------------------------------------------------------
+SELECT * FROM JsonTable ORDER BY a;
+ResultSet Column Count                       2
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   JsonTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         LONGVARCHAR
+    SQL Type                                     JSON
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   JsonTable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a,c1
+1,"{""a"": [1, 2]}"
+2,[]
+3,
+-- activity count = 3
+-- 82/62 - 0 --------------------------------------------------------------
+.format json -p on
+-- 82/63 - 0 --------------------------------------------------------------
+SELECT * FROM JsonTable ORDER BY a;
+ResultSet Column Count                       2
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   JsonTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         LONGVARCHAR
+    SQL Type                                     JSON
+    Java Class                                   java.lang.String
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   JsonTable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : {
+			"a" : [
+				1,
+				2
+			]
+		}
+	},
+	{
+		"a" : 2,
+		"c1" : []
+	},
+	{
+		"a" : 3,
+		"c1" : null
+	}
+]
+-- activity count = 3
+-- 83/63 - 0 --------------------------------------------------------------
+
+DROP TABLE JsonTable;
+-- success. update count = 0
+-- 84/63 - 0 --------------------------------------------------------------
+
+-- the largest integers
+CREATE TABLE BigTable
+(
+	a  INTEGER,
+	c1 BIGINT,
+	c2 INTEGER UNSIGNED,
+	c3 BIGINT UNSIGNED
+);
+-- success. update count = 0
+-- 85/63 - 0 --------------------------------------------------------------
+INSERT INTO BigTable VALUES (1, -9223372036854775808, 0, 0);
+-- success. update count = 1
+-- 86/63 - 0 --------------------------------------------------------------
+INSERT INTO BigTable VALUES (2, 9223372036854775807, 4294967295, 18446744073709551615);
+-- success. update count = 1
+-- 87/63 - 0 --------------------------------------------------------------
+INSERT INTO BigTable VALUES (3, NULL, NULL, NULL);
+-- success. update count = 1
+-- 88/63 - 0 --------------------------------------------------------------
+
+.format table
+-- 88/64 - 0 --------------------------------------------------------------
+SELECT * FROM BigTable ORDER BY a;
+ResultSet Column Count                       4
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BigTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         BIGINT
+    SQL Type                                     BIGINT
+    Java Class                                   java.lang.Long
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BigTable
+    Display Size                                 19
+    Precision                                    19
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         INTEGER
+    SQL Type                                     INT UNSIGNED
+    Java Class                                   java.lang.Long
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BigTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         BIGINT
+    SQL Type                                     BIGINT UNSIGNED
+    Java Class                                   java.math.BigInteger
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BigTable
+    Display Size                                 20
+    Precision                                    20
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a                   c1         c2                   c3
+- -------------------- ---------- --------------------
+1 -9223372036854775808          0                    0
+2  9223372036854775807 4294967295 18446744073709551615
+3                    ?          ?                    ?
+-- activity count = 3
+-- 89/64 - 0 --------------------------------------------------------------
+.format csv
+-- 89/65 - 0 --------------------------------------------------------------
+SELECT * FROM BigTable ORDER BY a;
+ResultSet Column Count                       4
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INT
+    Java Class                                   java.lang.Integer
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BigTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         BIGINT
+    SQL Type                                     BIGINT
+    Java Class                                   java.lang.Long
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BigTable
+    Display Size                                 19
+    Precision                                    19
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         INTEGER
+    SQL Type                                     INT UNSIGNED
+    Java Class                                   java.lang.Long
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BigTable
+    Display Size                                 10
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         BIGINT
+    SQL Type                                     BIGINT UNSIGNED
+    Java Class                                   java.math.BigInteger
+    Catalog                                      vagrant
+    Schema                                       
+    Table Name                                   BigTable
+    Display Size                                 20
+    Precision                                    20
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          Y
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a,c1,c2,c3
+1,-9223372036854775808,0,0
+2,9223372036854775807,4294967295,18446744073709551615
+3,,,
+-- activity count = 3
+-- 90/65 - 0 --------------------------------------------------------------
+
+DROP TABLE BigTable;
+-- success. update count = 0
+-- 91/65 - 0 --------------------------------------------------------------
+
 .close
--- 36/28 - 0 --------------------------------------------------------------
+-- 91/66 - 0 --------------------------------------------------------------
