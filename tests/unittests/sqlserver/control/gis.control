@@ -1,0 +1,907 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- test SQL Server geospatial data types
+--------------------------------------------------------------------------
+.run ../common/sqlserver_setup.sql
+-- Running script: ../common/sqlserver_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open -u sa -p yourStrong(!)Password sqlserver://localhost;encrypt=false
+-- 0/2 - 0 ----------------------------------------------------------------
+.debug resultset on
+-- 0/3 - 0 ----------------------------------------------------------------
+
+CREATE TABLE GeoTable
+(
+	a  INTEGER,
+	c1 GEOMETRY,
+	c2 GEOMETRY,
+	c3 GEOMETRY,
+	c4 GEOMETRY,
+	c5 GEOMETRY,
+	c6 GEOMETRY,
+	c7 GEOMETRY,
+	c8 GEOGRAPHY
+);
+-- success. update count = 0
+-- 1/3 - 0 ----------------------------------------------------------------
+.format table
+-- 1/4 - 0 ----------------------------------------------------------------
+.desc GeoTable
+Column Type      Nullable
+------ --------- --------
+a      int       Yes
+c1     geometry  Yes
+c2     geometry  Yes
+c3     geometry  Yes
+c4     geometry  Yes
+c5     geometry  Yes
+c6     geometry  Yes
+c7     geometry  Yes
+c8     geography Yes
+-- 1/5 - 0 ----------------------------------------------------------------
+.desc -s GeoTable
+CREATE TABLE GeoTable
+(
+	"a" int,
+	"c1" geometry,
+	"c2" geometry,
+	"c3" geometry,
+	"c4" geometry,
+	"c5" geometry,
+	"c6" geometry,
+	"c7" geometry,
+	"c8" geography
+)
+-- 1/6 - 0 ----------------------------------------------------------------
+
+INSERT INTO GeoTable VALUES (1, geometry::STGeomFromText('POINT(1 2)', 0), geometry::STGeomFromText('LINESTRING(0 0,1 1)', 0), geometry::STGeomFromText('POLYGON((0 0,1 0,1 1,0 0))', 0), geometry::STGeomFromText('MULTIPOINT(0 0,1 1)', 0), geometry::STGeomFromText('MULTILINESTRING((0 0,1 1))', 0), geometry::STGeomFromText('MULTIPOLYGON(((0 0,1 0,1 1,0 0)))', 0), geometry::STGeomFromText('GEOMETRYCOLLECTION(POINT(1 2))', 0), geography::STGeomFromText('POINT(1 2)', 4326));
+-- success. update count = 1
+-- 2/6 - 0 ----------------------------------------------------------------
+INSERT INTO GeoTable VALUES (2, geometry::STGeomFromText('POINT(-1.5 2.5)', 0), geometry::STGeomFromText('LINESTRING(0 0,1 1,2 0)', 0), geometry::STGeomFromText('POLYGON((0 0,9 0,9 9,0 0),(5 1,6 1,6 2,5 1))', 0), geometry::STGeomFromText('MULTIPOINT(2 2,3 3)', 0), geometry::STGeomFromText('MULTILINESTRING((0 0,1 1),(2 2,3 3))', 0), geometry::STGeomFromText('MULTIPOLYGON(((0 0,1 0,1 1,0 0)),((5 5,6 5,6 6,5 5)))', 0), geometry::STGeomFromText('GEOMETRYCOLLECTION(POINT(1 2),LINESTRING(0 0,1 1))', 0), geography::STGeomFromText('LINESTRING(0 0,1 1)', 4326));
+-- success. update count = 1
+-- 3/6 - 0 ----------------------------------------------------------------
+INSERT INTO GeoTable VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 4/6 - 0 ----------------------------------------------------------------
+
+.format table
+-- 4/7 - 0 ----------------------------------------------------------------
+SELECT * FROM GeoTable ORDER BY a;
+ResultSet Column Count                       9
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     int
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   GeoTable
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   GeoTable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   GeoTable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   GeoTable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   GeoTable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   GeoTable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   GeoTable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   GeoTable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         Type -158
+    SQL Type                                     geography
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   GeoTable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a c1                                           c2                                                                                                                                                               c3                                                                                                                                                                                                                                                                                                                                         c4                                                                                                                                                                             c5                                                                                                                                                                                                                                             c6                                                                                                                                                                                                                                                                                                                                                                             c7                                                                                                                                                                                                             c8
+- -------------------------------------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------------------------------------------
+1 00000000010C000000000000F03F0000000000000040 00000000011400000000000000000000000000000000000000000000F03F000000000000F03F                                                                                     0000000001040400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000000001000000020000000001000000FFFFFFFF0000000003                                                                                                                                           0000000001040200000000000000000000000000000000000000000000000000F03F000000000000F03F020000000100000000010100000003000000FFFFFFFF0000000004000000000000000001000000000100000001 0000000001040200000000000000000000000000000000000000000000000000F03F000000000000F03F01000000010000000002000000FFFFFFFF0000000005000000000000000002                                                                                             0000000001040400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000000001000000020000000002000000FFFFFFFF0000000006000000000000000003                                                                                                                                                             00000000010401000000000000000000F03F000000000000004001000000010000000002000000FFFFFFFF0000000007000000000000000001                                                                                             E6100000010C0000000000000040000000000000F03F
+2 00000000010C000000000000F8BF0000000000000440 0000000001040300000000000000000000000000000000000000000000000000F03F000000000000F03F0000000000000040000000000000000001000000010000000001000000FFFFFFFF0000000002 00000000010408000000000000000000000000000000000000000000000000002240000000000000000000000000000022400000000000002240000000000000000000000000000000000000000000001440000000000000F03F0000000000001840000000000000F03F000000000000184000000000000000400000000000001440000000000000F03F020000000200000000000400000001000000FFFFFFFF0000000003 000000000104020000000000000000000040000000000000004000000000000008400000000000000840020000000100000000010100000003000000FFFFFFFF0000000004000000000000000001000000000100000001 0000000001040400000000000000000000000000000000000000000000000000F03F000000000000F03F0000000000000040000000000000004000000000000008400000000000000840020000000100000000010200000003000000FFFFFFFF0000000005000000000000000002000000000100000002 0000000001040800000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000000000000000000014400000000000001440000000000000184000000000000014400000000000001840000000000000184000000000000014400000000000001440020000000200000000020400000003000000FFFFFFFF0000000006000000000000000003000000000100000003 00000000010403000000000000000000F03F000000000000004000000000000000000000000000000000000000000000F03F000000000000F03F020000000100000000010100000003000000FFFFFFFF0000000007000000000000000001000000000100000002 E6100000011400000000000000000000000000000000000000000000F03F000000000000F03F
+3 ?                                            ?                                                                                                                                                                ?                                                                                                                                                                                                                                                                                                                                          ?                                                                                                                                                                              ?                                                                                                                                                                                                                                              ?                                                                                                                                                                                                                                                                                                                                                                              ?                                                                                                                                                                                                              ?
+-- activity count = 3
+-- 5/7 - 0 ----------------------------------------------------------------
+.format csv
+-- 5/8 - 0 ----------------------------------------------------------------
+SELECT * FROM GeoTable ORDER BY a;
+ResultSet Column Count                       9
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     int
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         Type -158
+    SQL Type                                     geography
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a,c1,c2,c3,c4,c5,c6,c7,c8
+1,00000000010C000000000000F03F0000000000000040,00000000011400000000000000000000000000000000000000000000F03F000000000000F03F,0000000001040400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000000001000000020000000001000000FFFFFFFF0000000003,0000000001040200000000000000000000000000000000000000000000000000F03F000000000000F03F020000000100000000010100000003000000FFFFFFFF0000000004000000000000000001000000000100000001,0000000001040200000000000000000000000000000000000000000000000000F03F000000000000F03F01000000010000000002000000FFFFFFFF0000000005000000000000000002,0000000001040400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000000001000000020000000002000000FFFFFFFF0000000006000000000000000003,00000000010401000000000000000000F03F000000000000004001000000010000000002000000FFFFFFFF0000000007000000000000000001,E6100000010C0000000000000040000000000000F03F
+2,00000000010C000000000000F8BF0000000000000440,0000000001040300000000000000000000000000000000000000000000000000F03F000000000000F03F0000000000000040000000000000000001000000010000000001000000FFFFFFFF0000000002,00000000010408000000000000000000000000000000000000000000000000002240000000000000000000000000000022400000000000002240000000000000000000000000000000000000000000001440000000000000F03F0000000000001840000000000000F03F000000000000184000000000000000400000000000001440000000000000F03F020000000200000000000400000001000000FFFFFFFF0000000003,000000000104020000000000000000000040000000000000004000000000000008400000000000000840020000000100000000010100000003000000FFFFFFFF0000000004000000000000000001000000000100000001,0000000001040400000000000000000000000000000000000000000000000000F03F000000000000F03F0000000000000040000000000000004000000000000008400000000000000840020000000100000000010200000003000000FFFFFFFF0000000005000000000000000002000000000100000002,0000000001040800000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000000000000000000014400000000000001440000000000000184000000000000014400000000000001840000000000000184000000000000014400000000000001440020000000200000000020400000003000000FFFFFFFF0000000006000000000000000003000000000100000003,00000000010403000000000000000000F03F000000000000004000000000000000000000000000000000000000000000F03F000000000000F03F020000000100000000010100000003000000FFFFFFFF0000000007000000000000000001000000000100000002,E6100000011400000000000000000000000000000000000000000000F03F000000000000F03F
+3,,,,,,,,
+-- activity count = 3
+-- 6/8 - 0 ----------------------------------------------------------------
+.format json -p on
+-- 6/9 - 0 ----------------------------------------------------------------
+SELECT * FROM GeoTable ORDER BY a;
+ResultSet Column Count                       9
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     int
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         Type -157
+    SQL Type                                     geometry
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         Type -158
+    SQL Type                                     geography
+    Java Class                                   [B
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   N
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : "AAAAAAEMAAAAAAAA8D8AAAAAAAAAQA==",
+		"c2" : "AAAAAAEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPA/AAAAAAAA8D8=",
+		"c3" : "AAAAAAEEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwPwAAAAAAAAAAAAAAAAAA8D8AAAAAAADwPwAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAABAAAA/////wAAAAAD",
+		"c4" : "AAAAAAEEAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwPwAAAAAAAPA/AgAAAAEAAAAAAQEAAAADAAAA/////wAAAAAEAAAAAAAAAAABAAAAAAEAAAAB",
+		"c5" : "AAAAAAEEAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwPwAAAAAAAPA/AQAAAAEAAAAAAgAAAP////8AAAAABQAAAAAAAAAAAg==",
+		"c6" : "AAAAAAEEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwPwAAAAAAAAAAAAAAAAAA8D8AAAAAAADwPwAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAACAAAA/////wAAAAAGAAAAAAAAAAAD",
+		"c7" : "AAAAAAEEAQAAAAAAAAAAAPA/AAAAAAAAAEABAAAAAQAAAAACAAAA/////wAAAAAHAAAAAAAAAAAB",
+		"c8" : "5hAAAAEMAAAAAAAAAEAAAAAAAADwPw=="
+	},
+	{
+		"a" : 2,
+		"c1" : "AAAAAAEMAAAAAAAA+L8AAAAAAAAEQA==",
+		"c2" : "AAAAAAEEAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwPwAAAAAAAPA/AAAAAAAAAEAAAAAAAAAAAAEAAAABAAAAAAEAAAD/////AAAAAAI=",
+		"c3" : "AAAAAAEECAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiQAAAAAAAAAAAAAAAAAAAIkAAAAAAAAAiQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUQAAAAAAAAPA/AAAAAAAAGEAAAAAAAADwPwAAAAAAABhAAAAAAAAAAEAAAAAAAAAUQAAAAAAAAPA/AgAAAAIAAAAAAAQAAAABAAAA/////wAAAAAD",
+		"c4" : "AAAAAAEEAgAAAAAAAAAAAABAAAAAAAAAAEAAAAAAAAAIQAAAAAAAAAhAAgAAAAEAAAAAAQEAAAADAAAA/////wAAAAAEAAAAAAAAAAABAAAAAAEAAAAB",
+		"c5" : "AAAAAAEEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwPwAAAAAAAPA/AAAAAAAAAEAAAAAAAAAAQAAAAAAAAAhAAAAAAAAACEACAAAAAQAAAAABAgAAAAMAAAD/////AAAAAAUAAAAAAAAAAAIAAAAAAQAAAAI=",
+		"c6" : "AAAAAAEECAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwPwAAAAAAAAAAAAAAAAAA8D8AAAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUQAAAAAAAABRAAAAAAAAAGEAAAAAAAAAUQAAAAAAAABhAAAAAAAAAGEAAAAAAAAAUQAAAAAAAABRAAgAAAAIAAAAAAgQAAAADAAAA/////wAAAAAGAAAAAAAAAAADAAAAAAEAAAAD",
+		"c7" : "AAAAAAEEAwAAAAAAAAAAAPA/AAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADwPwIAAAABAAAAAAEBAAAAAwAAAP////8AAAAABwAAAAAAAAAAAQAAAAABAAAAAg==",
+		"c8" : "5hAAAAEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPA/AAAAAAAA8D8="
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null,
+		"c4" : null,
+		"c5" : null,
+		"c6" : null,
+		"c7" : null,
+		"c8" : null
+	}
+]
+-- activity count = 3
+-- 7/9 - 0 ----------------------------------------------------------------
+
+.format csv
+-- 7/10 - 0 ---------------------------------------------------------------
+SELECT a, c1.STAsText() AS c1, c2.STAsText() AS c2, c3.STAsText() AS c3, c4.STAsText() AS c4, c5.STAsText() AS c5, c6.STAsText() AS c6, c7.STAsText() AS c7, c8.STAsText() AS c8 FROM GeoTable ORDER BY a;
+ResultSet Column Count                       9
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     int
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         NVARCHAR
+    SQL Type                                     nvarchar
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 1073741823
+    Precision                                    1073741823
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         NVARCHAR
+    SQL Type                                     nvarchar
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 1073741823
+    Precision                                    1073741823
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         NVARCHAR
+    SQL Type                                     nvarchar
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 1073741823
+    Precision                                    1073741823
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         NVARCHAR
+    SQL Type                                     nvarchar
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 1073741823
+    Precision                                    1073741823
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         NVARCHAR
+    SQL Type                                     nvarchar
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 1073741823
+    Precision                                    1073741823
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         NVARCHAR
+    SQL Type                                     nvarchar
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 1073741823
+    Precision                                    1073741823
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         NVARCHAR
+    SQL Type                                     nvarchar
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 1073741823
+    Precision                                    1073741823
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         NVARCHAR
+    SQL Type                                     nvarchar
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 1073741823
+    Precision                                    1073741823
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+-- success --
+a,c1,c2,c3,c4,c5,c6,c7,c8
+1,POINT (1 2),"LINESTRING (0 0, 1 1)","POLYGON ((0 0, 1 0, 1 1, 0 0))","MULTIPOINT ((0 0), (1 1))","MULTILINESTRING ((0 0, 1 1))","MULTIPOLYGON (((0 0, 1 0, 1 1, 0 0)))",GEOMETRYCOLLECTION (POINT (1 2)),POINT (1 2)
+2,POINT (-1.5 2.5),"LINESTRING (0 0, 1 1, 2 0)","POLYGON ((0 0, 9 0, 9 9, 0 0), (5 1, 6 1, 6 2, 5 1))","MULTIPOINT ((2 2), (3 3))","MULTILINESTRING ((0 0, 1 1), (2 2, 3 3))","MULTIPOLYGON (((0 0, 1 0, 1 1, 0 0)), ((5 5, 6 5, 6 6, 5 5)))","GEOMETRYCOLLECTION (POINT (1 2), LINESTRING (0 0, 1 1))","LINESTRING (0 0, 1 1)"
+3,,,,,,,,
+-- activity count = 3
+-- 8/10 - 0 ---------------------------------------------------------------
+
+DROP TABLE GeoTable;
+-- success. update count = 0
+-- 9/10 - 0 ---------------------------------------------------------------
+
+.close
+-- 9/11 - 0 ---------------------------------------------------------------

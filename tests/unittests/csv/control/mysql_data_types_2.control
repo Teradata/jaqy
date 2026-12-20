@@ -1,0 +1,254 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- export and import MySQL data types
+--------------------------------------------------------------------------
+.run ../common/mysql_setup.sql
+-- Running script: ../common/mysql_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open -u root mysql://localhost/?useUnicode=true&characterEncoding=utf-8&useSSL=false
+-- 0/2 - 0 ----------------------------------------------------------------
+USE vagrant;
+-- success. update count = 0
+-- 1/2 - 0 ----------------------------------------------------------------
+.format csv
+-- 1/3 - 0 ----------------------------------------------------------------
+
+-- These types are not here, since they are not the same after the import:
+-- BIT(1), TINYBLOB, MEDIUMBLOB, LONGBLOB, VECTOR(2), GEOMETRY, POINT,
+-- LINESTRING, POLYGON, MULTIPOINT, MULTILINESTRING, MULTIPOLYGON,
+-- GEOMETRYCOLLECTION, POINT SRID 4326
+
+CREATE TABLE BitTable
+(
+	a  INTEGER,
+	c1 REAL
+);
+-- success. update count = 0
+-- 2/3 - 0 ----------------------------------------------------------------
+INSERT INTO BitTable VALUES (1, -4.5e15);
+-- success. update count = 1
+-- 3/3 - 0 ----------------------------------------------------------------
+INSERT INTO BitTable VALUES (2, 4.5e15);
+-- success. update count = 1
+-- 4/3 - 0 ----------------------------------------------------------------
+INSERT INTO BitTable VALUES (3, NULL);
+-- success. update count = 1
+-- 5/3 - 0 ----------------------------------------------------------------
+
+.export csv t.csv
+-- 5/4 - 0 ----------------------------------------------------------------
+SELECT * FROM BitTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 6/4 - 0 ----------------------------------------------------------------
+DELETE FROM BitTable;
+-- success. update count = 3
+-- 7/4 - 0 ----------------------------------------------------------------
+.import csv -h -f t.csv
+-- 7/5 - 0 ----------------------------------------------------------------
+INSERT INTO BitTable VALUES ({{a}}, {{c1}});
+-- success. update count = 1
+-- 8/5 - 0 ----------------------------------------------------------------
+SELECT * FROM BitTable ORDER BY a;
+-- success --
+a,c1
+1,-4500000000000000
+2,4500000000000000
+3,
+-- activity count = 3
+-- 9/5 - 0 ----------------------------------------------------------------
+
+DROP TABLE BitTable;
+-- success. update count = 0
+-- 10/5 - 0 ---------------------------------------------------------------
+
+CREATE TABLE UnsignedTable
+(
+	a  INTEGER,
+	c1 TINYINT UNSIGNED,
+	c2 SMALLINT UNSIGNED,
+	c3 MEDIUMINT UNSIGNED,
+	c4 INTEGER UNSIGNED,
+	c5 BIGINT UNSIGNED
+);
+-- success. update count = 0
+-- 11/5 - 0 ---------------------------------------------------------------
+INSERT INTO UnsignedTable VALUES (1, 0, 0, 0, 0, 0);
+-- success. update count = 1
+-- 12/5 - 0 ---------------------------------------------------------------
+INSERT INTO UnsignedTable VALUES (2, 255, 65535, 16777215, 123456789, 1234567890);
+-- success. update count = 1
+-- 13/5 - 0 ---------------------------------------------------------------
+INSERT INTO UnsignedTable VALUES (3, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 14/5 - 0 ---------------------------------------------------------------
+
+.export csv t.csv
+-- 14/6 - 0 ---------------------------------------------------------------
+SELECT * FROM UnsignedTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 15/6 - 0 ---------------------------------------------------------------
+DELETE FROM UnsignedTable;
+-- success. update count = 3
+-- 16/6 - 0 ---------------------------------------------------------------
+.import csv -h -f t.csv
+-- 16/7 - 0 ---------------------------------------------------------------
+INSERT INTO UnsignedTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}}, {{c5}});
+-- success. update count = 1
+-- 17/7 - 0 ---------------------------------------------------------------
+SELECT * FROM UnsignedTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,c5
+1,0,0,0,0,0
+2,255,65535,16777215,123456789,1234567890
+3,,,,,
+-- activity count = 3
+-- 18/7 - 0 ---------------------------------------------------------------
+
+DROP TABLE UnsignedTable;
+-- success. update count = 0
+-- 19/7 - 0 ---------------------------------------------------------------
+
+CREATE TABLE StrTable2
+(
+	a  INTEGER,
+	c1 NCHAR(5),
+	c2 NVARCHAR(255),
+	c3 TINYTEXT,
+	c4 MEDIUMTEXT,
+	c5 LONGTEXT,
+	c6 ENUM('one', 'two')
+);
+-- success. update count = 0
+-- 20/7 - 0 ---------------------------------------------------------------
+INSERT INTO StrTable2 VALUES (1, 'aa', 'aa', 'aa', 'aa', 'aa', 'one');
+-- success. update count = 1
+-- 21/7 - 0 ---------------------------------------------------------------
+INSERT INTO StrTable2 VALUES (2, 'bbb', 'bbb', 'bbb', 'bbb', 'bbb', 'two');
+-- success. update count = 1
+-- 22/7 - 0 ---------------------------------------------------------------
+INSERT INTO StrTable2 VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 23/7 - 0 ---------------------------------------------------------------
+
+.export csv t.csv
+-- 23/8 - 0 ---------------------------------------------------------------
+SELECT * FROM StrTable2 ORDER BY a;
+-- success --
+-- activity count = 3
+-- 24/8 - 0 ---------------------------------------------------------------
+DELETE FROM StrTable2;
+-- success. update count = 3
+-- 25/8 - 0 ---------------------------------------------------------------
+.import csv -h -f t.csv
+-- 25/9 - 0 ---------------------------------------------------------------
+INSERT INTO StrTable2 VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}}, {{c5}}, {{c6}});
+-- success. update count = 1
+-- 26/9 - 0 ---------------------------------------------------------------
+SELECT * FROM StrTable2 ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,c5,c6
+1,aa,aa,aa,aa,aa,one
+2,bbb,bbb,bbb,bbb,bbb,two
+3,,,,,,
+-- activity count = 3
+-- 27/9 - 0 ---------------------------------------------------------------
+
+DROP TABLE StrTable2;
+-- success. update count = 0
+-- 28/9 - 0 ---------------------------------------------------------------
+
+CREATE TABLE TimeTable2
+(
+	a  INTEGER,
+	c1 TIME(3),
+	c2 DATETIME(6),
+	c3 TIMESTAMP(6) NULL
+);
+-- success. update count = 0
+-- 29/9 - 0 ---------------------------------------------------------------
+INSERT INTO TimeTable2 VALUES (1, '12:34:56.123', '2001-02-03 12:34:56.123456', '2001-02-03 12:34:56.123456');
+-- success. update count = 1
+-- 30/9 - 0 ---------------------------------------------------------------
+INSERT INTO TimeTable2 VALUES (2, '23:59:59.999', '2002-03-04 12:34:56.654321', '2002-03-04 12:34:56.654321');
+-- success. update count = 1
+-- 31/9 - 0 ---------------------------------------------------------------
+INSERT INTO TimeTable2 VALUES (3, NULL, NULL, NULL);
+-- success. update count = 1
+-- 32/9 - 0 ---------------------------------------------------------------
+
+.export csv t.csv
+-- 32/10 - 0 --------------------------------------------------------------
+SELECT * FROM TimeTable2 ORDER BY a;
+-- success --
+-- activity count = 3
+-- 33/10 - 0 --------------------------------------------------------------
+DELETE FROM TimeTable2;
+-- success. update count = 3
+-- 34/10 - 0 --------------------------------------------------------------
+.import csv -h -f t.csv
+-- 34/11 - 0 --------------------------------------------------------------
+INSERT INTO TimeTable2 VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}});
+-- success. update count = 1
+-- 35/11 - 0 --------------------------------------------------------------
+SELECT * FROM TimeTable2 ORDER BY a;
+-- success --
+a,c1,c2,c3
+1,12:34:56.123,2001-02-03 12:34:56.123456,2001-02-03 12:34:56.123456
+2,23:59:59.999,2002-03-04 12:34:56.654321,2002-03-04 12:34:56.654321
+3,,,
+-- activity count = 3
+-- 36/11 - 0 --------------------------------------------------------------
+
+DROP TABLE TimeTable2;
+-- success. update count = 0
+-- 37/11 - 0 --------------------------------------------------------------
+
+CREATE TABLE JsonTable
+(
+	a  INTEGER,
+	c1 JSON
+);
+-- success. update count = 0
+-- 38/11 - 0 --------------------------------------------------------------
+INSERT INTO JsonTable VALUES (1, '{"a":[1,2]}');
+-- success. update count = 1
+-- 39/11 - 0 --------------------------------------------------------------
+INSERT INTO JsonTable VALUES (2, '[]');
+-- success. update count = 1
+-- 40/11 - 0 --------------------------------------------------------------
+INSERT INTO JsonTable VALUES (3, NULL);
+-- success. update count = 1
+-- 41/11 - 0 --------------------------------------------------------------
+
+.export csv t.csv
+-- 41/12 - 0 --------------------------------------------------------------
+SELECT * FROM JsonTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 42/12 - 0 --------------------------------------------------------------
+DELETE FROM JsonTable;
+-- success. update count = 3
+-- 43/12 - 0 --------------------------------------------------------------
+.import csv -h -f t.csv
+-- 43/13 - 0 --------------------------------------------------------------
+INSERT INTO JsonTable VALUES ({{a}}, {{c1}});
+-- success. update count = 1
+-- 44/13 - 0 --------------------------------------------------------------
+SELECT * FROM JsonTable ORDER BY a;
+-- success --
+a,c1
+1,"{""a"": [1, 2]}"
+2,[]
+3,
+-- activity count = 3
+-- 45/13 - 0 --------------------------------------------------------------
+
+DROP TABLE JsonTable;
+-- success. update count = 0
+-- 46/13 - 0 --------------------------------------------------------------
+
+.close
+-- 46/14 - 0 --------------------------------------------------------------

@@ -11,46 +11,51 @@ Jaqy Console 1.2.0
 .debug resultset on
 -- 0/3 - 0 ----------------------------------------------------------------
 
+CREATE EXTENSION postgis;
+-- success. update count = 0
+-- 1/3 - 0 ----------------------------------------------------------------
+
 CREATE TABLE GeoTable
 (
 	a  INTEGER,
 	c1 Geography
 );
 -- success. update count = 0
--- 1/3 - 0 ----------------------------------------------------------------
+-- 2/3 - 0 ----------------------------------------------------------------
 .format table
--- 1/4 - 0 ----------------------------------------------------------------
+-- 2/4 - 0 ----------------------------------------------------------------
 .desc GeoTable
 Column Type      Nullable
 ------ --------- --------
 a      int4      Yes
 c1     geography Yes
--- 1/5 - 0 ----------------------------------------------------------------
+-- 2/5 - 0 ----------------------------------------------------------------
 .desc -s GeoTable
-CREATE TABLE GeoTable (
-	a int4,
-	c1 geography
+CREATE TABLE GeoTable
+(
+	"a" int4,
+	"c1" geography
 )
--- 1/6 - 0 ----------------------------------------------------------------
+-- 2/6 - 0 ----------------------------------------------------------------
 
 INSERT INTO GeoTable VALUES (1, 'POINT(0 0)');
 -- success. update count = 1
--- 2/6 - 0 ----------------------------------------------------------------
+-- 3/6 - 0 ----------------------------------------------------------------
 INSERT INTO GeoTable VALUES (2, 'POINT(1 1 1)');
 -- success. update count = 1
--- 3/6 - 0 ----------------------------------------------------------------
+-- 4/6 - 0 ----------------------------------------------------------------
 INSERT INTO GeoTable VALUES (3, 'POINT EMPTY');
 -- success. update count = 1
--- 4/6 - 0 ----------------------------------------------------------------
+-- 5/6 - 0 ----------------------------------------------------------------
 INSERT INTO GeoTable VALUES (4, 'LINESTRING(0 0,1 1)');
 -- success. update count = 1
--- 5/6 - 0 ----------------------------------------------------------------
+-- 6/6 - 0 ----------------------------------------------------------------
 INSERT INTO GeoTable VALUES (5, 'SRID=4269;POINT(1.5 1.5)');
 -- success. update count = 1
--- 6/6 - 0 ----------------------------------------------------------------
+-- 7/6 - 0 ----------------------------------------------------------------
 
 .format csv
--- 6/7 - 0 ----------------------------------------------------------------
+-- 7/7 - 0 ----------------------------------------------------------------
 SELECT * FROM GeoTable ORDER BY a;
 ResultSet Column Count                       2
   Index                                        1
@@ -79,7 +84,7 @@ ResultSet Column Count                       2
     Label                                        c1
     Type                                         OTHER
     SQL Type                                     geography
-    Java Class                                   java.lang.Object
+    Java Class                                   java.lang.String
     Catalog                                      
     Schema                                       
     Table Name                                   geotable
@@ -103,7 +108,7 @@ a,c1
 4,0102000020E61000000200000000000000000000000000000000000000000000000000F03F000000000000F03F
 5,0101000020AD100000000000000000F83F000000000000F83F
 -- activity count = 5
--- 7/7 - 0 ----------------------------------------------------------------
+-- 8/7 - 0 ----------------------------------------------------------------
 SELECT a, ST_AsText(c1) FROM GeoTable ORDER BY a;
 ResultSet Column Count                       2
   Index                                        1
@@ -156,7 +161,7 @@ a,st_astext
 4,"LINESTRING(0 0,1 1)"
 5,POINT(1.5 1.5)
 -- activity count = 5
--- 8/7 - 0 ----------------------------------------------------------------
+-- 9/7 - 0 ----------------------------------------------------------------
 SELECT a, ST_AsEWKT(c1) FROM GeoTable ORDER BY a;
 ResultSet Column Count                       2
   Index                                        1
@@ -209,11 +214,1315 @@ a,st_asewkt
 4,"SRID=4326;LINESTRING(0 0,1 1)"
 5,SRID=4269;POINT(1.5 1.5)
 -- activity count = 5
--- 9/7 - 0 ----------------------------------------------------------------
+-- 10/7 - 0 ---------------------------------------------------------------
 
 DROP TABLE GeoTable;
 -- success. update count = 0
--- 10/7 - 0 ---------------------------------------------------------------
+-- 11/7 - 0 ---------------------------------------------------------------
+
+CREATE TABLE GisTable
+(
+	a   INTEGER,
+	c1  GEOMETRY,
+	c2  GEOMETRY(POINT),
+	c3  GEOMETRY(LINESTRING),
+	c4  GEOMETRY(POLYGON),
+	c5  GEOMETRY(MULTIPOINT),
+	c6  GEOMETRY(MULTILINESTRING),
+	c7  GEOMETRY(MULTIPOLYGON),
+	c8  GEOMETRY(GEOMETRYCOLLECTION),
+	c9  GEOMETRY(POINT, 4326),
+	c10 GEOMETRY(POINTZ),
+	c11 GEOGRAPHY,
+	c12 BOX2D,
+	c13 BOX3D
+);
+-- success. update count = 0
+-- 12/7 - 0 ---------------------------------------------------------------
+.format table
+-- 12/8 - 0 ---------------------------------------------------------------
+.desc GisTable
+Column Type      Nullable
+------ --------- --------
+a      int4      Yes
+c1     geometry  Yes
+c2     geometry  Yes
+c3     geometry  Yes
+c4     geometry  Yes
+c5     geometry  Yes
+c6     geometry  Yes
+c7     geometry  Yes
+c8     geometry  Yes
+c9     geometry  Yes
+c10    geometry  Yes
+c11    geography Yes
+c12    box2d     Yes
+c13    box3d     Yes
+-- 12/9 - 0 ---------------------------------------------------------------
+.desc -s GisTable
+CREATE TABLE GisTable
+(
+	"a" int4,
+	"c1" geometry,
+	"c2" geometry,
+	"c3" geometry,
+	"c4" geometry,
+	"c5" geometry,
+	"c6" geometry,
+	"c7" geometry,
+	"c8" geometry,
+	"c9" geometry,
+	"c10" geometry,
+	"c11" geography,
+	"c12" box2d,
+	"c13" box3d
+)
+-- 12/10 - 0 --------------------------------------------------------------
+
+INSERT INTO GisTable VALUES (1, 'POINT(1 2)', 'POINT(1 2)', 'LINESTRING(0 0,1 1)', 'POLYGON((0 0,1 0,1 1,0 0))', 'MULTIPOINT(0 0,1 1)', 'MULTILINESTRING((0 0,1 1))', 'MULTIPOLYGON(((0 0,1 0,1 1,0 0)))', 'GEOMETRYCOLLECTION(POINT(1 2))', 'SRID=4326;POINT(1 2)', 'POINT Z(1 2 3)', 'POINT(1 2)', 'BOX(0 0,1 1)', 'BOX3D(0 0 0,1 1 1)');
+-- success. update count = 1
+-- 13/10 - 0 --------------------------------------------------------------
+INSERT INTO GisTable VALUES (2, 'LINESTRING(0 0,1 1)', 'POINT(-1.5 2.5)', 'LINESTRING(0 0,1 1,2 0)', 'POLYGON((0 0,9 0,9 9,0 0),(5 1,6 1,6 2,5 1))', 'MULTIPOINT(2 2,3 3)', 'MULTILINESTRING((0 0,1 1),(2 2,3 3))', 'MULTIPOLYGON(((0 0,1 0,1 1,0 0)),((5 5,6 5,6 6,5 5)))', 'GEOMETRYCOLLECTION(POINT(1 2),LINESTRING(0 0,1 1))', 'SRID=4326;POINT(-1.5 2.5)', 'POINT Z(4 5 6)', 'LINESTRING(0 0,1 1)', 'BOX(1 2,3 4)', 'BOX3D(1 2 3,4 5 6)');
+-- success. update count = 1
+-- 14/10 - 0 --------------------------------------------------------------
+INSERT INTO GisTable VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 15/10 - 0 --------------------------------------------------------------
+
+.format table
+-- 15/11 - 0 --------------------------------------------------------------
+SELECT * FROM GisTable ORDER BY a;
+ResultSet Column Count                       14
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     int4
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        11
+    Name                                         c10
+    Label                                        c10
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        12
+    Name                                         c11
+    Label                                        c11
+    Type                                         OTHER
+    SQL Type                                     geography
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        13
+    Name                                         c12
+    Label                                        c12
+    Type                                         OTHER
+    SQL Type                                     box2d
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        14
+    Name                                         c13
+    Label                                        c13
+    Type                                         OTHER
+    SQL Type                                     box3d
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a c1                                                                                 c2                                         c3                                                                                                                 c4                                                                                                                                                                                                                                                                                                 c5                                                                                                     c6                                                                                                                                                                                     c7                                                                                                                                                                                                                                                                                                                                     c8                                                                                                                                             c9                                                 c10                                                        c11                                                                                        c12          c13
+- ---------------------------------------------------------------------------------- ------------------------------------------ ------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------- ---------------------------------------------------------- ------------------------------------------------------------------------------------------ ------------ ------------------
+1 0101000000000000000000F03F0000000000000040                                         0101000000000000000000F03F0000000000000040 01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F                                 0103000000010000000400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F00000000000000000000000000000000                                                                                                                                         0104000000020000000101000000000000000000000000000000000000000101000000000000000000F03F000000000000F03F 01050000000100000001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F                                                                                   0106000000010000000103000000010000000400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F00000000000000000000000000000000                                                                                                                                                           0107000000010000000101000000000000000000F03F0000000000000040                                                                                   0101000020E6100000000000000000F03F0000000000000040 0101000080000000000000F03F00000000000000400000000000000840 0101000020E6100000000000000000F03F0000000000000040                                         BOX(0 0,1 1) BOX3D(0 0 0,1 1 1)
+2 01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F 0101000000000000000000F8BF0000000000000440 01020000000300000000000000000000000000000000000000000000000000F03F000000000000F03F00000000000000400000000000000000 0103000000020000000400000000000000000000000000000000000000000000000000224000000000000000000000000000002240000000000000224000000000000000000000000000000000040000000000000000001440000000000000F03F0000000000001840000000000000F03F000000000000184000000000000000400000000000001440000000000000F03F 010400000002000000010100000000000000000000400000000000000040010100000000000000000008400000000000000840 01050000000200000001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F0102000000020000000000000000000040000000000000004000000000000008400000000000000840 0106000000020000000103000000010000000400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F000000000000000000000000000000000103000000010000000400000000000000000014400000000000001440000000000000184000000000000014400000000000001840000000000000184000000000000014400000000000001440 0107000000020000000101000000000000000000F03F000000000000004001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F 0101000020E6100000000000000000F8BF0000000000000440 0101000080000000000000104000000000000014400000000000001840 0102000020E61000000200000000000000000000000000000000000000000000000000F03F000000000000F03F BOX(1 2,3 4) BOX3D(1 2 3,4 5 6)
+3 ?                                                                                  ?                                          ?                                                                                                                  ?                                                                                                                                                                                                                                                                                                  ?                                                                                                      ?                                                                                                                                                                                      ?                                                                                                                                                                                                                                                                                                                                      ?                                                                                                                                              ?                                                  ?                                                          ?                                                                                          ?            ?
+-- activity count = 3
+-- 16/11 - 0 --------------------------------------------------------------
+.format csv
+-- 16/12 - 0 --------------------------------------------------------------
+SELECT * FROM GisTable ORDER BY a;
+ResultSet Column Count                       14
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     int4
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        11
+    Name                                         c10
+    Label                                        c10
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        12
+    Name                                         c11
+    Label                                        c11
+    Type                                         OTHER
+    SQL Type                                     geography
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        13
+    Name                                         c12
+    Label                                        c12
+    Type                                         OTHER
+    SQL Type                                     box2d
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        14
+    Name                                         c13
+    Label                                        c13
+    Type                                         OTHER
+    SQL Type                                     box3d
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13
+1,0101000000000000000000F03F0000000000000040,0101000000000000000000F03F0000000000000040,01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F,0103000000010000000400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F00000000000000000000000000000000,0104000000020000000101000000000000000000000000000000000000000101000000000000000000F03F000000000000F03F,01050000000100000001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F,0106000000010000000103000000010000000400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F00000000000000000000000000000000,0107000000010000000101000000000000000000F03F0000000000000040,0101000020E6100000000000000000F03F0000000000000040,0101000080000000000000F03F00000000000000400000000000000840,0101000020E6100000000000000000F03F0000000000000040,"BOX(0 0,1 1)","BOX3D(0 0 0,1 1 1)"
+2,01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F,0101000000000000000000F8BF0000000000000440,01020000000300000000000000000000000000000000000000000000000000F03F000000000000F03F00000000000000400000000000000000,0103000000020000000400000000000000000000000000000000000000000000000000224000000000000000000000000000002240000000000000224000000000000000000000000000000000040000000000000000001440000000000000F03F0000000000001840000000000000F03F000000000000184000000000000000400000000000001440000000000000F03F,010400000002000000010100000000000000000000400000000000000040010100000000000000000008400000000000000840,01050000000200000001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F0102000000020000000000000000000040000000000000004000000000000008400000000000000840,0106000000020000000103000000010000000400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F000000000000000000000000000000000103000000010000000400000000000000000014400000000000001440000000000000184000000000000014400000000000001840000000000000184000000000000014400000000000001440,0107000000020000000101000000000000000000F03F000000000000004001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F,0101000020E6100000000000000000F8BF0000000000000440,0101000080000000000000104000000000000014400000000000001840,0102000020E61000000200000000000000000000000000000000000000000000000000F03F000000000000F03F,"BOX(1 2,3 4)","BOX3D(1 2 3,4 5 6)"
+3,,,,,,,,,,,,,
+-- activity count = 3
+-- 17/12 - 0 --------------------------------------------------------------
+.format json -p on
+-- 17/13 - 0 --------------------------------------------------------------
+SELECT * FROM GisTable ORDER BY a;
+ResultSet Column Count                       14
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     int4
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        11
+    Name                                         c10
+    Label                                        c10
+    Type                                         OTHER
+    SQL Type                                     geometry
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        12
+    Name                                         c11
+    Label                                        c11
+    Type                                         OTHER
+    SQL Type                                     geography
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        13
+    Name                                         c12
+    Label                                        c12
+    Type                                         OTHER
+    SQL Type                                     box2d
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        14
+    Name                                         c13
+    Label                                        c13
+    Type                                         OTHER
+    SQL Type                                     box3d
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : "0101000000000000000000F03F0000000000000040",
+		"c2" : "0101000000000000000000F03F0000000000000040",
+		"c3" : "01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F",
+		"c4" : "0103000000010000000400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F00000000000000000000000000000000",
+		"c5" : "0104000000020000000101000000000000000000000000000000000000000101000000000000000000F03F000000000000F03F",
+		"c6" : "01050000000100000001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F",
+		"c7" : "0106000000010000000103000000010000000400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F00000000000000000000000000000000",
+		"c8" : "0107000000010000000101000000000000000000F03F0000000000000040",
+		"c9" : "0101000020E6100000000000000000F03F0000000000000040",
+		"c10" : "0101000080000000000000F03F00000000000000400000000000000840",
+		"c11" : "0101000020E6100000000000000000F03F0000000000000040",
+		"c12" : "BOX(0 0,1 1)",
+		"c13" : "BOX3D(0 0 0,1 1 1)"
+	},
+	{
+		"a" : 2,
+		"c1" : "01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F",
+		"c2" : "0101000000000000000000F8BF0000000000000440",
+		"c3" : "01020000000300000000000000000000000000000000000000000000000000F03F000000000000F03F00000000000000400000000000000000",
+		"c4" : "0103000000020000000400000000000000000000000000000000000000000000000000224000000000000000000000000000002240000000000000224000000000000000000000000000000000040000000000000000001440000000000000F03F0000000000001840000000000000F03F000000000000184000000000000000400000000000001440000000000000F03F",
+		"c5" : "010400000002000000010100000000000000000000400000000000000040010100000000000000000008400000000000000840",
+		"c6" : "01050000000200000001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F0102000000020000000000000000000040000000000000004000000000000008400000000000000840",
+		"c7" : "0106000000020000000103000000010000000400000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F000000000000000000000000000000000103000000010000000400000000000000000014400000000000001440000000000000184000000000000014400000000000001840000000000000184000000000000014400000000000001440",
+		"c8" : "0107000000020000000101000000000000000000F03F000000000000004001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F",
+		"c9" : "0101000020E6100000000000000000F8BF0000000000000440",
+		"c10" : "0101000080000000000000104000000000000014400000000000001840",
+		"c11" : "0102000020E61000000200000000000000000000000000000000000000000000000000F03F000000000000F03F",
+		"c12" : "BOX(1 2,3 4)",
+		"c13" : "BOX3D(1 2 3,4 5 6)"
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null,
+		"c4" : null,
+		"c5" : null,
+		"c6" : null,
+		"c7" : null,
+		"c8" : null,
+		"c9" : null,
+		"c10" : null,
+		"c11" : null,
+		"c12" : null,
+		"c13" : null
+	}
+]
+-- activity count = 3
+-- 18/13 - 0 --------------------------------------------------------------
+
+.format csv
+-- 18/14 - 0 --------------------------------------------------------------
+SELECT a, ST_AsEWKT(c1) AS c1, ST_AsEWKT(c2) AS c2, ST_AsEWKT(c3) AS c3, ST_AsEWKT(c4) AS c4, ST_AsEWKT(c5) AS c5, ST_AsEWKT(c6) AS c6, ST_AsEWKT(c7) AS c7, ST_AsEWKT(c8) AS c8, ST_AsEWKT(c9) AS c9, ST_AsEWKT(c10) AS c10, ST_AsEWKT(c11) AS c11 FROM GisTable ORDER BY a;
+ResultSet Column Count                       12
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     int4
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   gistable
+    Display Size                                 11
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               N
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         VARCHAR
+    SQL Type                                     text
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     2
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         VARCHAR
+    SQL Type                                     text
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     2
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         VARCHAR
+    SQL Type                                     text
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     2
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         VARCHAR
+    SQL Type                                     text
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     2
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         VARCHAR
+    SQL Type                                     text
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     2
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         VARCHAR
+    SQL Type                                     text
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     2
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         VARCHAR
+    SQL Type                                     text
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     2
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         VARCHAR
+    SQL Type                                     text
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     2
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         VARCHAR
+    SQL Type                                     text
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     2
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        11
+    Name                                         c10
+    Label                                        c10
+    Type                                         VARCHAR
+    SQL Type                                     text
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     2
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        12
+    Name                                         c11
+    Label                                        c11
+    Type                                         VARCHAR
+    SQL Type                                     text
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 2147483647
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     2
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+a,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11
+1,POINT(1 2),POINT(1 2),"LINESTRING(0 0,1 1)","POLYGON((0 0,1 0,1 1,0 0))","MULTIPOINT(0 0,1 1)","MULTILINESTRING((0 0,1 1))","MULTIPOLYGON(((0 0,1 0,1 1,0 0)))",GEOMETRYCOLLECTION(POINT(1 2)),SRID=4326;POINT(1 2),POINT(1 2 3),SRID=4326;POINT(1 2)
+2,"LINESTRING(0 0,1 1)",POINT(-1.5 2.5),"LINESTRING(0 0,1 1,2 0)","POLYGON((0 0,9 0,9 9,0 0),(5 1,6 1,6 2,5 1))","MULTIPOINT(2 2,3 3)","MULTILINESTRING((0 0,1 1),(2 2,3 3))","MULTIPOLYGON(((0 0,1 0,1 1,0 0)),((5 5,6 5,6 6,5 5)))","GEOMETRYCOLLECTION(POINT(1 2),LINESTRING(0 0,1 1))",SRID=4326;POINT(-1.5 2.5),POINT(4 5 6),"SRID=4326;LINESTRING(0 0,1 1)"
+3,,,,,,,,,,,
+-- activity count = 3
+-- 19/14 - 0 --------------------------------------------------------------
+
+DROP TABLE GisTable;
+-- success. update count = 0
+-- 20/14 - 0 --------------------------------------------------------------
+
+DROP EXTENSION postgis;
+-- success. update count = 0
+-- 21/14 - 0 --------------------------------------------------------------
+
 .close
-Session 0 is now closed.
--- 10/8 - 0 ---------------------------------------------------------------
+-- 21/15 - 0 --------------------------------------------------------------

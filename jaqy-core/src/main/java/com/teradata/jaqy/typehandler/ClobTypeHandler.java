@@ -56,9 +56,12 @@ class ClobTypeHandler implements TypeHandler
     @Override
     public int getLength (JaqyResultSet rs, int column, JaqyInterpreter interpreter) throws SQLException
     {
-        Clob clob = (Clob) rs.getObject (column);
-        if (clob == null)
+        Object o = rs.getObject (column);
+        if (o == null)
             return -1;
-        return (int)clob.length ();
+        if (o instanceof Clob)
+            return (int)((Clob)o).length ();
+        // Some drivers, such as SQLite, return a string.
+        return o.toString ().length ();
     }
 }

@@ -125,4 +125,172 @@ SELECT * FROM TimeTable ORDER BY a;
 SELECT * FROM TimeTable ORDER BY a;
 
 DROP TABLE TimeTable;
+
+CREATE TABLE BitTable
+(
+	a  INTEGER,
+	c1 BIT(1),
+	c2 REAL,
+	c3 SERIAL
+);
+.format table
+.desc BitTable
+.desc -s BitTable
+
+INSERT INTO BitTable VALUES (1, b'1', -4.5e15, 1);
+INSERT INTO BitTable VALUES (2, b'0', 4.5e15, 2);
+INSERT INTO BitTable VALUES (3, NULL, NULL, 3);
+
+.format table
+SELECT * FROM BitTable ORDER BY a;
+.format csv
+SELECT * FROM BitTable ORDER BY a;
+.format json -p on
+SELECT * FROM BitTable ORDER BY a;
+
+DROP TABLE BitTable;
+
+CREATE TABLE UnsignedTable
+(
+	a  INTEGER,
+	c1 TINYINT UNSIGNED,
+	c2 SMALLINT UNSIGNED,
+	c3 MEDIUMINT UNSIGNED,
+	c4 INTEGER UNSIGNED,
+	c5 BIGINT UNSIGNED
+);
+.format table
+.desc UnsignedTable
+.desc -s UnsignedTable
+
+INSERT INTO UnsignedTable VALUES (1, 0, 0, 0, 0, 0);
+INSERT INTO UnsignedTable VALUES (2, 255, 65535, 16777215, 123456789, 1234567890);
+INSERT INTO UnsignedTable VALUES (3, NULL, NULL, NULL, NULL, NULL);
+
+.format table
+SELECT * FROM UnsignedTable ORDER BY a;
+.format csv
+SELECT * FROM UnsignedTable ORDER BY a;
+.format json -p on
+SELECT * FROM UnsignedTable ORDER BY a;
+
+DROP TABLE UnsignedTable;
+
+CREATE TABLE StrTable2
+(
+	a  INTEGER,
+	c1 NCHAR(5),
+	c2 NVARCHAR(255),
+	c3 TINYTEXT,
+	c4 MEDIUMTEXT,
+	c5 LONGTEXT,
+	c6 ENUM('one', 'two')
+);
+.format table
+.desc StrTable2
+.desc -s StrTable2
+
+INSERT INTO StrTable2 VALUES (1, 'aa', 'aa', 'aa', 'aa', 'aa', 'one');
+INSERT INTO StrTable2 VALUES (2, 'bbb', 'bbb', 'bbb', 'bbb', 'bbb', 'two');
+INSERT INTO StrTable2 VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL);
+
+.format table
+SELECT * FROM StrTable2 ORDER BY a;
+.format csv
+SELECT * FROM StrTable2 ORDER BY a;
+.format json -p on
+SELECT * FROM StrTable2 ORDER BY a;
+
+DROP TABLE StrTable2;
+
+CREATE TABLE BinTable2
+(
+	a  INTEGER,
+	c1 TINYBLOB,
+	c2 MEDIUMBLOB,
+	c3 LONGBLOB,
+	c4 VECTOR(2)
+);
+.format table
+.desc BinTable2
+.desc -s BinTable2
+
+INSERT INTO BinTable2 VALUES (1, X'deadbeef', X'deadbeef', X'deadbeef', STRING_TO_VECTOR('[1,2]'));
+INSERT INTO BinTable2 VALUES (2, X'facefeed', X'facefeed', X'facefeed', STRING_TO_VECTOR('[-0.5,4]'));
+INSERT INTO BinTable2 VALUES (3, NULL, NULL, NULL, NULL);
+
+.format table
+SELECT * FROM BinTable2 ORDER BY a;
+.format csv
+SELECT * FROM BinTable2 ORDER BY a;
+.format json -p on
+SELECT * FROM BinTable2 ORDER BY a;
+
+DROP TABLE BinTable2;
+
+CREATE TABLE TimeTable2
+(
+	a  INTEGER,
+	c1 TIME(3),
+	c2 DATETIME(6),
+	c3 TIMESTAMP(6) NULL
+);
+.format table
+.desc TimeTable2
+.desc -s TimeTable2
+
+INSERT INTO TimeTable2 VALUES (1, '12:34:56.123', '2001-02-03 12:34:56.123456', '2001-02-03 12:34:56.123456');
+INSERT INTO TimeTable2 VALUES (2, '23:59:59.999', '2002-03-04 12:34:56.654321', '2002-03-04 12:34:56.654321');
+INSERT INTO TimeTable2 VALUES (3, NULL, NULL, NULL);
+
+.format table
+SELECT * FROM TimeTable2 ORDER BY a;
+.format csv
+SELECT * FROM TimeTable2 ORDER BY a;
+.format json -p on
+SELECT * FROM TimeTable2 ORDER BY a;
+
+DROP TABLE TimeTable2;
+
+CREATE TABLE JsonTable
+(
+	a  INTEGER,
+	c1 JSON
+);
+.format table
+.desc JsonTable
+.desc -s JsonTable
+
+INSERT INTO JsonTable VALUES (1, '{"a":[1,2]}');
+INSERT INTO JsonTable VALUES (2, '[]');
+INSERT INTO JsonTable VALUES (3, NULL);
+
+.format table
+SELECT * FROM JsonTable ORDER BY a;
+.format csv
+SELECT * FROM JsonTable ORDER BY a;
+.format json -p on
+SELECT * FROM JsonTable ORDER BY a;
+
+DROP TABLE JsonTable;
+
+-- the largest integers
+CREATE TABLE BigTable
+(
+	a  INTEGER,
+	c1 BIGINT,
+	c2 INTEGER UNSIGNED,
+	c3 BIGINT UNSIGNED
+);
+INSERT INTO BigTable VALUES (1, -9223372036854775808, 0, 0);
+INSERT INTO BigTable VALUES (2, 9223372036854775807, 4294967295, 18446744073709551615);
+INSERT INTO BigTable VALUES (3, NULL, NULL, NULL);
+
+.format table
+SELECT * FROM BigTable ORDER BY a;
+.format csv
+SELECT * FROM BigTable ORDER BY a;
+
+DROP TABLE BigTable;
+
 .close
