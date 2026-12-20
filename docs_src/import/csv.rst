@@ -63,6 +63,21 @@ uses.
 
 		"-1.#IND", "1.#QNAN", "1.#IND", "-1.#QNAN", "#N/A N/A", "#N/A", "N/A", "NA", "#NA", "NULL", "NaN", "-NaN", "nan", "-nan", ""
 
+If neither ``--nafilter`` nor ``--navalues`` is specified, N/A values are
+loaded as they are.
+
+An empty cell is always NULL in a number column, since it cannot be a number.
+In a character column, it is an empty string unless it is one of the N/A values
+being filtered.  The default list has it, but a list specified using
+``--navalues`` may not.
+
+.. note::
+
+	MySQL and SQLite JDBC drivers do not give the column types of an existing
+	table.  For these databases, empty cells are only converted to NULL
+	if `.importtable <../command/importtable.html>`__ creates the table, or
+	if ``--nafilter`` is specified.
+
 Schema Detection
 ****************
 

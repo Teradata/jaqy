@@ -41,6 +41,7 @@ public class CSVUtils
     public static class ScanColumnInfo
     {
         boolean nullable;
+        boolean hasEmpty;
         int     type;
         int     minLength;
         int     maxLength;
@@ -162,6 +163,23 @@ public class CSVUtils
         return new SchemaInfo (columnInfos);
     }
 
+    /**
+     * Guess the schema of the data.
+     *
+     * @param   headers
+     *          the column names.  It can be null.
+     * @param   iterator
+     *          the data.
+     * @param   naValues
+     *          the values which are loaded as NULL.  It is null if N/A value
+     *          filtering is not enabled.
+     * @param   precise
+     *          whether to use DECIMAL for numbers with decimal points.
+     * @param   limit
+     *          the maximum number of rows to scan.  0 for all the rows, and
+     *          negative to stop automatically.
+     * @return  the schema.  It is null if there are no data.
+     */
     public static SchemaInfo getSchemaInfo (String[] headers, Iterator<CSVRecord> iterator, String[] naValues, boolean precise, long limit)
     {
         int numColumns = -1;
@@ -217,6 +235,14 @@ public class CSVUtils
                 if (isNa)
                 {
                     scanColumnInfo.nullable = true;
+                }
+                else if (s.length () == 0)
+                {
+                    // It is NULL in a number column, and an empty string in
+                    // a character column.  Some databases treat empty
+                    // strings as NULL, so the column is always nullable.
+                    scanColumnInfo.nullable = true;
+                    scanColumnInfo.hasEmpty = true;
                 }
                 else
                 {
@@ -300,6 +326,14 @@ public class CSVUtils
                             autoStop = false;
                         }
                     }
+                }
+
+                if (scanColumnInfo.hasEmpty &&
+                    scanColumnInfo.type == Types.CHAR)
+                {
+                    // Empty strings would be padded in a fixed char column.
+                    scanColumnInfo.varlength = true;
+                    autoStop = false;
                 }
 
                 if (autoStop &&

@@ -116,9 +116,10 @@ public class ImportTableCommand extends JaqyCommandAdapter
         int columnCount = 0;
 
         JaqyImporter importer = interpreter.getImporter ();
+        SchemaInfo schemaInfo = null;
         if (!tableExists)
         {
-            SchemaInfo schemaInfo = importer.getSchema ();
+            schemaInfo = importer.getSchema ();
             if (schemaInfo == null)
             {
                 interpreter.error ("Current import schema is not available.");
@@ -173,6 +174,6 @@ public class ImportTableCommand extends JaqyCommandAdapter
         String sql = buffer.toString ();
         interpreter.println ("-- INSERTION --");
         interpreter.println (sql);
-        session.importQuery (sql, interpreter);
+        session.importQuery (sql, schemaInfo, interpreter);
     }
 }

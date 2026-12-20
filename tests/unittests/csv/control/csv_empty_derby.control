@@ -1,0 +1,151 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- CSV empty cells and N/A values
+--------------------------------------------------------------------------
+.run ../common/derby_setup.sql
+-- Running script: ../common/derby_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open derby:memory:schemaDB;create=true
+-- 0/2 - 0 ----------------------------------------------------------------
+
+.import csv -h lib/empty_cell.csv
+-- 0/3 - 0 ----------------------------------------------------------------
+.importschema
+Column Type       Nullable
+------ ---------- --------
+a      INTEGER    No
+b      INTEGER    Yes
+c      VARCHAR(3) Yes
+-- 0/4 - 0 ----------------------------------------------------------------
+.importtable SchemaTable1
+-- Table Schema --
+CREATE TABLE SchemaTable1
+(
+	"a" INTEGER NOT NULL,
+	"b" INTEGER,
+	"c" VARCHAR(3)
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO SchemaTable1 VALUES (?,?,?)
+-- success. update count = 1
+-- 2/5 - 0 ----------------------------------------------------------------
+SELECT "a", "b", '[' || "c" || ']' AS c FROM SchemaTable1 ORDER BY "a";
+-- success --
+a    b C
+- ---- -----
+1    5 [abc]
+2    ? []
+3    7 [def]
+-- activity count = 3
+-- 3/5 - 0 ----------------------------------------------------------------
+
+-- text column.  N/A values are not filtered
+.import csv -h lib/na_cell.csv
+-- 3/6 - 0 ----------------------------------------------------------------
+.importtable SchemaTable2
+-- Table Schema --
+CREATE TABLE SchemaTable2
+(
+	"a" INTEGER NOT NULL,
+	"b" VARCHAR(2) NOT NULL
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO SchemaTable2 VALUES (?,?)
+-- success. update count = 1
+-- 5/7 - 0 ----------------------------------------------------------------
+SELECT * FROM SchemaTable2 ORDER BY "a";
+-- success --
+a b
+- --
+1 5
+2 NA
+3 7
+-- activity count = 3
+-- 6/7 - 0 ----------------------------------------------------------------
+
+-- number column
+.import csv -h -f lib/na_cell.csv
+-- 6/8 - 0 ----------------------------------------------------------------
+.importtable SchemaTable3
+-- Table Schema --
+CREATE TABLE SchemaTable3
+(
+	"a" INTEGER NOT NULL,
+	"b" INTEGER
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO SchemaTable3 VALUES (?,?)
+-- success. update count = 1
+-- 8/9 - 0 ----------------------------------------------------------------
+SELECT * FROM SchemaTable3 ORDER BY "a";
+-- success --
+a    b
+- ----
+1    5
+2    ?
+3    7
+-- activity count = 3
+-- 9/9 - 0 ----------------------------------------------------------------
+
+-- custom N/A values.  The default ones are not filtered
+.import csv -h -v ? lib/custom_na.csv
+-- 9/10 - 0 ---------------------------------------------------------------
+.importtable SchemaTable4
+-- Table Schema --
+CREATE TABLE SchemaTable4
+(
+	"a" INTEGER NOT NULL,
+	"b" INTEGER,
+	"c" VARCHAR(3)
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO SchemaTable4 VALUES (?,?,?)
+-- success. update count = 1
+-- 11/11 - 0 --------------------------------------------------------------
+SELECT "a", "b", '[' || "c" || ']' AS c FROM SchemaTable4 ORDER BY "a";
+-- success --
+a    b C
+- ---- -----
+1    5 [abc]
+2    ? ?
+3    ? []
+4    7 [NA]
+-- activity count = 4
+-- 12/11 - 0 --------------------------------------------------------------
+
+-- existing table
+DELETE FROM SchemaTable1;
+-- success. update count = 3
+-- 13/11 - 0 --------------------------------------------------------------
+.import csv -h lib/empty_cell.csv
+-- 13/12 - 0 --------------------------------------------------------------
+INSERT INTO SchemaTable1 VALUES (?, ?, ?);
+-- success. update count = 1
+-- 14/12 - 0 --------------------------------------------------------------
+SELECT "a", "b", '[' || "c" || ']' AS c FROM SchemaTable1 ORDER BY "a";
+-- success --
+a    b C
+- ---- -----
+1    5 [abc]
+2    ? []
+3    7 [def]
+-- activity count = 3
+-- 15/12 - 0 --------------------------------------------------------------
+
+DROP TABLE SchemaTable1;
+-- success. update count = 0
+-- 16/12 - 0 --------------------------------------------------------------
+DROP TABLE SchemaTable2;
+-- success. update count = 0
+-- 17/12 - 0 --------------------------------------------------------------
+DROP TABLE SchemaTable3;
+-- success. update count = 0
+-- 18/12 - 0 --------------------------------------------------------------
+DROP TABLE SchemaTable4;
+-- success. update count = 0
+-- 19/12 - 0 --------------------------------------------------------------
