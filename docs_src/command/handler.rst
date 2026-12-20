@@ -55,7 +55,7 @@ Examples
 	-- set a new update handler using javascript
 	.handler update "-- javascript update: " + session.activityCount
 	-- set a new error handler using javascript
-	.handler error "-- javascript error: " + ((error == null) ? message : (sqlex == null ? error.message : ("SQL Error: " + sqlex.message)))
+	.handler error "-- javascript error: " + (sqlError == null ? error.message : ("SQL Error: " + sqlError.message))
 	-- set a new activity handler using javascript
 	.handler activity "-- javascript activity: " + session.activityCount
 

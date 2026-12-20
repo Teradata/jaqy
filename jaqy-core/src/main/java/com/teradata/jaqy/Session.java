@@ -77,7 +77,7 @@ public class Session
         return m_globals;
     }
 
-    public void open (String url, Properties properties, JaqyInterpreter interpreter, Display display)
+    public void open (String url, Properties properties, JaqyInterpreter interpreter, Display display) throws Exception
     {
         try
         {
@@ -99,11 +99,10 @@ public class Session
             Connection conn = DriverManager.getConnection (url, properties);
             setConnection (protocol, conn);
         }
-        catch (Throwable t)
+        finally
         {
-            interpreter.getDisplay ().error (interpreter, t);
+            display.showTitle (interpreter);
         }
-        display.showTitle (interpreter);
     }
 
     public JaqyConnection getConnection ()
@@ -157,7 +156,7 @@ public class Session
         return stmt;
     }
 
-    private void handleQueryResult (JaqyStatement stmt, JaqyInterpreter interpreter) throws SQLException
+    private void handleQueryResult (JaqyStatement stmt, JaqyInterpreter interpreter) throws Exception
     {
         Display display = interpreter.getDisplay ();
         JaqyResultSet rs = stmt.getResultSet (interpreter);

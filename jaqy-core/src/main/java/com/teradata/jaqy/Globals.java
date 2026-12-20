@@ -351,7 +351,7 @@ public class Globals
         catch (Throwable t)
         {
             log (Level.WARNING, t);
-            interpreter.getDisplay ().error (interpreter, t);
+            interpreter.handleError (t);
         }
     }
 

@@ -8,6 +8,7 @@ echoon.sql
 error.sql
 escape_1.sql
 escape_2.sql
+exitcode.sql
 help.sql
 multi.sql
 norc.sql

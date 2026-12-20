@@ -33,16 +33,17 @@ The following JavaScript handlers are based on
 * title
 * success
 * update
+* error
 * activity
 
-The following JavaScript handlers are based on
-`ScriptErrorStateHandler <https://github.com/Teradata/jaqy/blob/master/jaqy-console/src/main/java/com/teradata/jaqy/utils/ScriptErrorStateHandler.java>`__
-.
+The ``error`` handler can use the following variables.
 
-* error
+* ``error`` - the exception.
+* ``sqlError`` - the same exception if it is a SQLException, and null otherwise.
+* ``message`` - the message of the exception.
 
-The ScriptErrorStateHandler basically sets up three additional objects:
-``message``, ``error`` and ``sqlex`` to simplify the error message generation.
+If the error handler has an error itself, the default handler is used to
+display both errors.
 
 Examples
 --------
@@ -62,7 +63,7 @@ Examples
 	-- set a new update handler using javascript
 	.handler update "-- javascript update: " + session.activityCount
 	-- set a new error handler using javascript
-	.handler error "-- javascript error: " + ((error == null) ? message : (sqlex == null ? error.message : ("SQL Error: " + sqlex.message)))
+	.handler error "-- javascript error: " + (sqlError == null ? error.message : ("SQL Error: " + sqlError.message))
 	-- set a new activity handler using javascript
 	.handler activity "-- javascript activity: " + session.activityCount
 

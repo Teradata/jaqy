@@ -60,7 +60,7 @@ public class InfoCommand extends JaqyCommandAdapter
     }
 
     @Override
-    public void execute (String[] args, boolean silent, boolean interactive, JaqyInterpreter interpreter) throws SQLException
+    public void execute (String[] args, boolean silent, boolean interactive, JaqyInterpreter interpreter) throws Exception
     {
         if (args.length == 0)
         {
@@ -117,6 +117,26 @@ public class InfoCommand extends JaqyCommandAdapter
         }
     }
 
+    private void print (ResultSet rs, JaqyInterpreter interpreter, JaqyHelper helper) throws Exception
+    {
+        if (rs == null)
+            return;
+        try
+        {
+            interpreter.print (helper.getResultSet (rs, interpreter));
+        }
+        finally
+        {
+            try
+            {
+                rs.close ();
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+    }
+
     private void listUser (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws SQLException
     {
         interpreter.println (metaData.getUserName ());
@@ -127,7 +147,7 @@ public class InfoCommand extends JaqyCommandAdapter
         interpreter.println (metaData.getSQLKeywords ());
     }
 
-    private void listFunctions (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws SQLException
+    private void listFunctions (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws Exception
     {
         PropertyTable pt = new PropertyTable (new String[] { "Name", "Value" });
         try
@@ -145,7 +165,7 @@ public class InfoCommand extends JaqyCommandAdapter
         interpreter.print (pt);
     }
 
-    private void listServer (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws SQLException
+    private void listServer (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws Exception
     {
         PropertyTable pt = new PropertyTable (new String[] { "Name", "Value" });
         try
@@ -170,7 +190,7 @@ public class InfoCommand extends JaqyCommandAdapter
         interpreter.print (pt);
     }
 
-    private void listBehaviors (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws SQLException
+    private void listBehaviors (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws Exception
     {
         PropertyTable pt = new PropertyTable (new String[] { "Name", "Value" });
         try
@@ -209,7 +229,7 @@ public class InfoCommand extends JaqyCommandAdapter
         interpreter.print (pt);
     }
 
-    private void listFeatures (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws SQLException
+    private void listFeatures (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws Exception
     {
         PropertyTable pt = new PropertyTable (new String[] { "Name", "Supported" });
         try
@@ -312,7 +332,7 @@ public class InfoCommand extends JaqyCommandAdapter
         interpreter.print (pt);
     }
 
-    private void listLimits (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws SQLException
+    private void listLimits (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws Exception
     {
         PropertyTable pt = new PropertyTable (new String[] { "Name", "Limit" });
         try
@@ -347,13 +367,12 @@ public class InfoCommand extends JaqyCommandAdapter
         interpreter.print (pt);
     }
 
-    private void listSchemas (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws SQLException
+    private void listSchemas (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws Exception
     {
-        ResultSet rs = null;
+        ResultSet rs;
         try
         {
             rs = metaData.getSchemas ();
-            interpreter.print (helper.getResultSet (rs, interpreter));
         }
         catch (SQLException ex)
         {
@@ -362,27 +381,17 @@ public class InfoCommand extends JaqyCommandAdapter
         catch (Throwable t)
         {
             interpreter.getGlobals ().log (Level.INFO, t);
+            return;
         }
-        finally
-        {
-            try
-            {
-                if (rs != null)
-                    rs.close ();
-            }
-            catch (Exception ex)
-            {
-            }
-        }
+        print (rs, interpreter, helper);
     }
 
-    private void listCatalogs (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws SQLException
+    private void listCatalogs (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws Exception
     {
-        ResultSet rs = null;
+        ResultSet rs;
         try
         {
             rs = metaData.getCatalogs ();
-            interpreter.print (helper.getResultSet (rs, interpreter));
         }
         catch (SQLException ex)
         {
@@ -391,28 +400,18 @@ public class InfoCommand extends JaqyCommandAdapter
         catch (Throwable t)
         {
             interpreter.getGlobals ().log (Level.INFO, t);
+            return;
         }
-        finally
-        {
-            try
-            {
-                if (rs != null)
-                    rs.close ();
-            }
-            catch (Exception ex)
-            {
-            }
-        }
+        print (rs, interpreter, helper);
     }
 
 
-    private void listTableTypes (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws SQLException
+    private void listTableTypes (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws Exception
     {
-        ResultSet rs = null;
+        ResultSet rs;
         try
         {
             rs = metaData.getTableTypes ();
-            interpreter.print (helper.getResultSet (rs, interpreter));
         }
         catch (SQLException ex)
         {
@@ -421,27 +420,17 @@ public class InfoCommand extends JaqyCommandAdapter
         catch (Throwable t)
         {
             interpreter.getGlobals ().log (Level.INFO, t);
+            return;
         }
-        finally
-        {
-            try
-            {
-                if (rs != null)
-                    rs.close ();
-            }
-            catch (Exception ex)
-            {
-            }
-        }
+        print (rs, interpreter, helper);
     }
 
-    private void listTypes (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws SQLException
+    private void listTypes (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws Exception
     {
-        ResultSet rs = null;
+        ResultSet rs;
         try
         {
             rs = metaData.getTypeInfo ();
-            interpreter.print (helper.getResultSet (rs, interpreter));
         }
         catch (SQLException ex)
         {
@@ -450,27 +439,17 @@ public class InfoCommand extends JaqyCommandAdapter
         catch (Throwable t)
         {
             interpreter.getGlobals ().log (Level.INFO, t);
+            return;
         }
-        finally
-        {
-            try
-            {
-                if (rs != null)
-                    rs.close ();
-            }
-            catch (Exception ex)
-            {
-            }
-        }
+        print (rs, interpreter, helper);
     }
 
-    private void listClient (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws SQLException
+    private void listClient (JaqyInterpreter interpreter, DatabaseMetaData metaData, JaqyHelper helper) throws Exception
     {
-        ResultSet rs = null;
+        ResultSet rs;
         try
         {
             rs = metaData.getClientInfoProperties ();
-            interpreter.print (helper.getResultSet (rs, interpreter));
         }
         catch (SQLException ex)
         {
@@ -479,21 +458,12 @@ public class InfoCommand extends JaqyCommandAdapter
         catch (Throwable t)
         {
             interpreter.getGlobals ().log (Level.INFO, t);
+            return;
         }
-        finally
-        {
-            try
-            {
-                if (rs != null)
-                    rs.close ();
-            }
-            catch (Exception ex)
-            {
-            }
-        }
+        print (rs, interpreter, helper);
     }
 
-    private void listTypeMap (JaqyInterpreter interpreter, JaqyHelper helper) throws SQLException
+    private void listTypeMap (JaqyInterpreter interpreter, JaqyHelper helper) throws Exception
     {
         TypeMap typeMap = helper.getTypeMap (false);
         JaqyDefaultResultSet rs = TypeMap.getTypeMapTable (typeMap);
@@ -501,7 +471,7 @@ public class InfoCommand extends JaqyCommandAdapter
         rs.close ();
     }
 
-    private void listImportTypeMap (JaqyInterpreter interpreter, JaqyHelper helper) throws SQLException
+    private void listImportTypeMap (JaqyInterpreter interpreter, JaqyHelper helper) throws Exception
     {
         TypeMap typeMap = helper.getTypeMap (true);
         JaqyDefaultResultSet rs = TypeMap.getTypeMapTable (typeMap);

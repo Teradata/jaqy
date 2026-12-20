@@ -233,7 +233,7 @@ public class StringUtils
         }
         catch (Throwable t)
         {
-            interpreter.getDisplay ().error (interpreter, t);
+            interpreter.handleError (t);
         }
         return "";
     }
