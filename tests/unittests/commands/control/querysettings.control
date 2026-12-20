@@ -1,0 +1,241 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- The settings for a single query: .filter, .sort, .project, .limit,
+-- .repeat, .save, .export and .import.
+--------------------------------------------------------------------------
+.run ../common/derby_setup.sql
+-- Running script: ../common/derby_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open derby:memory:querysettingsDB;create=true
+-- 0/2 - 0 ----------------------------------------------------------------
+
+CREATE TABLE MyTable (a INTEGER, b INTEGER);
+-- success. update count = 0
+-- 1/2 - 0 ----------------------------------------------------------------
+INSERT INTO MyTable VALUES (1, 30), (2, 20), (3, 10);
+-- success. update count = 3
+-- 2/2 - 0 ----------------------------------------------------------------
+
+-- they are used in each iteration, and only for one query
+.repeat 2
+-- 2/3 - 0 ----------------------------------------------------------------
+.filter a > 1
+-- 2/4 - 0 ----------------------------------------------------------------
+.sort b
+-- 2/5 - 0 ----------------------------------------------------------------
+.project B, A AS c
+-- 2/6 - 0 ----------------------------------------------------------------
+SELECT * FROM MyTable;
+-- iteration: 1
+-- success --
+ B c
+-- -
+10 3
+20 2
+-- activity count = 2
+-- iteration: 2
+-- success --
+ B c
+-- -
+10 3
+20 2
+-- activity count = 2
+-- 3/6 - 0 ----------------------------------------------------------------
+SELECT * FROM MyTable ORDER BY a;
+-- success --
+A  B
+- --
+1 30
+2 20
+3 10
+-- activity count = 3
+-- 4/6 - 0 ----------------------------------------------------------------
+
+-- .exec uses them as well, and does not leave them for the next query
+.repeat 2
+-- 4/7 - 0 ----------------------------------------------------------------
+.limit 1
+-- 4/8 - 0 ----------------------------------------------------------------
+.exec
+SELECT a FROM MyTable ORDER BY a
+-- iteration: 1
+-- success --
+A
+-
+1
+-- activity count = 1
+-- iteration: 2
+-- success --
+A
+-
+1
+-- activity count = 1
+-- 5/9 - 0 ----------------------------------------------------------------
+SELECT a FROM MyTable ORDER BY a;
+-- success --
+A
+-
+1
+2
+3
+-- activity count = 3
+-- 6/9 - 0 ----------------------------------------------------------------
+
+-- the same if .exec has an error
+.repeat 2
+-- 6/10 - 0 ---------------------------------------------------------------
+.limit 1
+-- 6/11 - 0 ---------------------------------------------------------------
+.exec
+SELECT a FROM NoSuchTable
+-- iteration: 1
+-- failure 30000: [42X05] Table/View 'NOSUCHTABLE' does not exist.
+-- 7/12 - 0 ---------------------------------------------------------------
+SELECT a FROM MyTable ORDER BY a;
+-- success --
+A
+-
+1
+2
+3
+-- activity count = 3
+-- 8/12 - 0 ---------------------------------------------------------------
+
+-- repeat the previous query
+.limit 1
+-- 8/13 - 0 ---------------------------------------------------------------
+.# 2
+-- iteration: 1
+-- success --
+A
+-
+1
+-- activity count = 1
+-- iteration: 2
+-- success --
+A
+-
+1
+-- activity count = 1
+-- 9/14 - 0 ---------------------------------------------------------------
+SELECT a FROM MyTable ORDER BY a;
+-- success --
+A
+-
+1
+2
+3
+-- activity count = 3
+-- 10/14 - 0 --------------------------------------------------------------
+
+-- an unknown column
+.sort nosuchcolumn
+-- 10/15 - 0 --------------------------------------------------------------
+.desc MyTable
+-- error: unknown sort column: nosuchcolumn
+-- 10/16 - 0 --------------------------------------------------------------
+SELECT a FROM MyTable ORDER BY a;
+-- success --
+A
+-
+1
+2
+3
+-- activity count = 3
+-- 11/16 - 0 --------------------------------------------------------------
+
+-- .save is not for the query after an error
+.save
+-- 11/17 - 0 --------------------------------------------------------------
+SELECT a FROM NoSuchTable;
+-- failure 30000: [42X05] Table/View 'NOSUCHTABLE' does not exist.
+-- 12/17 - 0 --------------------------------------------------------------
+SELECT a FROM MyTable ORDER BY a;
+-- success --
+A
+-
+1
+2
+3
+-- activity count = 3
+-- 13/17 - 0 --------------------------------------------------------------
+.eval interpreter.println (typeof save)
+undefined
+-- 13/18 - 0 --------------------------------------------------------------
+
+-- .export and .save are kept for the query with a result
+.export csv file1.csv
+-- 13/19 - 0 --------------------------------------------------------------
+.save
+-- 13/20 - 0 --------------------------------------------------------------
+INSERT INTO MyTable VALUES (4, 0);
+-- success. update count = 1
+-- 14/20 - 0 --------------------------------------------------------------
+SELECT a FROM MyTable ORDER BY a;
+-- success --
+-- activity count = 4
+-- 15/20 - 0 --------------------------------------------------------------
+.os cat file1.csv
+A
+1
+2
+3
+4
+-- 15/21 - 0 --------------------------------------------------------------
+.eval interpreter.println (save.size () + " rows, the last one is " + save.get (4, 1))
+4 rows, the last one is 4
+-- 15/22 - 0 --------------------------------------------------------------
+
+-- an error in .importtable does not affect the following queries
+.set autocommit off
+-- 15/23 - 0 --------------------------------------------------------------
+.import csv -h file1.csv
+-- 15/24 - 0 --------------------------------------------------------------
+.importtable MyTable
+-- Table Schema --
+CREATE TABLE MyTable
+(
+	"A" INTEGER NOT NULL
+)
+-- failure 30000: [X0Y32] Table/View 'MYTABLE' already exists in Schema 'APP'.
+-- 16/25 - 0 --------------------------------------------------------------
+.set autocommit
+.set autocommit false
+-- 16/26 - 0 --------------------------------------------------------------
+.import
+No current imports.
+-- 16/27 - 0 --------------------------------------------------------------
+INSERT INTO MyTable VALUES (5, 5);
+-- success. update count = 1
+-- 17/27 - 0 --------------------------------------------------------------
+SELECT a FROM MyTable ORDER BY a;
+-- success --
+A
+-
+1
+2
+3
+4
+5
+-- activity count = 5
+-- 18/27 - 0 --------------------------------------------------------------
+.rollback
+-- 18/28 - 0 --------------------------------------------------------------
+SELECT a FROM MyTable ORDER BY a;
+-- success --
+A
+-
+1
+2
+3
+4
+-- activity count = 4
+-- 19/28 - 0 --------------------------------------------------------------
+.commit
+-- 19/29 - 0 --------------------------------------------------------------
+
+.close
+-- 19/30 - 0 --------------------------------------------------------------
+.os rm -f file1.csv
+-- 19/31 - 0 --------------------------------------------------------------

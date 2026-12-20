@@ -31,6 +31,7 @@ prepare.sql
 project.sql
 protocol.sql
 pwd.sql
+querysettings.sql
 quiet.sql
 rem.sql
 repeat.sql

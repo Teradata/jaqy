@@ -1,7 +1,9 @@
 .export
 -------
 
-This command exports data from the database.
+This command exports the next ResultSet from the database.
+
+If the SQL has an error, the export is canceled.
 
 Syntax
 ~~~~~~

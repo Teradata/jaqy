@@ -488,7 +488,7 @@ public class JaqyInterpreter implements ExpressionHandler
                 else
                 {
                     Session session = m_session;
-                    boolean errorCleanup = false;
+                    boolean success = false;
                     m_ex = null;
                     try
                     {
@@ -515,32 +515,16 @@ public class JaqyInterpreter implements ExpressionHandler
                                 break;
                             }
                         }
+                        success = true;
                     }
                     catch (Throwable t)
                     {
-                        errorCleanup = true;
                         handleError (t);
                     }
 
-                    if (errorCleanup)
-                    {
-                        if (m_importer != null)
-                        {
-                            setImporter (null);
-                        }
-                        if (m_exporter != null)
-                        {
-                            setExporter (null);
-                        }
-                    }
-
-                    // Now reset the status of some states
-                    m_repeatCount = 1;
-                    m_queryMode = QueryMode.Regular;
-                    m_predicate = null;
-                    m_projectList = null;
-                    m_sortInfos = null;
-                    m_limit = 0;
+                    clearQuerySettings (success);
+                    // this also closes the importer.
+                    setQueryMode (QueryMode.Regular);
 
                     display.showPrompt (this);
                 }
@@ -756,6 +740,33 @@ public class JaqyInterpreter implements ExpressionHandler
     }
 
     /**
+     * Clear the settings that are for a single query: .filter, .sort,
+     * .project, .limit, .repeat, .save and .export.
+     * <p>
+     * It is called after each SQL, regardless of how it is executed.
+     * .import and .prepare are not included, since they are only for the SQL
+     * in the script and not for the SQL that a command executes.
+     *
+     * @param   success
+     *          true if the SQL is successful.  In this case, .save and .export
+     *          are kept if they are not used yet, since the SQL may not have a
+     *          ResultSet.
+     */
+    public void clearQuerySettings (boolean success)
+    {
+        m_predicate = null;
+        m_sortInfos = null;
+        m_projectList = null;
+        m_limit = 0;
+        m_repeatCount = 1;
+        if (!success)
+        {
+            m_saveResultSet = false;
+            setExporter (null);
+        }
+    }
+
+    /**
      * Print the ResultSet.
      * <p>
      * It should be noted that this function does not close the ResultSet.
@@ -770,6 +781,24 @@ public class JaqyInterpreter implements ExpressionHandler
      *          filtering, projection and sorting.
      */
     public JaqyResultSet print (JaqyResultSet rs) throws Exception
+    {
+        boolean success = false;
+        try
+        {
+            rs = printResultSet (rs);
+            success = true;
+            return rs;
+        }
+        finally
+        {
+            if (!success)
+            {
+                clearQuerySettings (false);
+            }
+        }
+    }
+
+    private JaqyResultSet printResultSet (JaqyResultSet rs) throws Exception
     {
         Display display = m_display;
         m_globals.log (Level.INFO, "ResultSet Type: " + ResultSetUtils.getResultSetType (rs.getType ()));
@@ -849,9 +878,8 @@ public class JaqyInterpreter implements ExpressionHandler
         {
             setExporter (null);
             m_activityCount = exporter.export (rs, this);
-            return rs;
         }
-        if (m_quiet)
+        else if (m_quiet)
         {
             m_activityCount = QuietPrinter.getInstance ().print (rs, display.getPrintWriter (), m_limit, this);
         }
@@ -987,7 +1015,7 @@ public class JaqyInterpreter implements ExpressionHandler
             {
                 oldImporter.close ();
             }
-            catch (IOException ex)
+            catch (Exception ex)
             {
                 m_globals.log (Level.INFO, ex);
             }

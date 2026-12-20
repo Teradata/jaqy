@@ -4,6 +4,8 @@
 ``.save`` is used to make an in-memory copy of the current ResultSet being
 printed to a variable named 'save'.
 
+If the SQL has an error, nothing is saved, including from the following SQL.
+
 Example
 ~~~~~~~
 

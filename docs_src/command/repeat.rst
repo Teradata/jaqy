@@ -7,6 +7,11 @@ This command is very useful in populating a database with a lot of data.
 With `scalar subquery <https://en.wikipedia.org/wiki/Correlated_subquery>`__,
 you can avoid having duplicate rows.
 
+The SQL can also be in `.exec <exec.html>`__.
+
+`.export <export.html>`__ and `.save <save.html>`__ are only for the first
+ResultSet.  The others are displayed.
+
 Syntax
 ~~~~~~
 

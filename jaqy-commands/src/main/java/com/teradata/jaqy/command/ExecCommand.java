@@ -98,10 +98,6 @@ public class ExecCommand extends JaqyCommandAdapter
                 String sql = StringUtils.getStringFromReader (reader);
                 Session session = interpreter.getSession ();
                 session.executeQuery (sql, interpreter, interpreter.getRepeatCount ());
-
-                // now reset things
-                interpreter.setRepeatCount (1);
-                interpreter.setLimit (0);
             }
             else
             {
@@ -126,6 +122,6 @@ public class ExecCommand extends JaqyCommandAdapter
             display.echo (interpreter, action, interactive);
         }
         Session session = interpreter.getSession ();
-        session.executeQuery (action, interpreter, 1);
+        session.executeQuery (action, interpreter, interpreter.getRepeatCount ());
     }
 }

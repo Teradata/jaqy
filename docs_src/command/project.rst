@@ -6,6 +6,9 @@
 If `.limit <limit.html>`__ is used, then the projection is only applied to the
 rows retrieved.
 
+The projection is removed after the SQL query.  With
+`.repeat <repeat.html>`__, it is used in each iteration.
+
 Since the columns are projected when they are retrieved, it does not cost extra
 memory.
 
