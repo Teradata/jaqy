@@ -391,9 +391,7 @@ public class JaqyInterpreter implements ExpressionHandler
                 {
                     if (!match.equals (action.cmd.getName ()))
                     {
-                        ++m_errorCount;
-                        m_ex = new JaqyException ("end " + match + " does not match " + action.cmd.getName () + ".");
-                        display.error (this, m_ex);
+                        handleError (new JaqyException ("end " + match + " does not match " + action.cmd.getName () + "."));
                         continue;
                     }
                     m_actionStack.pop ();
@@ -459,9 +457,7 @@ public class JaqyInterpreter implements ExpressionHandler
                     }
                     catch (Exception ex)
                     {
-                        m_globals.log (Level.INFO, ex);
-                        ++m_errorCount;
-                        display.error (this, ex);
+                        handleError (ex);
                         if (!parseCmd.silent)
                             display.showPrompt (this);
                     }
@@ -520,19 +516,10 @@ public class JaqyInterpreter implements ExpressionHandler
                             }
                         }
                     }
-                    catch (SQLException ex)
-                    {
-                        m_ex = ex;
-                        ++m_failureCount;
-                        errorCleanup = true;
-                        display.error (this, ex);
-                    }
                     catch (Throwable t)
                     {
-                        m_ex = t;
-                        ++m_errorCount;
                         errorCleanup = true;
-                        display.error (this, t);
+                        handleError (t);
                     }
 
                     if (errorCleanup)
@@ -586,7 +573,7 @@ public class JaqyInterpreter implements ExpressionHandler
             }
             catch (Throwable t)
             {
-                m_display.error (this, t);
+                handleError (t);
             }
         }
         else
@@ -594,9 +581,7 @@ public class JaqyInterpreter implements ExpressionHandler
             JaqyCommand call = cmd.call;
             if (call == null)
             {
-                ++m_errorCount;
-                m_ex = new JaqyException ("unknown command: " + cmd.cmd);
-                m_display.error (this, m_ex);
+                handleError (new JaqyException ("unknown command: " + cmd.cmd));
                 return;
             }
 
@@ -606,8 +591,7 @@ public class JaqyInterpreter implements ExpressionHandler
             }
             catch (Throwable t)
             {
-                ++m_errorCount;
-                m_display.error (this, t);
+                handleError (t);
             }
         }
     }
@@ -650,8 +634,7 @@ public class JaqyInterpreter implements ExpressionHandler
         }
         catch (Throwable t)
         {
-            ++m_errorCount;
-            m_display.error (this, t);
+            handleError (t);
         }
     }
 
@@ -786,113 +769,105 @@ public class JaqyInterpreter implements ExpressionHandler
      * @return  the ResultSet passed in, or a copy of the ResultSet after
      *          filtering, projection and sorting.
      */
-    public JaqyResultSet print (JaqyResultSet rs)
+    public JaqyResultSet print (JaqyResultSet rs) throws Exception
     {
         Display display = m_display;
-        try
+        m_globals.log (Level.INFO, "ResultSet Type: " + ResultSetUtils.getResultSetType (rs.getType ()));
+
+        // before printing, we clear the current activity count in case we
+        // had an error.
+        m_activityCount = -1;
+
+        boolean rsCanProject = false;
+
+        // First, filter the ResultSet
+        if (m_predicate != null)
         {
-            m_globals.log (Level.INFO, "ResultSet Type: " + ResultSetUtils.getResultSetType (rs.getType ()));
+            @SuppressWarnings ("resource")
+            JaqyFilterResultSet newRS = new JaqyFilterResultSet (rs, rs.getHelper (), this);
+            newRS.setStatement (rs.getStatement ());
+            newRS.setPredicate (m_predicate);
+            rs = newRS;
+            m_predicate = null;
+            rsCanProject = true;
+        }
 
-            // before printing, we clear the current activity count in case we
-            // had an error.
-            m_activityCount = -1;
+        // Second, sort the ResultSet
+        if (m_sortInfos != null)
+        {
+            if (!rs.isSortable ())
+            {
+                JaqyResultSet newRS = ResultSetUtils.copyResultSet (rs, m_limit, this);
+                rs.close ();
+                rs = newRS;
+            }
+            rs.sort (m_sortInfos);
+            m_sortInfos = null;
+            rsCanProject = false;
+        }
 
-            boolean rsCanProject = false;
-
-            // First, filter the ResultSet
-            if (m_predicate != null)
+        // Lastly, do projection
+        if (m_projectList != null)
+        {
+            if (rsCanProject)
+            {
+                // Re-use the current JaqyFilterResultSet if possible.
+                ((JaqyFilterResultSet)rs).setProjection (m_projectList);
+            }
+            else
             {
                 @SuppressWarnings ("resource")
                 JaqyFilterResultSet newRS = new JaqyFilterResultSet (rs, rs.getHelper (), this);
                 newRS.setStatement (rs.getStatement ());
                 newRS.setPredicate (m_predicate);
+                newRS.setProjection (m_projectList);
                 rs = newRS;
-                m_predicate = null;
-                rsCanProject = true;
             }
+            m_projectList = null;
+        }
 
-            // Second, sort the ResultSet
-            if (m_sortInfos != null)
+        // Now check if we need to save the ResultSet.  If so, we need
+        // to make this ResultSet in-memory and without filtering and
+        // projections.
+        boolean rewind = false;
+        if (m_saveResultSet)
+        {
+            // check if we can avoid the copy the ResultSet
+            if (!(rs instanceof JaqyDefaultResultSet) ||
+                !(rs.getResultSet () instanceof InMemoryResultSet))
             {
-                if (!rs.isSortable ())
-                {
-                    JaqyResultSet newRS = ResultSetUtils.copyResultSet (rs, m_limit, this);
-                    rs.close ();
-                    rs = newRS;
-                }
-                rs.sort (m_sortInfos);
-                m_sortInfos = null;
-                rsCanProject = false;
+                JaqyResultSet newRS = ResultSetUtils.copyResultSet (rs, 0, this);
+                rs.close ();
+                rs = newRS;
             }
-
-            // Lastly, do projection
-            if (m_projectList != null)
-            {
-                if (rsCanProject)
-                {
-                    // Re-use the current JaqyFilterResultSet if possible.
-                    ((JaqyFilterResultSet)rs).setProjection (m_projectList);
-                }
-                else
-                {
-                    @SuppressWarnings ("resource")
-                    JaqyFilterResultSet newRS = new JaqyFilterResultSet (rs, rs.getHelper (), this);
-                    newRS.setStatement (rs.getStatement ());
-                    newRS.setPredicate (m_predicate);
-                    newRS.setProjection (m_projectList);
-                    rs = newRS;
-                }
-                m_projectList = null;
-            }
-
-            // Now check if we need to save the ResultSet.  If so, we need
-            // to make this ResultSet in-memory and without filtering and
-            // projections.
-            boolean rewind = false;
-            if (m_saveResultSet)
-            {
-                // check if we can avoid the copy the ResultSet
-                if (!(rs instanceof JaqyDefaultResultSet) ||
-                    !(rs.getResultSet () instanceof InMemoryResultSet))
-                {
-                    JaqyResultSet newRS = ResultSetUtils.copyResultSet (rs, 0, this);
-                    rs.close ();
-                    rs = newRS;
-                }
-                setVariableValue ("save", rs);
-                rewind = true;
-                m_saveResultSet = false;
-            }
-            JaqyExporter exporter = getExporter ();
-            if (exporter != null)
-            {
-                setExporter (null);
-                m_activityCount = exporter.export (rs, this);
-                return rs;
-            }
-            if (m_quiet)
-            {
-                m_activityCount = QuietPrinter.getInstance ().print (rs, display.getPrintWriter (), m_limit, this);
-            }
-            else
-            {
-                m_activityCount = m_printer.print (rs, display.getPrintWriter (), m_limit, this);
-            }
-            if (rewind)
-            {
-                rs.beforeFirst ();
-                rs = null;  // prevent the ResultSet from closed.
-            }
+            setVariableValue ("save", rs);
+            rewind = true;
+            m_saveResultSet = false;
+        }
+        JaqyExporter exporter = getExporter ();
+        if (exporter != null)
+        {
+            setExporter (null);
+            m_activityCount = exporter.export (rs, this);
             return rs;
         }
-        catch (Exception ex)
+        if (m_quiet)
         {
-            display.error (this, ex);
-            return null;
+            m_activityCount = QuietPrinter.getInstance ().print (rs, display.getPrintWriter (), m_limit, this);
         }
+        else
+        {
+            m_activityCount = m_printer.print (rs, display.getPrintWriter (), m_limit, this);
+        }
+        if (rewind)
+        {
+            rs.beforeFirst ();
+            rs = null;  // prevent the ResultSet from closed.
+        }
+        return rs;
     }
 
-    public void print (PropertyTable pt) throws SQLException
+    public void print (PropertyTable pt) throws Exception
     {
         print (ResultSetUtils.getResultSet (pt));
     }
@@ -913,6 +888,28 @@ public class JaqyInterpreter implements ExpressionHandler
     public void setQuiet (boolean quiet)
     {
         m_quiet = quiet;
+    }
+
+    /**
+     * Report an error: display it, and count it for the exit code.
+     * <p>
+     * Every error that is not thrown to the caller should be reported here,
+     * rather than calling {@link Display#error} directly.
+     *
+     * @param   t
+     *          the error.
+     */
+    public void handleError (Throwable t)
+    {
+        if (t instanceof SQLException)
+        {
+            ++m_failureCount;
+        }
+        else
+        {
+            ++m_errorCount;
+        }
+        m_display.error (this, t);
     }
 
     /**

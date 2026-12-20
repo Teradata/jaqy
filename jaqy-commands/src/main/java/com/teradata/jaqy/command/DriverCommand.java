@@ -45,7 +45,7 @@ public class DriverCommand extends JaqyCommandAdapter
         listDrivers (interpreter);
     }
 
-    private void listDrivers (JaqyInterpreter interpreter) throws SQLException
+    private void listDrivers (JaqyInterpreter interpreter) throws Exception
     {
         PropertyTable pt = new PropertyTable (new String[] { "Driver", "Version", "Compliant" } );
         for (Driver driver : DriverManagerUtils.getDrivers ())

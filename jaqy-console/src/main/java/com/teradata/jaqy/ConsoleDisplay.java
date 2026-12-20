@@ -50,6 +50,7 @@ public class ConsoleDisplay implements Display
     private StateHandler m_updateHandler = DefaultStateHandlers.updateHandler;
     private StateHandler m_activityCountHandler = DefaultStateHandlers.activityCountHandler;
     private StateHandler m_errorHandler = DefaultStateHandlers.errorHandler;
+    private boolean m_inErrorHandler;
     private StateHandler m_iterationHandler = DefaultStateHandlers.iterationHandler;
 
     public ConsoleDisplay (Globals globals)
@@ -109,7 +110,25 @@ public class ConsoleDisplay implements Display
     {
         m_globals.log (Level.WARNING, t);
         interpreter.setException (t);
-        String msg = m_errorHandler.getString (interpreter);
+        String msg;
+        if (m_inErrorHandler)
+        {
+            // The error handler itself has an error.
+            m_inErrorHandler = false;
+            msg = DefaultStateHandlers.errorHandler.getString (interpreter);
+        }
+        else
+        {
+            m_inErrorHandler = true;
+            msg = m_errorHandler.getString (interpreter);
+            if (!m_inErrorHandler)
+            {
+                // Show the original error as well.
+                interpreter.setException (t);
+                msg = DefaultStateHandlers.errorHandler.getString (interpreter);
+            }
+            m_inErrorHandler = false;
+        }
         if (msg != null)
         {
             m_pw.println (msg);

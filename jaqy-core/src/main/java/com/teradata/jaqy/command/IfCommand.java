@@ -52,7 +52,7 @@ public class IfCommand extends JaqyCommandAdapter
         }
         catch (Throwable t)
         {
-            interpreter.getDisplay ().error (interpreter, t);
+            interpreter.handleError (t);
         }
 
 //      if (b == null)
