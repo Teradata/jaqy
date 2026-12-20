@@ -9,6 +9,12 @@ You will need to download them separately.  Here are some links that you may fin
 +===================+========================================================================================+
 | Apache Derby      | https://db.apache.org/derby/                                                           |
 +-------------------+----------------------------------------------------------------------------------------+
+| DuckDB            | https://duckdb.org/docs/current/clients/java                                           |
++-------------------+----------------------------------------------------------------------------------------+
+| H2                | https://www.h2database.com/html/download.html                                          |
++-------------------+----------------------------------------------------------------------------------------+
+| MariaDB           | https://mariadb.com/docs/connectors/mariadb-connector-j                                |
++-------------------+----------------------------------------------------------------------------------------+
 | MySQL             | https://www.mysql.com/products/connector/                                              |
 +-------------------+----------------------------------------------------------------------------------------+
 | PostgreSQL        | https://jdbc.postgresql.org/                                                           |
@@ -19,6 +25,11 @@ You will need to download them separately.  Here are some links that you may fin
 +-------------------+----------------------------------------------------------------------------------------+
 | Teradata          | https://downloads.teradata.com/download/connectivity/jdbc-driver                       |
 +-------------------+----------------------------------------------------------------------------------------+
+
+.. note::
+
+	Some newer drivers do not work with Java 8.  H2 2.2.224 and MariaDB
+	Connector/J 3.5 are the last versions that do.
 
 .. note::
 

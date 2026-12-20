@@ -7,6 +7,9 @@ avro_io_2.sql
 avro_io_3.sql
 avro_io_4.sql
 avro_io_5.sql
+duckdb_data_types.sql
+h2_data_types.sql
+mariadb_data_types.sql
 postgresql_array_nulls.sql
 postgresql_array_types.sql
 postgresql_composite_types.sql

@@ -17,6 +17,8 @@ package com.teradata.jaqy;
 
 import java.io.IOException;
 
+import com.teradata.jaqy.helper.DuckDBHelperFactory;
+import com.teradata.jaqy.helper.H2HelperFactory;
 import com.teradata.jaqy.helper.PostgresHelperFactory;
 import com.teradata.jaqy.helper.TeradataHelperFactory;
 
@@ -28,6 +30,8 @@ class HelperSetup
     public static void init (Globals globals) throws IOException
     {
         HelperManager manager = globals.getHelperManager ();
+        manager.addHelperFactory ("duckdb", new DuckDBHelperFactory ());
+        manager.addHelperFactory ("h2", new H2HelperFactory ());
         manager.addHelperFactory ("postgresql", new PostgresHelperFactory ());
         manager.addHelperFactory ("teradata", new TeradataHelperFactory ());
 //      HelperConfigUtils.load (manager, DefaultHelperFactory.class.getResourceAsStream ("mysql.json"));

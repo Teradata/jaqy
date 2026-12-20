@@ -9,6 +9,9 @@ usage: .protocol [protocol name] [JDBC driver name]
 .protocol
 Protocol   Driver
 ---------- --------------------------------------------
+duckdb     org.duckdb.DuckDBDriver
+h2         org.h2.Driver
+mariadb    org.mariadb.jdbc.Driver
 mysql      com.mysql.cj.jdbc.Driver
 oracle     oracle.jdbc.driver.OracleDriver
 postgresql org.postgresql.Driver
@@ -24,7 +27,10 @@ teradata   com.teradata.jdbc.TeraDriver
 .protocol
 Protocol   Driver
 ---------- --------------------------------------------
+duckdb     org.duckdb.DuckDBDriver
 dummy      com.dummy.DummyDriver
+h2         org.h2.Driver
+mariadb    org.mariadb.jdbc.Driver
 mysql      com.mysql.cj.jdbc.Driver
 oracle     oracle.jdbc.driver.OracleDriver
 postgresql org.postgresql.Driver

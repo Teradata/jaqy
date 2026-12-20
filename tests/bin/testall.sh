@@ -60,6 +60,8 @@ runTest ()
 	return $?
 }
 
+${JAQY_HOME}/tests/bin/getdrivers.sh || exit 1
+
 cd ${JAQY_HOME}/tests/unittests
 
 for dir in `cat DIRLIST`; do

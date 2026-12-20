@@ -12,6 +12,18 @@ services:
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
       start_period: 3m
       start_interval: 1s
+  # MariaDB uses port 3307, since MySQL uses 3306.
+  mariadb:
+    image: mariadb:12.3.4
+    environment:
+      - MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=true
+      - MARIADB_DATABASE=vagrant
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 3m
+      start_interval: 1s
   postgres:
     image: postgres:19.0-alpine
     environment:

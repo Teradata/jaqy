@@ -1,0 +1,372 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- test SQL types
+--------------------------------------------------------------------------
+.run ../common/duckdb_setup.sql
+-- Running script: ../common/duckdb_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open duckdb:
+-- 0/2 - 0 ----------------------------------------------------------------
+.run ../common/ansi_types.sql
+-- Running script: ../common/ansi_types.sql
+-- 0/3 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- SQL92 types
+--------------------------------------------------------------------------
+
+-- Bit (SQL 99 removed it)
+
+-- bit string literal
+SELECT B'1100' AS Test;
+-- success --
+Test
+----
+1100
+-- activity count = 1
+-- 1/3 - 0 ----------------------------------------------------------------
+SELECT CAST(B'1100' AS BIT(16)) AS Test;
+-- success --
+Test
+----
+1100
+-- activity count = 1
+-- 2/3 - 0 ----------------------------------------------------------------
+SELECT CAST(B'1100' AS BIT VARYING(16)) AS Test;
+-- success --
+Test
+----
+1100
+-- activity count = 1
+-- 3/3 - 0 ----------------------------------------------------------------
+
+-- Numerical types
+SELECT CAST(12 AS SMALLINT) AS Test;
+-- success --
+Test
+----
+  12
+-- activity count = 1
+-- 4/3 - 0 ----------------------------------------------------------------
+SELECT CAST(123456789 AS INTEGER) AS Test;
+-- success --
+     Test
+---------
+123456789
+-- activity count = 1
+-- 5/3 - 0 ----------------------------------------------------------------
+SELECT CAST(123456789 AS NUMERIC) AS Test;
+-- success --
+         Test
+-------------
+123456789.000
+-- activity count = 1
+-- 6/3 - 0 ----------------------------------------------------------------
+SELECT CAST(-1234567.89 AS DEC(10,2)) AS Test;
+-- success --
+       Test
+-----------
+-1234567.89
+-- activity count = 1
+-- 7/3 - 0 ----------------------------------------------------------------
+SELECT CAST(-1234567.89 AS DECIMAL(10,2)) AS Test;
+-- success --
+       Test
+-----------
+-1234567.89
+-- activity count = 1
+-- 8/3 - 0 ----------------------------------------------------------------
+SELECT CAST(-1234567.89 AS DECIMAL) AS Test;
+-- success --
+        Test
+------------
+-1234567.890
+-- activity count = 1
+-- 9/3 - 0 ----------------------------------------------------------------
+
+SELECT CAST(-1234567.89 AS FLOAT) AS Test;
+-- success --
+      Test
+----------
+-1234567.9
+-- activity count = 1
+-- 10/3 - 0 ---------------------------------------------------------------
+SELECT CAST(-1234567.89 AS FLOAT(2)) AS Test;
+-- success --
+      Test
+----------
+-1234567.9
+-- activity count = 1
+-- 11/3 - 0 ---------------------------------------------------------------
+SELECT CAST(-1234567.89 AS REAL) AS Test;
+-- success --
+      Test
+----------
+-1234567.9
+-- activity count = 1
+-- 12/3 - 0 ---------------------------------------------------------------
+SELECT CAST(-1234567.89 AS DOUBLE PRECISION) AS Test;
+-- success --
+       Test
+-----------
+-1234567.89
+-- activity count = 1
+-- 13/3 - 0 ---------------------------------------------------------------
+
+-- Characters
+
+-- character string literal
+SELECT 'A quick brown fox' AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 14/3 - 0 ---------------------------------------------------------------
+-- natioinal character string literal
+SELECT N'A quick brown fox' AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 15/3 - 0 ---------------------------------------------------------------
+-- hex string literal
+SELECT X'DEADBEEF' AS Test;
+-- success --
+Test
+--------
+deadbeef
+-- activity count = 1
+-- 16/3 - 0 ---------------------------------------------------------------
+
+SELECT CAST('A quick brown fox' AS CHARACTER(20)) AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 17/3 - 0 ---------------------------------------------------------------
+SELECT CAST('A quick brown fox' AS CHAR(20)) AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 18/3 - 0 ---------------------------------------------------------------
+
+SELECT CAST('A quick brown fox' AS CHARACTER VARYING(20)) AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 19/3 - 0 ---------------------------------------------------------------
+SELECT CAST('A quick brown fox' AS CHAR VARYING(20)) AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 20/3 - 0 ---------------------------------------------------------------
+SELECT CAST('A quick brown fox' AS VARCHAR(20)) AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 21/3 - 0 ---------------------------------------------------------------
+
+SELECT CAST('A quick brown fox' AS NATIONAL CHARACTER(20)) AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 22/3 - 0 ---------------------------------------------------------------
+SELECT CAST('A quick brown fox' AS NATIONAL CHAR(20)) AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 23/3 - 0 ---------------------------------------------------------------
+SELECT CAST('A quick brown fox' AS NCHAR(20)) AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 24/3 - 0 ---------------------------------------------------------------
+
+SELECT CAST('A quick brown fox' AS NATIONAL CHARACTER VARYING(20)) AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 25/3 - 0 ---------------------------------------------------------------
+SELECT CAST('A quick brown fox' AS NATIONAL CHAR VARYING(20)) AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 26/3 - 0 ---------------------------------------------------------------
+SELECT CAST('A quick brown fox' AS NCHAR VARYING(20)) AS Test;
+-- success --
+Test
+-----------------
+A quick brown fox
+-- activity count = 1
+-- 27/3 - 0 ---------------------------------------------------------------
+
+-- Unicode support check
+SELECT '你好，世界' AS Test;
+-- success --
+Test
+-----
+你好，世界
+-- activity count = 1
+-- 28/3 - 0 ---------------------------------------------------------------
+SELECT N'你好，世界' AS Test;
+-- success --
+Test
+-----
+你好，世界
+-- activity count = 1
+-- 29/3 - 0 ---------------------------------------------------------------
+
+-- Date/Time/Timestamp
+SELECT CAST('2001-02-03' AS DATE) AS Test;
+-- success --
+Test
+----------
+2001-02-03
+-- activity count = 1
+-- 30/3 - 0 ---------------------------------------------------------------
+SELECT CAST('12:03:04' AS TIME) AS Test;
+-- success --
+Test
+--------
+12:03:04
+-- activity count = 1
+-- 31/3 - 0 ---------------------------------------------------------------
+SELECT CAST('12:03:04.12' AS TIME(2)) AS Test;
+-- failure 0: Parser Error: Type TIME does not allow any modifiers
+-- 32/3 - 0 ---------------------------------------------------------------
+SELECT CAST('12:03:04-08:00' AS TIME WITH TIME ZONE) AS Test;
+-- success --
+Test
+--------------
+12:03:04-08:00
+-- activity count = 1
+-- 33/3 - 0 ---------------------------------------------------------------
+SELECT CAST('12:03:04.12-08:00' AS TIME(2) WITH TIME ZONE) AS Test;
+-- failure 0: Parser Error: Type TIME does not allow any modifiers
+-- 34/3 - 0 ---------------------------------------------------------------
+SELECT CAST('2001-02-03 12:03:04' AS TIMESTAMP) AS Test;
+-- success --
+Test
+---------------------
+2001-02-03 12:03:04.0
+-- activity count = 1
+-- 35/3 - 0 ---------------------------------------------------------------
+SELECT CAST('2001-02-03 12:03:04.12' AS TIMESTAMP(2)) AS Test;
+-- success --
+Test
+----------------------
+2001-02-03 12:03:04.12
+-- activity count = 1
+-- 36/3 - 0 ---------------------------------------------------------------
+SELECT CAST('2001-02-03 12:03:04-08:00' AS TIMESTAMP WITH TIME ZONE) AS Test;
+-- success --
+Test
+-------------------------
+2001-02-03T12:03:04-08:00
+-- activity count = 1
+-- 37/3 - 0 ---------------------------------------------------------------
+SELECT CAST('2001-02-03 12:03:04.12-08:00' AS TIMESTAMP(2) WITH TIME ZONE) AS Test;
+-- failure 0: Parser Error: TIMESTAMP WITH TIME ZONE does not take a precision
+-- 38/3 - 0 ---------------------------------------------------------------
+
+--------------------------------------------------------------------------
+-- SQL99 types
+--------------------------------------------------------------------------
+
+-- Boolean type
+SELECT TRUE AS Test;
+-- success --
+Test
+----
+true
+-- activity count = 1
+-- 39/3 - 0 ---------------------------------------------------------------
+SELECT FALSE AS Test;
+-- success --
+Test
+-----
+false
+-- activity count = 1
+-- 40/3 - 0 ---------------------------------------------------------------
+
+-- Distinct Types
+CREATE TYPE MyInt AS INTEGER FINAL;
+-- failure 0: Parser Error: syntax error at or near "FINAL"
+
+LINE 1: CREATE TYPE MyInt AS INTEGER FINAL
+                                     ^^^^^
+-- 41/3 - 0 ---------------------------------------------------------------
+
+SELECT CAST(123 AS MyINT) AS Test;
+-- failure 0: Catalog Error: Type with name MyINT does not exist!
+Did you mean "main.SMALLINT"?
+
+LINE 1: SELECT CAST(123 AS MyINT) AS Test
+                           ^^^^^
+-- 42/3 - 0 ---------------------------------------------------------------
+
+DROP TYPE MyInt;
+-- failure 0: Catalog Error: Type with name MyInt does not exist!
+Did you mean "uint8"?
+-- 43/3 - 0 ---------------------------------------------------------------
+
+--------------------------------------------------------------------------
+-- SQL2003 types
+--------------------------------------------------------------------------
+
+-- XML
+SELECT CAST('<a>123</a>' AS XML) AS Test;
+-- failure 0: Catalog Error: Type with name XML does not exist!
+Did you mean "main.SMALLINT"?
+
+LINE 1: SELECT CAST('<a>123</a>' AS XML) AS Test
+                                    ^^^
+-- 44/3 - 0 ---------------------------------------------------------------
+SELECT XMLELEMENT(NAME 'Customer', XMLATTRIBUTES('123' AS id), XMLFOREST('Joe' AS Name)) AS Test;
+-- failure 0: Parser Error: syntax error at or near "("
+
+LINE 1: SELECT XMLELEMENT(NAME 'Customer', XMLATTRIBUTES('123' AS id), XMLFOREST...
+                         ^
+-- 45/3 - 0 ---------------------------------------------------------------
+
+--------------------------------------------------------------------------
+-- ST_GEOMETRY
+--------------------------------------------------------------------------
+SELECT CAST('POINT(1 1)' AS ST_GEOMETRY) AS Test;
+-- failure 0: Catalog Error: Type with name ST_GEOMETRY does not exist!
+Did you mean "JSON"?
+
+LINE 1: SELECT CAST('POINT(1 1)' AS ST_GEOMETRY) AS Test
+                                    ^^^^^^^^^^^
+-- 46/3 - 0 ---------------------------------------------------------------
+SELECT CAST('POINT(1 1)' AS ST_GEOMETRY).ST_MBR () AS Test;
+-- failure 0: Catalog Error: Scalar Function with name st_mbr does not exist!
+Did you mean "st_crs"?
+
+LINE 1: SELECT CAST('POINT(1 1)' AS ST_GEOMETRY).ST_MBR () AS Test
+                                                 ^^^^^^^^^
+-- 47/3 - 0 ---------------------------------------------------------------
+.close
+-- 47/4 - 0 ---------------------------------------------------------------
+

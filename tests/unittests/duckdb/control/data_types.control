@@ -1,0 +1,3461 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- test DuckDB various data types
+--------------------------------------------------------------------------
+.run ../common/duckdb_setup.sql
+-- Running script: ../common/duckdb_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open duckdb:
+-- 0/2 - 0 ----------------------------------------------------------------
+.debug resultset on
+-- 0/3 - 0 ----------------------------------------------------------------
+
+CREATE TABLE NumTable
+(
+	a  INTEGER,
+	c1 BOOLEAN,
+	c2 TINYINT,
+	c3 SMALLINT,
+	c4 INTEGER,
+	c5 BIGINT,
+	c6 HUGEINT,
+	c7 FLOAT,
+	c8 DOUBLE,
+	c9 BIGNUM
+);
+-- 1/3 - 0 ----------------------------------------------------------------
+.format table
+-- 1/4 - 0 ----------------------------------------------------------------
+.desc NumTable
+column_name column_type null key  default extra
+----------- ----------- ---- ---- ------- -----
+a           INTEGER     YES  ?    ?       ?
+c1          BOOLEAN     YES  ?    ?       ?
+c2          TINYINT     YES  ?    ?       ?
+c3          SMALLINT    YES  ?    ?       ?
+c4          INTEGER     YES  ?    ?       ?
+c5          BIGINT      YES  ?    ?       ?
+c6          HUGEINT     YES  ?    ?       ?
+c7          FLOAT       YES  ?    ?       ?
+c8          DOUBLE      YES  ?    ?       ?
+c9          BIGNUM      YES  ?    ?       ?
+-- 1/5 - 0 ----------------------------------------------------------------
+.desc -s NumTable
+CREATE TABLE NumTable(a INTEGER, c1 BOOLEAN, c2 TINYINT, c3 SMALLINT, c4 INTEGER, c5 BIGINT, c6 HUGEINT, c7 FLOAT, c8 DOUBLE, c9 BIGNUM);
+-- 1/6 - 0 ----------------------------------------------------------------
+
+INSERT INTO NumTable VALUES (1, TRUE, -127, -12345, -123456789, -1234567890, -12345678901234567890123456789, -1234.5, -4.5e15, '-1234567890123456789012345678901234567890');
+-- success. update count = 1
+-- 2/6 - 0 ----------------------------------------------------------------
+INSERT INTO NumTable VALUES (2, FALSE, 127, 12345, 123456789, 1234567890, 12345678901234567890123456789, 1234.5, 4.5e15, '1234567890123456789012345678901234567890');
+-- success. update count = 1
+-- 3/6 - 0 ----------------------------------------------------------------
+INSERT INTO NumTable VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 4/6 - 0 ----------------------------------------------------------------
+
+.format table
+-- 4/7 - 0 ----------------------------------------------------------------
+SELECT * FROM NumTable ORDER BY a;
+ResultSet Column Count                       10
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         BOOLEAN
+    SQL Type                                     BOOLEAN
+    Java Class                                   java.lang.Boolean
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         TINYINT
+    SQL Type                                     TINYINT
+    Java Class                                   java.lang.Byte
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         SMALLINT
+    SQL Type                                     SMALLINT
+    Java Class                                   java.lang.Short
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         BIGINT
+    SQL Type                                     BIGINT
+    Java Class                                   java.lang.Long
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    19
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         OTHER
+    SQL Type                                     HUGEINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    38
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         FLOAT
+    SQL Type                                     FLOAT
+    Java Class                                   java.lang.Float
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    8
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         DOUBLE
+    SQL Type                                     DOUBLE
+    Java Class                                   java.lang.Double
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    17
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         OTHER
+    SQL Type                                     BIGNUM
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+a c1      c2     c3         c4          c5 c6                                  c7                c8 c9
+- ----- ---- ------ ---------- ----------- ------------------------------ ------- ----------------- -----------------------------------------
+1 true  -127 -12345 -123456789 -1234567890 -12345678901234567890123456789 -1234.5 -4500000000000000 -1234567890123456789012345678901234567890
+2 false  127  12345  123456789  1234567890 12345678901234567890123456789   1234.5  4500000000000000 1234567890123456789012345678901234567890
+3 ?        ?      ?          ?           ? ?                                    ?                 ? ?
+-- activity count = 3
+-- 5/7 - 0 ----------------------------------------------------------------
+.format csv
+-- 5/8 - 0 ----------------------------------------------------------------
+SELECT * FROM NumTable ORDER BY a;
+ResultSet Column Count                       10
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         BOOLEAN
+    SQL Type                                     BOOLEAN
+    Java Class                                   java.lang.Boolean
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         TINYINT
+    SQL Type                                     TINYINT
+    Java Class                                   java.lang.Byte
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         SMALLINT
+    SQL Type                                     SMALLINT
+    Java Class                                   java.lang.Short
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         BIGINT
+    SQL Type                                     BIGINT
+    Java Class                                   java.lang.Long
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    19
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         OTHER
+    SQL Type                                     HUGEINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    38
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         FLOAT
+    SQL Type                                     FLOAT
+    Java Class                                   java.lang.Float
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    8
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         DOUBLE
+    SQL Type                                     DOUBLE
+    Java Class                                   java.lang.Double
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    17
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         OTHER
+    SQL Type                                     BIGNUM
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+a,c1,c2,c3,c4,c5,c6,c7,c8,c9
+1,true,-127,-12345,-123456789,-1234567890,-12345678901234567890123456789,-1234.5,-4500000000000000,-1234567890123456789012345678901234567890
+2,false,127,12345,123456789,1234567890,12345678901234567890123456789,1234.5,4500000000000000,1234567890123456789012345678901234567890
+3,,,,,,,,,
+-- activity count = 3
+-- 6/8 - 0 ----------------------------------------------------------------
+.format json -p on
+-- 6/9 - 0 ----------------------------------------------------------------
+SELECT * FROM NumTable ORDER BY a;
+ResultSet Column Count                       10
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         BOOLEAN
+    SQL Type                                     BOOLEAN
+    Java Class                                   java.lang.Boolean
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         TINYINT
+    SQL Type                                     TINYINT
+    Java Class                                   java.lang.Byte
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         SMALLINT
+    SQL Type                                     SMALLINT
+    Java Class                                   java.lang.Short
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         BIGINT
+    SQL Type                                     BIGINT
+    Java Class                                   java.lang.Long
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    19
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         OTHER
+    SQL Type                                     HUGEINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    38
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         FLOAT
+    SQL Type                                     FLOAT
+    Java Class                                   java.lang.Float
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    8
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         DOUBLE
+    SQL Type                                     DOUBLE
+    Java Class                                   java.lang.Double
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    17
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         OTHER
+    SQL Type                                     BIGNUM
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : true,
+		"c2" : -127,
+		"c3" : -12345,
+		"c4" : -123456789,
+		"c5" : -1234567890,
+		"c6" : -12345678901234567890123456789,
+		"c7" : -1234.5,
+		"c8" : -4500000000000000,
+		"c9" : "-1234567890123456789012345678901234567890"
+	},
+	{
+		"a" : 2,
+		"c1" : false,
+		"c2" : 127,
+		"c3" : 12345,
+		"c4" : 123456789,
+		"c5" : 1234567890,
+		"c6" : 12345678901234567890123456789,
+		"c7" : 1234.5,
+		"c8" : 4500000000000000,
+		"c9" : "1234567890123456789012345678901234567890"
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null,
+		"c4" : null,
+		"c5" : null,
+		"c6" : null,
+		"c7" : null,
+		"c8" : null,
+		"c9" : null
+	}
+]
+-- activity count = 3
+-- 7/9 - 0 ----------------------------------------------------------------
+
+DROP TABLE NumTable;
+-- 8/9 - 0 ----------------------------------------------------------------
+
+CREATE TABLE UnsignedTable
+(
+	a  INTEGER,
+	c1 UTINYINT,
+	c2 USMALLINT,
+	c3 UINTEGER,
+	c4 UBIGINT,
+	c5 UHUGEINT
+);
+-- 9/9 - 0 ----------------------------------------------------------------
+.format table
+-- 9/10 - 0 ---------------------------------------------------------------
+.desc UnsignedTable
+column_name column_type null key  default extra
+----------- ----------- ---- ---- ------- -----
+a           INTEGER     YES  ?    ?       ?
+c1          UTINYINT    YES  ?    ?       ?
+c2          USMALLINT   YES  ?    ?       ?
+c3          UINTEGER    YES  ?    ?       ?
+c4          UBIGINT     YES  ?    ?       ?
+c5          UHUGEINT    YES  ?    ?       ?
+-- 9/11 - 0 ---------------------------------------------------------------
+.desc -s UnsignedTable
+CREATE TABLE UnsignedTable(a INTEGER, c1 UTINYINT, c2 USMALLINT, c3 UINTEGER, c4 UBIGINT, c5 UHUGEINT);
+-- 9/12 - 0 ---------------------------------------------------------------
+
+INSERT INTO UnsignedTable VALUES (1, 0, 0, 0, 0, 0);
+-- success. update count = 1
+-- 10/12 - 0 --------------------------------------------------------------
+INSERT INTO UnsignedTable VALUES (2, 255, 65535, 123456789, 18446744073709551615, 12345678901234567890123456789);
+-- success. update count = 1
+-- 11/12 - 0 --------------------------------------------------------------
+INSERT INTO UnsignedTable VALUES (3, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 12/12 - 0 --------------------------------------------------------------
+
+.format table
+-- 12/13 - 0 --------------------------------------------------------------
+SELECT * FROM UnsignedTable ORDER BY a;
+ResultSet Column Count                       6
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         SMALLINT
+    SQL Type                                     UTINYINT
+    Java Class                                   java.lang.Short
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         INTEGER
+    SQL Type                                     USMALLINT
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         BIGINT
+    SQL Type                                     UINTEGER
+    Java Class                                   java.lang.Long
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         OTHER
+    SQL Type                                     UBIGINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    19
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         OTHER
+    SQL Type                                     UHUGEINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    38
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+-- success --
+a   c1    c2        c3 c4                   c5
+- ---- ----- --------- -------------------- -----------------------------
+1    0     0         0 0                    0
+2  255 65535 123456789 18446744073709551615 12345678901234567890123456789
+3    ?     ?         ? ?                    ?
+-- activity count = 3
+-- 13/13 - 0 --------------------------------------------------------------
+.format csv
+-- 13/14 - 0 --------------------------------------------------------------
+SELECT * FROM UnsignedTable ORDER BY a;
+ResultSet Column Count                       6
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         SMALLINT
+    SQL Type                                     UTINYINT
+    Java Class                                   java.lang.Short
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         INTEGER
+    SQL Type                                     USMALLINT
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         BIGINT
+    SQL Type                                     UINTEGER
+    Java Class                                   java.lang.Long
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         OTHER
+    SQL Type                                     UBIGINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    19
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         OTHER
+    SQL Type                                     UHUGEINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    38
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+-- success --
+a,c1,c2,c3,c4,c5
+1,0,0,0,0,0
+2,255,65535,123456789,18446744073709551615,12345678901234567890123456789
+3,,,,,
+-- activity count = 3
+-- 14/14 - 0 --------------------------------------------------------------
+.format json -p on
+-- 14/15 - 0 --------------------------------------------------------------
+SELECT * FROM UnsignedTable ORDER BY a;
+ResultSet Column Count                       6
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         SMALLINT
+    SQL Type                                     UTINYINT
+    Java Class                                   java.lang.Short
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    3
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         INTEGER
+    SQL Type                                     USMALLINT
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    5
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         BIGINT
+    SQL Type                                     UINTEGER
+    Java Class                                   java.lang.Long
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         OTHER
+    SQL Type                                     UBIGINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    19
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         OTHER
+    SQL Type                                     UHUGEINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    38
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : 0,
+		"c2" : 0,
+		"c3" : 0,
+		"c4" : 0,
+		"c5" : 0
+	},
+	{
+		"a" : 2,
+		"c1" : 255,
+		"c2" : 65535,
+		"c3" : 123456789,
+		"c4" : 18446744073709551615,
+		"c5" : 12345678901234567890123456789
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null,
+		"c4" : null,
+		"c5" : null
+	}
+]
+-- activity count = 3
+-- 15/15 - 0 --------------------------------------------------------------
+
+DROP TABLE UnsignedTable;
+-- 16/15 - 0 --------------------------------------------------------------
+
+CREATE TABLE DecTable
+(
+	a  INTEGER,
+	c1 DECIMAL(3,2),
+	c2 DECIMAL(9,2),
+	c3 DECIMAL(22,2),
+	c4 DECIMAL(31,2)
+);
+-- 17/15 - 0 --------------------------------------------------------------
+.format table
+-- 17/16 - 0 --------------------------------------------------------------
+.desc DecTable
+column_name column_type   null key  default extra
+----------- ------------- ---- ---- ------- -----
+a           INTEGER       YES  ?    ?       ?
+c1          DECIMAL(3,2)  YES  ?    ?       ?
+c2          DECIMAL(9,2)  YES  ?    ?       ?
+c3          DECIMAL(22,2) YES  ?    ?       ?
+c4          DECIMAL(31,2) YES  ?    ?       ?
+-- 17/17 - 0 --------------------------------------------------------------
+.desc -s DecTable
+CREATE TABLE DecTable(a INTEGER, c1 DECIMAL(3,2), c2 DECIMAL(9,2), c3 DECIMAL(22,2), c4 DECIMAL(31,2));
+-- 17/18 - 0 --------------------------------------------------------------
+
+INSERT INTO DecTable VALUES (1, -1.23, -1234567.89, -12345678901234567890.12, -12345678901234567890123456789.01);
+-- success. update count = 1
+-- 18/18 - 0 --------------------------------------------------------------
+INSERT INTO DecTable VALUES (2, 1.23, 1234567.89, 12345678901234567890.12, 12345678901234567890123456789.01);
+-- success. update count = 1
+-- 19/18 - 0 --------------------------------------------------------------
+INSERT INTO DecTable VALUES (3, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 20/18 - 0 --------------------------------------------------------------
+
+.format table
+-- 20/19 - 0 --------------------------------------------------------------
+SELECT * FROM DecTable ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         DECIMAL
+    SQL Type                                     DECIMAL(3,2)
+    Java Class                                   java.math.BigDecimal
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    3
+    Scale                                        2
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         DECIMAL
+    SQL Type                                     DECIMAL(9,2)
+    Java Class                                   java.math.BigDecimal
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    9
+    Scale                                        2
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         DECIMAL
+    SQL Type                                     DECIMAL(22,2)
+    Java Class                                   java.math.BigDecimal
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    22
+    Scale                                        2
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         DECIMAL
+    SQL Type                                     DECIMAL(31,2)
+    Java Class                                   java.math.BigDecimal
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    31
+    Scale                                        2
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+a    c1          c2                       c3                                c4
+- ----- ----------- ------------------------ ---------------------------------
+1 -1.23 -1234567.89 -12345678901234567890.12 -12345678901234567890123456789.01
+2  1.23  1234567.89  12345678901234567890.12  12345678901234567890123456789.01
+3     ?           ?                        ?                                 ?
+-- activity count = 3
+-- 21/19 - 0 --------------------------------------------------------------
+.format csv
+-- 21/20 - 0 --------------------------------------------------------------
+SELECT * FROM DecTable ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         DECIMAL
+    SQL Type                                     DECIMAL(3,2)
+    Java Class                                   java.math.BigDecimal
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    3
+    Scale                                        2
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         DECIMAL
+    SQL Type                                     DECIMAL(9,2)
+    Java Class                                   java.math.BigDecimal
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    9
+    Scale                                        2
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         DECIMAL
+    SQL Type                                     DECIMAL(22,2)
+    Java Class                                   java.math.BigDecimal
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    22
+    Scale                                        2
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         DECIMAL
+    SQL Type                                     DECIMAL(31,2)
+    Java Class                                   java.math.BigDecimal
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    31
+    Scale                                        2
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+a,c1,c2,c3,c4
+1,-1.23,-1234567.89,-12345678901234567890.12,-12345678901234567890123456789.01
+2,1.23,1234567.89,12345678901234567890.12,12345678901234567890123456789.01
+3,,,,
+-- activity count = 3
+-- 22/20 - 0 --------------------------------------------------------------
+.format json -p on
+-- 22/21 - 0 --------------------------------------------------------------
+SELECT * FROM DecTable ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         DECIMAL
+    SQL Type                                     DECIMAL(3,2)
+    Java Class                                   java.math.BigDecimal
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    3
+    Scale                                        2
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         DECIMAL
+    SQL Type                                     DECIMAL(9,2)
+    Java Class                                   java.math.BigDecimal
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    9
+    Scale                                        2
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         DECIMAL
+    SQL Type                                     DECIMAL(22,2)
+    Java Class                                   java.math.BigDecimal
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    22
+    Scale                                        2
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         DECIMAL
+    SQL Type                                     DECIMAL(31,2)
+    Java Class                                   java.math.BigDecimal
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    31
+    Scale                                        2
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : -1.23,
+		"c2" : -1234567.89,
+		"c3" : -12345678901234567890.12,
+		"c4" : -12345678901234567890123456789.01
+	},
+	{
+		"a" : 2,
+		"c1" : 1.23,
+		"c2" : 1234567.89,
+		"c3" : 12345678901234567890.12,
+		"c4" : 12345678901234567890123456789.01
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null,
+		"c4" : null
+	}
+]
+-- activity count = 3
+-- 23/21 - 0 --------------------------------------------------------------
+
+DROP TABLE DecTable;
+-- 24/21 - 0 --------------------------------------------------------------
+
+CREATE TABLE StrTable
+(
+	a  INTEGER,
+	c1 VARCHAR,
+	c2 ENUM('one', 'two'),
+	c3 BIT,
+	c4 BLOB
+);
+-- 25/21 - 0 --------------------------------------------------------------
+.format table
+-- 25/22 - 0 --------------------------------------------------------------
+.desc StrTable
+column_name column_type        null key  default extra
+----------- ------------------ ---- ---- ------- -----
+a           INTEGER            YES  ?    ?       ?
+c1          VARCHAR            YES  ?    ?       ?
+c2          ENUM('one', 'two') YES  ?    ?       ?
+c3          BIT                YES  ?    ?       ?
+c4          BLOB               YES  ?    ?       ?
+-- 25/23 - 0 --------------------------------------------------------------
+.desc -s StrTable
+CREATE TABLE StrTable(a INTEGER, c1 VARCHAR, c2 ENUM('one', 'two'), c3 BIT, c4 BLOB);
+-- 25/24 - 0 --------------------------------------------------------------
+
+INSERT INTO StrTable VALUES (1, 'aa', 'one', '10101', '\xDE\xAD\xBE\xEF');
+-- success. update count = 1
+-- 26/24 - 0 --------------------------------------------------------------
+INSERT INTO StrTable VALUES (2, 'bbb', 'two', '0', '\xFA\xCE\xFE\xED');
+-- success. update count = 1
+-- 27/24 - 0 --------------------------------------------------------------
+INSERT INTO StrTable VALUES (3, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 28/24 - 0 --------------------------------------------------------------
+
+.format table
+-- 28/25 - 0 --------------------------------------------------------------
+SELECT * FROM StrTable ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         VARCHAR
+    SQL Type                                     VARCHAR
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         OTHER
+    SQL Type                                     ENUM
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         BIT
+    SQL Type                                     BIT
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         BLOB
+    SQL Type                                     BLOB
+    Java Class                                   org.duckdb.DuckDBResultSet$DuckDBBlobResult
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+a c1   c2   c3    c4
+- ---- ---- ----- --------
+1 aa   one  10101 deadbeef
+2 bbb  two  0     facefeed
+3 ?    ?    ?     ?
+-- activity count = 3
+-- 29/25 - 0 --------------------------------------------------------------
+.format csv
+-- 29/26 - 0 --------------------------------------------------------------
+SELECT * FROM StrTable ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         VARCHAR
+    SQL Type                                     VARCHAR
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         OTHER
+    SQL Type                                     ENUM
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         BIT
+    SQL Type                                     BIT
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         BLOB
+    SQL Type                                     BLOB
+    Java Class                                   org.duckdb.DuckDBResultSet$DuckDBBlobResult
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+a,c1,c2,c3,c4
+1,aa,one,10101,deadbeef
+2,bbb,two,0,facefeed
+3,,,,
+-- activity count = 3
+-- 30/26 - 0 --------------------------------------------------------------
+.format json -p on
+-- 30/27 - 0 --------------------------------------------------------------
+SELECT * FROM StrTable ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         VARCHAR
+    SQL Type                                     VARCHAR
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         OTHER
+    SQL Type                                     ENUM
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         BIT
+    SQL Type                                     BIT
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         BLOB
+    SQL Type                                     BLOB
+    Java Class                                   org.duckdb.DuckDBResultSet$DuckDBBlobResult
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    2147483647
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : "aa",
+		"c2" : "one",
+		"c3" : "10101",
+		"c4" : "3q2+7w=="
+	},
+	{
+		"a" : 2,
+		"c1" : "bbb",
+		"c2" : "two",
+		"c3" : "0",
+		"c4" : "+s7+7Q=="
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null,
+		"c4" : null
+	}
+]
+-- activity count = 3
+-- 31/27 - 0 --------------------------------------------------------------
+
+DROP TABLE StrTable;
+-- 32/27 - 0 --------------------------------------------------------------
+
+CREATE TABLE TimeTable
+(
+	a   INTEGER,
+	c1  DATE,
+	c2  TIME,
+	c3  TIME_NS,
+	c4  TIMETZ,
+	c5  TIMESTAMP,
+	c6  TIMESTAMP_S,
+	c7  TIMESTAMP_MS,
+	c8  TIMESTAMP_NS,
+	c9  TIMESTAMPTZ,
+	c10 INTERVAL
+);
+-- 33/27 - 0 --------------------------------------------------------------
+.format table
+-- 33/28 - 0 --------------------------------------------------------------
+.desc TimeTable
+column_name column_type              null key  default extra
+----------- ------------------------ ---- ---- ------- -----
+a           INTEGER                  YES  ?    ?       ?
+c1          DATE                     YES  ?    ?       ?
+c2          TIME                     YES  ?    ?       ?
+c3          TIME_NS                  YES  ?    ?       ?
+c4          TIME WITH TIME ZONE      YES  ?    ?       ?
+c5          TIMESTAMP                YES  ?    ?       ?
+c6          TIMESTAMP_S              YES  ?    ?       ?
+c7          TIMESTAMP_MS             YES  ?    ?       ?
+c8          TIMESTAMP_NS             YES  ?    ?       ?
+c9          TIMESTAMP WITH TIME ZONE YES  ?    ?       ?
+c10         INTERVAL                 YES  ?    ?       ?
+-- 33/29 - 0 --------------------------------------------------------------
+.desc -s TimeTable
+CREATE TABLE TimeTable(a INTEGER, c1 DATE, c2 TIME, c3 TIME_NS, c4 TIME WITH TIME ZONE, c5 TIMESTAMP, c6 TIMESTAMP_S, c7 TIMESTAMP_MS, c8 TIMESTAMP_NS, c9 TIMESTAMP WITH TIME ZONE, c10 INTERVAL);
+-- 33/30 - 0 --------------------------------------------------------------
+
+INSERT INTO TimeTable VALUES (1, '2001-02-03', '12:34:56.123456', '12:34:56.123456789', '12:34:56-08:00', '2001-02-03 12:34:56.123456', '2001-02-03 12:34:56', '2001-02-03 12:34:56.123', '2001-02-03 12:34:56.123456789', '2001-02-03 12:34:56-08:00', '1 year 2 days 03:04:05');
+-- success. update count = 1
+-- 34/30 - 0 --------------------------------------------------------------
+INSERT INTO TimeTable VALUES (2, '2001-03-04', '23:59:59', '23:59:59', '12:34:56+08:00', '2002-03-04 12:34:56', '2002-03-04 12:34:56', '2002-03-04 12:34:56', '2002-03-04 12:34:56', '2001-02-03 12:34:56+08:00', '-6 months');
+-- success. update count = 1
+-- 35/30 - 0 --------------------------------------------------------------
+INSERT INTO TimeTable VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 36/30 - 0 --------------------------------------------------------------
+
+.format table
+-- 36/31 - 0 --------------------------------------------------------------
+SELECT * FROM TimeTable ORDER BY a;
+ResultSet Column Count                       11
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         DATE
+    SQL Type                                     DATE
+    Java Class                                   java.time.LocalDate
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    13
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         TIME
+    SQL Type                                     TIME
+    Java Class                                   java.time.LocalTime
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    15
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         TIME
+    SQL Type                                     TIME_NS
+    Java Class                                   java.time.LocalTime
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    15
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         TIME_WITH_TIMEZONE
+    SQL Type                                     TIME WITH TIME ZONE
+    Java Class                                   java.time.OffsetTime
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    29
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP_S
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    29
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP_MS
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    29
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP_NS
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    29
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         TIMESTAMP_WITH_TIMEZONE
+    SQL Type                                     TIMESTAMP WITH TIME ZONE
+    Java Class                                   java.time.OffsetDateTime
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    35
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        11
+    Name                                         c10
+    Label                                        c10
+    Type                                         OTHER
+    SQL Type                                     INTERVAL
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+a c1         c2              c3                 c4             c5                         c6                    c7                      c8                            c9                        c10
+- ---------- --------------- ------------------ -------------- -------------------------- --------------------- ----------------------- ----------------------------- ------------------------- ----------------------
+1 2001-02-03 12:34:56.123456 12:34:56.123456789 12:34:56-08:00 2001-02-03 12:34:56.123456 2001-02-03 12:34:56.0 2001-02-03 12:34:56.123 2001-02-03 12:34:56.123456789 2001-02-03T12:34:56-08:00 1 year 2 days 03:04:05
+2 2001-03-04 23:59:59        23:59:59           12:34:56+08:00 2002-03-04 12:34:56.0      2002-03-04 12:34:56.0 2002-03-04 12:34:56.0   2002-03-04 12:34:56.0         2001-02-02T20:34:56-08:00 -6 months
+3 ?          ?               ?                  ?              ?                          ?                     ?                       ?                             ?                         ?
+-- activity count = 3
+-- 37/31 - 0 --------------------------------------------------------------
+.format csv
+-- 37/32 - 0 --------------------------------------------------------------
+SELECT * FROM TimeTable ORDER BY a;
+ResultSet Column Count                       11
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         DATE
+    SQL Type                                     DATE
+    Java Class                                   java.time.LocalDate
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    13
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         TIME
+    SQL Type                                     TIME
+    Java Class                                   java.time.LocalTime
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    15
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         TIME
+    SQL Type                                     TIME_NS
+    Java Class                                   java.time.LocalTime
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    15
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         TIME_WITH_TIMEZONE
+    SQL Type                                     TIME WITH TIME ZONE
+    Java Class                                   java.time.OffsetTime
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    29
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP_S
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    29
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP_MS
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    29
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP_NS
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    29
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         TIMESTAMP_WITH_TIMEZONE
+    SQL Type                                     TIMESTAMP WITH TIME ZONE
+    Java Class                                   java.time.OffsetDateTime
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    35
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        11
+    Name                                         c10
+    Label                                        c10
+    Type                                         OTHER
+    SQL Type                                     INTERVAL
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+a,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10
+1,2001-02-03,12:34:56.123456,12:34:56.123456789,12:34:56-08:00,2001-02-03 12:34:56.123456,2001-02-03 12:34:56.0,2001-02-03 12:34:56.123,2001-02-03 12:34:56.123456789,2001-02-03T12:34:56-08:00,1 year 2 days 03:04:05
+2,2001-03-04,23:59:59,23:59:59,12:34:56+08:00,2002-03-04 12:34:56.0,2002-03-04 12:34:56.0,2002-03-04 12:34:56.0,2002-03-04 12:34:56.0,2001-02-02T20:34:56-08:00,-6 months
+3,,,,,,,,,,
+-- activity count = 3
+-- 38/32 - 0 --------------------------------------------------------------
+.format json -p on
+-- 38/33 - 0 --------------------------------------------------------------
+SELECT * FROM TimeTable ORDER BY a;
+ResultSet Column Count                       11
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         DATE
+    SQL Type                                     DATE
+    Java Class                                   java.time.LocalDate
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    13
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         TIME
+    SQL Type                                     TIME
+    Java Class                                   java.time.LocalTime
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    15
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         TIME
+    SQL Type                                     TIME_NS
+    Java Class                                   java.time.LocalTime
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    15
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         TIME_WITH_TIMEZONE
+    SQL Type                                     TIME WITH TIME ZONE
+    Java Class                                   java.time.OffsetTime
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        6
+    Name                                         c5
+    Label                                        c5
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    29
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        7
+    Name                                         c6
+    Label                                        c6
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP_S
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    29
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        8
+    Name                                         c7
+    Label                                        c7
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP_MS
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    29
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        9
+    Name                                         c8
+    Label                                        c8
+    Type                                         TIMESTAMP
+    SQL Type                                     TIMESTAMP_NS
+    Java Class                                   java.sql.Timestamp
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    29
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        10
+    Name                                         c9
+    Label                                        c9
+    Type                                         TIMESTAMP_WITH_TIMEZONE
+    SQL Type                                     TIMESTAMP WITH TIME ZONE
+    Java Class                                   java.time.OffsetDateTime
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    35
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        11
+    Name                                         c10
+    Label                                        c10
+    Type                                         OTHER
+    SQL Type                                     INTERVAL
+    Java Class                                   java.lang.String
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : "2001-02-03",
+		"c2" : "12:34:56.123456",
+		"c3" : "12:34:56.123456789",
+		"c4" : "12:34:56-08:00",
+		"c5" : "2001-02-03 12:34:56.123456",
+		"c6" : "2001-02-03 12:34:56.0",
+		"c7" : "2001-02-03 12:34:56.123",
+		"c8" : "2001-02-03 12:34:56.123456789",
+		"c9" : "2001-02-03T12:34:56-08:00",
+		"c10" : "1 year 2 days 03:04:05"
+	},
+	{
+		"a" : 2,
+		"c1" : "2001-03-04",
+		"c2" : "23:59:59",
+		"c3" : "23:59:59",
+		"c4" : "12:34:56+08:00",
+		"c5" : "2002-03-04 12:34:56.0",
+		"c6" : "2002-03-04 12:34:56.0",
+		"c7" : "2002-03-04 12:34:56.0",
+		"c8" : "2002-03-04 12:34:56.0",
+		"c9" : "2001-02-02T20:34:56-08:00",
+		"c10" : "-6 months"
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null,
+		"c4" : null,
+		"c5" : null,
+		"c6" : null,
+		"c7" : null,
+		"c8" : null,
+		"c9" : null,
+		"c10" : null
+	}
+]
+-- activity count = 3
+-- 39/33 - 0 --------------------------------------------------------------
+
+DROP TABLE TimeTable;
+-- 40/33 - 0 --------------------------------------------------------------
+
+CREATE TABLE OtherTable
+(
+	a  INTEGER,
+	c1 JSON,
+	c2 UUID,
+	c3 VARIANT
+);
+-- 41/33 - 0 --------------------------------------------------------------
+.format table
+-- 41/34 - 0 --------------------------------------------------------------
+.desc OtherTable
+column_name column_type null key  default extra
+----------- ----------- ---- ---- ------- -----
+a           INTEGER     YES  ?    ?       ?
+c1          JSON        YES  ?    ?       ?
+c2          UUID        YES  ?    ?       ?
+c3          VARIANT     YES  ?    ?       ?
+-- 41/35 - 0 --------------------------------------------------------------
+.desc -s OtherTable
+CREATE TABLE OtherTable(a INTEGER, c1 JSON, c2 UUID, c3 VARIANT);
+-- 41/36 - 0 --------------------------------------------------------------
+
+INSERT INTO OtherTable VALUES (1, '{"a":[1,2]}', '12345678-1234-1234-1234-123456789abc', 42);
+-- success. update count = 1
+-- 42/36 - 0 --------------------------------------------------------------
+INSERT INTO OtherTable VALUES (2, '[]', '87654321-4321-4321-4321-cba987654321', 'abc');
+-- success. update count = 1
+-- 43/36 - 0 --------------------------------------------------------------
+INSERT INTO OtherTable VALUES (3, NULL, NULL, NULL);
+-- success. update count = 1
+-- 44/36 - 0 --------------------------------------------------------------
+
+.format table
+-- 44/37 - 0 --------------------------------------------------------------
+SELECT * FROM OtherTable ORDER BY a;
+ResultSet Column Count                       4
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         OTHER
+    SQL Type                                     JSON
+    Java Class                                   org.duckdb.JsonNode
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         OTHER
+    SQL Type                                     UUID
+    Java Class                                   java.util.UUID
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         OTHER
+    SQL Type                                     VARIANT
+    Java Class                                   java.lang.Object
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+a c1          c2                                   c3
+- ----------- ------------------------------------ ----
+1 {"a":[1,2]} 12345678-1234-1234-1234-123456789abc 42
+2 []          87654321-4321-4321-4321-cba987654321 abc
+3 ?           ?                                    ?
+-- activity count = 3
+-- 45/37 - 0 --------------------------------------------------------------
+.format csv
+-- 45/38 - 0 --------------------------------------------------------------
+SELECT * FROM OtherTable ORDER BY a;
+ResultSet Column Count                       4
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         OTHER
+    SQL Type                                     JSON
+    Java Class                                   org.duckdb.JsonNode
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         OTHER
+    SQL Type                                     UUID
+    Java Class                                   java.util.UUID
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         OTHER
+    SQL Type                                     VARIANT
+    Java Class                                   java.lang.Object
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+a,c1,c2,c3
+1,"{""a"":[1,2]}",12345678-1234-1234-1234-123456789abc,42
+2,[],87654321-4321-4321-4321-cba987654321,abc
+3,,,
+-- activity count = 3
+-- 46/38 - 0 --------------------------------------------------------------
+.format json -p on
+-- 46/39 - 0 --------------------------------------------------------------
+SELECT * FROM OtherTable ORDER BY a;
+ResultSet Column Count                       4
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         OTHER
+    SQL Type                                     JSON
+    Java Class                                   org.duckdb.JsonNode
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         OTHER
+    SQL Type                                     UUID
+    Java Class                                   java.util.UUID
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         OTHER
+    SQL Type                                     VARIANT
+    Java Class                                   java.lang.Object
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    0
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+-- success --
+[
+	{
+		"a" : 1,
+		"c1" : {
+			"a" : [
+				1,
+				2
+			]
+		},
+		"c2" : "12345678-1234-1234-1234-123456789abc",
+		"c3" : 42
+	},
+	{
+		"a" : 2,
+		"c1" : [],
+		"c2" : "87654321-4321-4321-4321-cba987654321",
+		"c3" : "abc"
+	},
+	{
+		"a" : 3,
+		"c1" : null,
+		"c2" : null,
+		"c3" : null
+	}
+]
+-- activity count = 3
+-- 47/39 - 0 --------------------------------------------------------------
+
+DROP TABLE OtherTable;
+-- 48/39 - 0 --------------------------------------------------------------
+
+-- the largest integers
+CREATE TABLE BigTable
+(
+	a  INTEGER,
+	c1 BIGINT,
+	c2 UINTEGER,
+	c3 HUGEINT,
+	c4 UHUGEINT
+);
+-- 49/39 - 0 --------------------------------------------------------------
+INSERT INTO BigTable VALUES (1, -9223372036854775808, 0, -170141183460469231731687303715884105727, 0);
+-- success. update count = 1
+-- 50/39 - 0 --------------------------------------------------------------
+INSERT INTO BigTable VALUES (2, 9223372036854775807, 4294967295, 170141183460469231731687303715884105727, 340282366920938463463374607431768211455);
+-- success. update count = 1
+-- 51/39 - 0 --------------------------------------------------------------
+INSERT INTO BigTable VALUES (3, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 52/39 - 0 --------------------------------------------------------------
+
+.format table
+-- 52/40 - 0 --------------------------------------------------------------
+SELECT * FROM BigTable ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         BIGINT
+    SQL Type                                     BIGINT
+    Java Class                                   java.lang.Long
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    19
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         BIGINT
+    SQL Type                                     UINTEGER
+    Java Class                                   java.lang.Long
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         OTHER
+    SQL Type                                     HUGEINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    38
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         OTHER
+    SQL Type                                     UHUGEINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    38
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+-- success --
+a                   c1         c2 c3                                       c4
+- -------------------- ---------- ---------------------------------------- ---------------------------------------
+1 -9223372036854775808          0 -170141183460469231731687303715884105727 0
+2  9223372036854775807 4294967295 170141183460469231731687303715884105727  340282366920938463463374607431768211455
+3                    ?          ? ?                                        ?
+-- activity count = 3
+-- 53/40 - 0 --------------------------------------------------------------
+.format csv
+-- 53/41 - 0 --------------------------------------------------------------
+SELECT * FROM BigTable ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         a
+    Label                                        a
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        2
+    Name                                         c1
+    Label                                        c1
+    Type                                         BIGINT
+    SQL Type                                     BIGINT
+    Java Class                                   java.lang.Long
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    19
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        3
+    Name                                         c2
+    Label                                        c2
+    Type                                         BIGINT
+    SQL Type                                     UINTEGER
+    Java Class                                   java.lang.Long
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    10
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+  Index                                        4
+    Name                                         c3
+    Label                                        c3
+    Type                                         OTHER
+    SQL Type                                     HUGEINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    38
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     N
+  Index                                        5
+    Name                                         c4
+    Label                                        c4
+    Type                                         OTHER
+    SQL Type                                     UHUGEINT
+    Java Class                                   java.math.BigInteger
+    Catalog                                      
+    Schema                                       
+    Table Name                                   
+    Display Size                                 0
+    Precision                                    38
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    Y
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     N
+-- success --
+a,c1,c2,c3,c4
+1,-9223372036854775808,0,-170141183460469231731687303715884105727,0
+2,9223372036854775807,4294967295,170141183460469231731687303715884105727,340282366920938463463374607431768211455
+3,,,,
+-- activity count = 3
+-- 54/41 - 0 --------------------------------------------------------------
+
+DROP TABLE BigTable;
+-- 55/41 - 0 --------------------------------------------------------------
+
+.close
+-- 55/42 - 0 --------------------------------------------------------------

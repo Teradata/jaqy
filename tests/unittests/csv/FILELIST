@@ -16,6 +16,9 @@ csv_lob_1.sql
 csv_lob_2.sql
 csv_lob_3.sql
 csv_xml_1.sql
+duckdb_data_types.sql
+h2_data_types.sql
+mariadb_data_types.sql
 mysql_data_types.sql
 postgresql_data_types_schema.sql
 postgresql_data_types.sql

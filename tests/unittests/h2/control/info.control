@@ -1,0 +1,314 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- .info command test
+--------------------------------------------------------------------------
+.run ../common/h2_setup.sql
+-- Running script: ../common/h2_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open h2:mem:
+-- 0/2 - 0 ----------------------------------------------------------------
+.info behavior
+Name                                      Value
+----------------------------------------- -----------------------
+Catalog Term                              catalog
+Schema Term                               schema
+Procedure Term                            procedure
+NULLs are sorted high                     No
+NULLs are sorted low                      Yes
+NULLs are sorted at start                 No
+NULLs are sorted at end                   No
+NULL + non-null is NULL                   Yes
+Use local files                           Yes
+Use local file per table                  No
+Identifier quote string                   "
+Search string escape                      \
+Extra name characters                     
+Is catalog at start                       Yes
+Catalog separator                         .
+Default Transaction Isolation             Read committed
+ResultSet holdability                     Close cursors at commit
+LOB update on copy                        No
+Row ID lifetime                           ROWID_UNSUPPORTED
+Auto-commit failure closes all ResultSets No
+Auto-generated key always return          Yes
+-- 0/3 - 0 ----------------------------------------------------------------
+.info catalog
+TABLE_CAT
+---------
+UNNAMED
+-- 0/4 - 0 ----------------------------------------------------------------
+.info client
+NAME          MAX_LEN DEFAULT_VALUE DESCRIPTION VALUE
+---------- ---------- ------------- ----------- -----
+numServers 2147483647                           0
+-- 0/5 - 0 ----------------------------------------------------------------
+.info feature
+Name                                   Supported
+-------------------------------------- ---------
+All Procedures are callable            Yes
+All tables are selectable              Yes
+ALT TABLE ADD column                   Yes
+ALT TABLE DROP column                  Yes
+Column aliasing                        Yes
+CONVERT                                Yes
+Table correlation names                Yes
+Different table correlation names      No
+Expression in ORDER BY                 Yes
+ORDER BY unrelated                     Yes
+GROUP BY                               Yes
+GROUP BY unrelated                     Yes
+GROUP BY beyond select                 Yes
+LIKE escape clause                     Yes
+Multiple result set                    No
+Multple transactions                   Yes
+Non-nullable columns                   Yes
+Minimum SQL grammar                    Yes
+Core SQL grammar                       Yes
+Extended SQL grammar                   No
+SQL92 entry                            Yes
+SQL92 intermediate                     No
+SQL92 full                             No
+Integrity Enhancement Facility         Yes
+OUTER JOIN                             Yes
+Full OUTER JOIN                        No
+Limited OUTER JOIN                     Yes
+Schemas in DML                         Yes
+Schemas in procedure calls             Yes
+Schemas in table DDL                   Yes
+Schemas in index DDL                   Yes
+Schemas in privilege definitions       Yes
+Catalog in DML                         Yes
+Catalog in procedure calls             No
+Catalog in table DDL                   Yes
+Catalog in index DDL                   Yes
+Catalog in privilege definitions       Yes
+Positioned DELETE                      No
+Positioned UPDATE                      No
+SELECT FOR UPDATE                      Yes
+Stored Procedure                       No
+Subqueries in comparisons              Yes
+Subqueries in EXISTS                   Yes
+Subqueries in IN                       Yes
+Subqueries in quantified expressions   Yes
+Correlated subqueries                  Yes
+UNION                                  Yes
+UNION ALL                              Yes
+Open cursor across commits             No
+Open cursor across rollbacks           No
+Open statement across commits          Yes
+Open statement across rollbacks        Yes
+Transactions                           Yes
+DDL and DML in one transaction         No
+Only DML in one transaction            Yes
+DDL causes transaction commit          Yes
+DDL ignored in transactions            No
+Batch updates                          Yes
+Save points                            Yes
+Named parameters                       No
+Multiple open results                  No
+Get auto-generated keys                Yes
+Statement pooling                      No
+SQL Function                           Yes
+REF CURSOR                             No
+Supports Mixed Case Identifiers        No
+Stores Upper Case Identifiers          Yes
+Stores Lower Case Identifiers          No
+Stores Mixed Case Identifiers          No
+Supports Mixed Case Quoted Identifiers Yes
+Stores Upper Case Quoted Identifiers   No
+Stores Lower Case Quoted Identifiers   No
+Stores Mixed Case Quoted Identifiers   No
+-- 0/6 - 0 ----------------------------------------------------------------
+.info function
+Name                Value
+------------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Numeric functions   ABS,ACOS,ASIN,ATAN,COS,COSH,COT,SIN,SINH,TAN,TANH,ATAN2,BITAND,BITOR,BITXOR,BITNOT,BITNAND,BITNOR,BITXNOR,BITGET,BITCOUNT,LSHIFT,RSHIFT,ULSHIFT,URSHIFT,ROTATELEFT,ROTATERIGHT,MOD,CEIL,DEGREES,EXP,FLOOR,LN,LOG,LOG10,ORA_HASH,RADIANS,SQRT,PI,POWER,RAND,RANDOM_UUID,ROUND,SECURE_RAND,SIGN,ENCRYPT,DECRYPT,HASH,TRUNC,COMPRESS,EXPAND,ZERO
+String functions    ASCII,BIT_LENGTH,CHAR_LENGTH,OCTET_LENGTH,CHAR,CONCAT,CONCAT_WS,DIFFERENCE,HEXTORAW,RAWTOHEX,INSERT,LOWER,UPPER,LEFT,RIGHT,LOCATE,LPAD,RPAD,LTRIM,RTRIM,BTRIM,TRIM,REGEXP_REPLACE,REGEXP_LIKE,REGEXP_SUBSTR,REPEAT,REPLACE,SOUNDEX,SPACE,STRINGDECODE,STRINGENCODE,STRINGTOUTF8,SUBSTRING,UTF8TOSTRING,QUOTE_IDENT,XMLATTR,XMLNODE,XMLCOMMENT,XMLCDATA,XMLSTARTDOC,XMLTEXT,TO_CHAR,TRANSLATE
+System functions    ABORT_SESSION,ARRAY_GET,CARDINALITY,ARRAY_CONTAINS,ARRAY_CAT,ARRAY_APPEND,ARRAY_MAX_CARDINALITY,TRIM_ARRAY,ARRAY_SLICE,AUTOCOMMIT,CANCEL_SESSION,CASEWHEN,COALESCE,CONVERT,CURRVAL,CSVWRITE,CURRENT_SCHEMA,CURRENT_CATALOG,DATABASE_PATH,DATA_TYPE_SQL,DB_OBJECT_ID,DB_OBJECT_SQL,DECODE,DISK_SPACE_USED,SIGNAL,ESTIMATED_ENVELOPE,FILE_READ,FILE_WRITE,GREATEST,LEAST,LOCK_MODE,LOCK_TIMEOUT,MEMORY_FREE,MEMORY_USED,NEXTVAL,NULLIF,NVL2,READONLY,ROWNUM,SESSION_ID,SET,TRANSACTION_ID,TRUNCATE_VALUE,CURRENT_PATH,CURRENT_ROLE,CURRENT_USER,H2VERSION
+Date/Time functions CURRENT_DATE,CURRENT_TIME,CURRENT_TIMESTAMP,LOCALTIME,LOCALTIMESTAMP,DATEADD,DATEDIFF,DATE_TRUNC,LAST_DAY,DAYNAME,DAY_OF_MONTH,DAY_OF_WEEK,ISO_DAY_OF_WEEK,DAY_OF_YEAR,EXTRACT,FORMATDATETIME,HOUR,MINUTE,MONTH,MONTHNAME,PARSEDATETIME,QUARTER,SECOND,WEEK,ISO_WEEK,YEAR,ISO_YEAR
+-- 0/7 - 0 ----------------------------------------------------------------
+.info keyword
+CURRENT_CATALOG,CURRENT_SCHEMA,GROUPS,IF,ILIKE,KEY,LIMIT,MINUS,OFFSET,QUALIFY,REGEXP,ROWNUM,TOP,_ROWID_
+-- 0/8 - 0 ----------------------------------------------------------------
+.info limit
+Name                         Limit
+---------------------------- -----
+Max binary literal length    0
+Max character literal length 0
+Max column name length       0
+Max columns in GROUP BY      0
+Max columns in an index      0
+Max columns in ORDER BY      0
+Max columns in SELECT        0
+Max columns in a table       0
+Max connections              0
+Max cursor name length       0
+Max index length             0
+Max schema name length       0
+Max procedure name length    0
+Max catalog name length      0
+Max row size                 0
+Max row size include BLOB    No
+Max statement length         0
+Max statements               0
+Max table name length        0
+Max tables in SELECT         0
+Max user name length         0
+Max logical LOB size         0
+-- 0/9 - 0 ----------------------------------------------------------------
+.info schema
+TABLE_SCHEM        TABLE_CATALOG
+------------------ -------------
+INFORMATION_SCHEMA UNNAMED
+PUBLIC             UNNAMED
+-- 0/10 - 0 ---------------------------------------------------------------
+.info server
+Name                     Value
+------------------------ --------------------
+User                     
+URL                      jdbc:h2:mem:
+Ready only               No
+Database product name    H2
+Database product version 2.2.224 (2023-09-17)
+Database major version   2
+Database major version   2
+Driver name              H2 JDBC Driver
+Driver version           2.2.224 (2023-09-17)
+JDBC major version       4
+JDBC minor version       2
+-- 0/11 - 0 ---------------------------------------------------------------
+.info table
+TABLE_TYPE
+----------------
+BASE TABLE
+GLOBAL TEMPORARY
+LOCAL TEMPORARY
+SYNONYM
+VIEW
+-- 0/12 - 0 ---------------------------------------------------------------
+.info typemap
+JDBC Type               SQL Type                 Max Precision
+----------------------- ------------------------ -------------
+BIT                                              
+BOOLEAN                 BOOLEAN                  
+TINYINT                 TINYINT                  
+SMALLINT                SMALLINT                 
+INTEGER                 INTEGER                  
+BIGINT                  BIGINT                   
+REAL                    REAL                     
+FLOAT                                            
+DOUBLE                  DOUBLE PRECISION         
+DECIMAL                                          
+NUMERIC                 NUMERIC                  
+BINARY                  UUID                     
+VARBINARY               BINARY VARYING           
+LONGVARBINARY                                    
+BLOB                    BINARY LARGE OBJECT      
+CHAR                    CHARACTER                
+VARCHAR                 VARCHAR_IGNORECASE       
+LONGVARCHAR                                      
+CLOB                    CHARACTER LARGE OBJECT   
+NCHAR                                            
+NVARCHAR                                         
+LONGNVARCHAR                                     
+NCLOB                                            
+DATE                    DATE                     
+TIME                    TIME                     
+TIME_WITH_TIMEZONE      TIME WITH TIME ZONE      
+TIMESTAMP               TIMESTAMP                
+TIMESTAMP_WITH_TIMEZONE TIMESTAMP WITH TIME ZONE 
+DATALINK                                         
+NULL                                             
+ROWID                                            
+SQLXML                                           
+-- 0/13 - 0 ---------------------------------------------------------------
+.info importmap
+JDBC Type               SQL Type                 Max Precision
+----------------------- ------------------------ -------------
+BIT                                              
+BOOLEAN                 BOOLEAN                  
+TINYINT                 TINYINT                  
+SMALLINT                SMALLINT                 
+INTEGER                 INTEGER                  
+BIGINT                  BIGINT                   
+REAL                    REAL                     
+FLOAT                                            
+DOUBLE                  DOUBLE PRECISION         
+DECIMAL                                          
+NUMERIC                 NUMERIC                  
+BINARY                  UUID                     
+VARBINARY               BINARY VARYING           
+LONGVARBINARY                                    
+BLOB                    BINARY LARGE OBJECT      
+CHAR                    CHARACTER                
+VARCHAR                 VARCHAR_IGNORECASE       
+LONGVARCHAR                                      
+CLOB                    CHARACTER LARGE OBJECT   
+NCHAR                                            
+NVARCHAR                                         
+LONGNVARCHAR                                     
+NCLOB                                            
+DATE                    DATE                     
+TIME                    TIME                     
+TIME_WITH_TIMEZONE      TIME WITH TIME ZONE      
+TIMESTAMP               TIMESTAMP                
+TIMESTAMP_WITH_TIMEZONE TIMESTAMP WITH TIME ZONE 
+DATALINK                                         
+NULL                                             
+ROWID                                            
+SQLXML                                           
+-- 0/14 - 0 ---------------------------------------------------------------
+.format csv
+-- 0/15 - 0 ---------------------------------------------------------------
+.info type
+TYPE_NAME,DATA_TYPE,PRECISION,LITERAL_PREFIX,LITERAL_SUFFIX,CREATE_PARAMS,NULLABLE,CASE_SENSITIVE,SEARCHABLE,UNSIGNED_ATTRIBUTE,FIXED_PREC_SCALE,AUTO_INCREMENT,LOCAL_TYPE_NAME,MINIMUM_SCALE,MAXIMUM_SCALE,SQL_DATA_TYPE,SQL_DATETIME_SUB,NUM_PREC_RADIX
+TINYINT,-6,8,,,,1,FALSE,3,FALSE,FALSE,TRUE,TINYINT,0,0,,,2
+BIGINT,-5,64,,,,1,FALSE,3,FALSE,FALSE,TRUE,BIGINT,0,0,,,2
+BINARY VARYING,-3,1000000000,X',',LENGTH,1,FALSE,3,FALSE,FALSE,FALSE,BINARY VARYING,0,0,,,
+BINARY,-2,1000000000,X',',LENGTH,1,FALSE,3,FALSE,FALSE,FALSE,BINARY,0,0,,,
+UUID,-2,16,',',,1,FALSE,3,FALSE,FALSE,FALSE,UUID,0,0,,,
+CHARACTER,1,1000000000,',',LENGTH,1,TRUE,3,FALSE,FALSE,FALSE,CHARACTER,0,0,,,
+NUMERIC,2,100000,,,"PRECISION,SCALE",1,FALSE,3,FALSE,TRUE,TRUE,NUMERIC,0,32767,,,10
+DECFLOAT,2,100000,,,PRECISION,1,FALSE,3,FALSE,FALSE,TRUE,DECFLOAT,0,0,,,10
+INTEGER,4,32,,,,1,FALSE,3,FALSE,FALSE,TRUE,INTEGER,0,0,,,2
+SMALLINT,5,16,,,,1,FALSE,3,FALSE,FALSE,TRUE,SMALLINT,0,0,,,2
+REAL,7,24,,,,1,FALSE,3,FALSE,FALSE,TRUE,REAL,0,0,,,2
+DOUBLE PRECISION,8,53,,,,1,FALSE,3,FALSE,FALSE,TRUE,DOUBLE PRECISION,0,0,,,2
+CHARACTER VARYING,12,1000000000,',',LENGTH,1,TRUE,3,FALSE,FALSE,FALSE,CHARACTER VARYING,0,0,,,
+VARCHAR_IGNORECASE,12,1000000000,',',LENGTH,1,FALSE,3,FALSE,FALSE,FALSE,VARCHAR_IGNORECASE,0,0,,,
+BOOLEAN,16,1,,,,1,FALSE,3,FALSE,FALSE,FALSE,BOOLEAN,0,0,,,
+DATE,91,10,DATE ',',,1,FALSE,3,FALSE,FALSE,FALSE,DATE,0,0,,,
+TIME,92,18,TIME ',',SCALE,1,FALSE,3,FALSE,FALSE,FALSE,TIME,0,9,,,
+TIMESTAMP,93,29,TIMESTAMP ',',SCALE,1,FALSE,3,FALSE,FALSE,FALSE,TIMESTAMP,0,9,,,
+INTERVAL YEAR,1111,18,INTERVAL ',' YEAR,PRECISION,1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL YEAR,0,0,,,
+INTERVAL MONTH,1111,18,INTERVAL ',' MONTH,PRECISION,1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL MONTH,0,0,,,
+INTERVAL DAY,1111,18,INTERVAL ',' DAY,PRECISION,1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL DAY,0,0,,,
+INTERVAL HOUR,1111,18,INTERVAL ',' HOUR,PRECISION,1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL HOUR,0,0,,,
+INTERVAL MINUTE,1111,18,INTERVAL ',' MINUTE,PRECISION,1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL MINUTE,0,0,,,
+INTERVAL SECOND,1111,18,INTERVAL ',' SECOND,"PRECISION,SCALE",1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL SECOND,0,9,,,
+INTERVAL YEAR TO MONTH,1111,18,INTERVAL ',' YEAR TO MONTH,PRECISION,1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL YEAR TO MONTH,0,0,,,
+INTERVAL DAY TO HOUR,1111,18,INTERVAL ',' DAY TO HOUR,PRECISION,1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL DAY TO HOUR,0,0,,,
+INTERVAL DAY TO MINUTE,1111,18,INTERVAL ',' DAY TO MINUTE,PRECISION,1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL DAY TO MINUTE,0,0,,,
+INTERVAL DAY TO SECOND,1111,18,INTERVAL ',' DAY TO SECOND,"PRECISION,SCALE",1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL DAY TO SECOND,0,9,,,
+INTERVAL HOUR TO MINUTE,1111,18,INTERVAL ',' HOUR TO MINUTE,PRECISION,1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL HOUR TO MINUTE,0,0,,,
+INTERVAL HOUR TO SECOND,1111,18,INTERVAL ',' HOUR TO SECOND,"PRECISION,SCALE",1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL HOUR TO SECOND,0,9,,,
+INTERVAL MINUTE TO SECOND,1111,18,INTERVAL ',' MINUTE TO SECOND,"PRECISION,SCALE",1,FALSE,3,FALSE,FALSE,FALSE,INTERVAL MINUTE TO SECOND,0,9,,,
+ENUM,1111,1000000000,',',"ELEMENT [,...]",1,FALSE,3,FALSE,FALSE,FALSE,ENUM,0,0,,,
+GEOMETRY,1111,2147483647,',',"TYPE,SRID",1,FALSE,3,FALSE,FALSE,FALSE,GEOMETRY,0,0,,,
+JSON,1111,1000000000,JSON ',',LENGTH,1,TRUE,3,FALSE,FALSE,FALSE,JSON,0,0,,,
+ROW,1111,0,ROW(,),"NAME DATA_TYPE [,...]",1,FALSE,3,FALSE,FALSE,FALSE,ROW,0,0,,,
+JAVA_OBJECT,2000,1000000000,X',',LENGTH,1,FALSE,3,FALSE,FALSE,FALSE,JAVA_OBJECT,0,0,,,
+ARRAY,2003,65536,ARRAY[,],CARDINALITY,1,FALSE,3,FALSE,FALSE,FALSE,ARRAY,0,0,,,
+BINARY LARGE OBJECT,2004,2147483647,X',',LENGTH,1,FALSE,3,FALSE,FALSE,FALSE,BINARY LARGE OBJECT,0,0,,,
+CHARACTER LARGE OBJECT,2005,2147483647,',',LENGTH,1,TRUE,3,FALSE,FALSE,FALSE,CHARACTER LARGE OBJECT,0,0,,,
+TIME WITH TIME ZONE,2013,24,TIME WITH TIME ZONE ',',SCALE,1,FALSE,3,FALSE,FALSE,FALSE,TIME WITH TIME ZONE,0,9,,,
+TIMESTAMP WITH TIME ZONE,2014,35,TIMESTAMP WITH TIME ZONE ',',SCALE,1,FALSE,3,FALSE,FALSE,FALSE,TIMESTAMP WITH TIME ZONE,0,9,,,
+-- 0/16 - 0 ---------------------------------------------------------------
+.format table
+-- 0/17 - 0 ---------------------------------------------------------------
+.info user
+
+-- 0/18 - 0 ---------------------------------------------------------------
+.quit
+-- 0/19 - 0 ---------------------------------------------------------------

@@ -1,0 +1,294 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- .info command test
+--------------------------------------------------------------------------
+.run ../common/duckdb_setup.sql
+-- Running script: ../common/duckdb_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open duckdb:
+-- 0/2 - 0 ----------------------------------------------------------------
+.info behavior
+Name                          Value
+----------------------------- ---------------
+Catalog Term                  catalog
+Schema Term                   schema
+Procedure Term                procedure
+NULLs are sorted high         No
+NULLs are sorted low          No
+NULLs are sorted at start     No
+NULLs are sorted at end       Yes
+NULL + non-null is NULL       Yes
+Use local files               Yes
+Use local file per table      No
+Identifier quote string       "
+Search string escape          \
+Extra name characters         
+Is catalog at start           Yes
+Catalog separator             .
+Default Transaction Isolation Repeatable read
+-- 0/3 - 0 ----------------------------------------------------------------
+.info catalog
+TABLE_CAT
+---------
+memory
+system
+temp
+-- 0/4 - 0 ----------------------------------------------------------------
+.info client
+-- failure 0: getClientInfoProperties
+-- 0/5 - 0 ----------------------------------------------------------------
+.info feature
+Name                                   Supported
+-------------------------------------- ---------
+All Procedures are callable            No
+All tables are selectable              Yes
+ALT TABLE ADD column                   Yes
+ALT TABLE DROP column                  Yes
+Column aliasing                        Yes
+CONVERT                                No
+Table correlation names                Yes
+Different table correlation names      No
+Expression in ORDER BY                 Yes
+ORDER BY unrelated                     Yes
+GROUP BY                               Yes
+GROUP BY unrelated                     Yes
+GROUP BY beyond select                 Yes
+LIKE escape clause                     Yes
+Multiple result set                    No
+Multple transactions                   Yes
+Non-nullable columns                   Yes
+Minimum SQL grammar                    Yes
+Core SQL grammar                       Yes
+Extended SQL grammar                   Yes
+SQL92 entry                            Yes
+SQL92 intermediate                     Yes
+SQL92 full                             Yes
+Integrity Enhancement Facility         No
+OUTER JOIN                             Yes
+Full OUTER JOIN                        Yes
+Limited OUTER JOIN                     Yes
+Schemas in DML                         Yes
+Schemas in procedure calls             Yes
+Schemas in table DDL                   Yes
+Schemas in index DDL                   Yes
+Schemas in privilege definitions       No
+Catalog in DML                         Yes
+Catalog in procedure calls             No
+Catalog in table DDL                   Yes
+Catalog in index DDL                   Yes
+Catalog in privilege definitions       No
+Positioned DELETE                      No
+Positioned UPDATE                      No
+SELECT FOR UPDATE                      No
+Stored Procedure                       No
+Subqueries in comparisons              Yes
+Subqueries in EXISTS                   Yes
+Subqueries in IN                       Yes
+Subqueries in quantified expressions   Yes
+Correlated subqueries                  Yes
+UNION                                  Yes
+UNION ALL                              Yes
+Open cursor across commits             No
+Open cursor across rollbacks           No
+Open statement across commits          No
+Open statement across rollbacks        No
+Transactions                           Yes
+DDL and DML in one transaction         Yes
+Only DML in one transaction            No
+DDL causes transaction commit          No
+DDL ignored in transactions            No
+Batch updates                          Yes
+Save points                            No
+Named parameters                       No
+Multiple open results                  Yes
+Get auto-generated keys                No
+Statement pooling                      No
+SQL Function                           No
+REF CURSOR                             No
+Supports Mixed Case Identifiers        Yes
+Stores Upper Case Identifiers          No
+Stores Lower Case Identifiers          No
+Stores Mixed Case Identifiers          Yes
+Supports Mixed Case Quoted Identifiers Yes
+Stores Upper Case Quoted Identifiers   No
+Stores Lower Case Quoted Identifiers   No
+Stores Mixed Case Quoted Identifiers   Yes
+-- 0/6 - 0 ----------------------------------------------------------------
+-- the order of these is different each time
+-- ignore begin
+.info function
+Name                Value
+------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Numeric functions   isinf,isnan,*,make_timestamp,to_quarters,to_years,regr_r2,bit_xor,ntile,atan2,acos,|,multiply,^,subtract,to_days,sem,arg_min,range,cot,decimal_division,acosh,@,-,to_seconds,var_pop,skewness,regr_sxy,avg,bit_and,to_hours,to_weeks,sum,arg_min_null,bit_or,bit_count,degrees,%,log2,make_date,make_timestamptz,roundbankers,tan,product,decimal_average,favg,fsum,kahan_sum,equi_width_bins,log,__internal_compress_integral_usmallint,to_base,sum_no_overflow,stddev,argmin,regr_sxx,regr_count,arg_max_null,kurtosis,cos,cosh,divide,gcd,hex,power,signbit,to_hex,covar_pop,generate_series,atanh,even,format_bytes,gamma,lcm,&,log10,make_time,sqrt,to_binary,sumkahan,regr_syy,regr_avgx,arg_min_nulls_last,corr,kurtosis_pop,bar,fmod,>>,<<,make_timestamp_ns,to_months,variance,stddev_pop,regr_intercept,lttb,repeat_row,cbrt,isfinite,round_even,setseed,sign,trunc,regr_avgy,first,asinh,exp,floor,add,/,**,pow,var_samp,approx_quantile,stddev_samp,arg_max,epoch_ms,formatReadableSize,~,sinh,xor,to_minutes,asin,sin,to_centuries,to_timestamp,mean,bitstring_agg,max_by,covar_samp,ceil,ceiling,atan,greatest_common_divisor,+,tanh,to_millennia,argmax,regr_slope,least_common_multiple,lgamma,abs,//,ln,nextafter,__internal_compress_integral_utinyint,to_decades,to_milliseconds,last,arbitrary,mad,bin,formatReadableDecimalSize,make_timestamp_ms,mod,radians,__internal_compress_integral_uinteger,round,sleep_ms,to_microseconds,any_value,reservoir_quantile,arg_max_nulls_last,quantile_cont,min_by,
+String functions    read_csv_auto,create_external_resource,read_json_objects,collate_bal,collate_de,collate_fa_af,collate_fo,collate_fr_ca,collate_ig,collate_smn,icu_collate_fi,icu_collate_fr_ca,icu_collate_kn,icu_collate_nb_no,icu_collate_pa_in,icu_collate_sr_rs,bitstring,icu_collate_yi,json_keys,json_value,regexp_full_match,repeat,strlen,collate_as,collate_it,collate_my,collate_nso,collate_sa,collate_sr_rs,collate_te,collate_uz,collate_wae,ascii,date_sub,format,icu_collate_de,icu_collate_en_us,icu_collate_et,icu_collate_ha,icu_collate_hsb,icu_collate_ja,icu_collate_km,icu_collate_nn,icu_collate_sv,icu_collate_zh_cn,json_extract_path,lcase,~~*,lpad,__internal_compress_string_hugeint,right,bin,collate_am,collate_en_us,collate_he,collate_ka,collate_st,collate_zh_tw,icu_collate_dsb,icu_collate_dz,icu_collate_gl,icu_collate_lo,icu_collate_se,icu_collate_sr_me,icu_collate_zh,icu_collate_zu,in_search_path,->>,parse_dirpath,regexp_replace,starts_with,strip_accents,unicode,url_encode,arg_max_nulls_last,min_by,destroy_external_resource,read_ndjson_auto,parquet_kv_metadata,read_json_objects_auto,collate_bg,collate_dz,collate_ha,collate_hsb,collate_kk,collate_lo,collate_mk,collate_no,collate_pl,collate_ps,collate_sgs,collate_sv,from_hex,icu_collate_fa_af,icu_collate_fo,icu_collate_hr,icu_collate_hu,icu_collate_ml,icu_collate_sk,icu_collate_sr,icu_collate_tn,icu_collate_zh_mo,make_type,ord,__internal_compress_string_utinyint,regexp_matches,sha1,string_split,string_to_array,translate,variant_group_object,copy_database,collate_be,collate_blo,collate_en,collate_fi,collate_fil,collate_fy,collate_hr,collate_hu,collate_kl,collate_ml,collate_ro,collate_zh_mo,concat_ws,current_setting,icu_collate_as,icu_collate_bg,icu_collate_blo,icu_collate_chr,icu_collate_id,icu_collate_is,icu_collate_it,icu_collate_kok,icu_collate_st,icu_collate_tk,json_array_length,list_extract,__internal_compress_string_uinteger,split,str_split,st_geomfromgeojson,substring,substring_grapheme,try_strptime,argmin,arg_max_null,storage_info,sniff_csv,json_tree,parquet_file_metadata,read_ndjson,query,read_csv,collate_aa,collate_bs,collate_de_at,collate_es,collate_fa,collate_fr,collate_he_il,collate_ja,collate_lv,collate_mr,getvariable,hex,icu_collate_ceb,icu_collate_he,icu_collate_my,icu_collate_nso,icu_collate_sl,icu_collate_smn,icu_collate_te,icu_collate_vi,icu_collate_wae,icu_collate_zh_hk,length,ltrim,md5,nextval,parse_filename,rtrim,strptime,to_hex,table_info,read_text,glob,parquet_bloom_probe,parquet_scan,collate_ca,collate_cu,collate_dsb,collate_ku,collate_nb_no,collate_om,collate_or,collate_ru,collate_tr,collate_yo,collate_zh_cn,datepart,date_diff,encode,icu_collate_ar_sa,icu_collate_cs,icu_collate_gu,icu_collate_ku,icu_collate_om,icu_collate_ro,icu_collate_si,icu_collate_th,ilike_escape,json_transform_strict,len,!~~*,__internal_compress_string_uhugeint,setval,write_log,duckdb_table_sample,collate_bo,collate_cy,collate_hi,collate_kok,collate_nb,collate_pa,collate_sr,collate_tk,collate_tn,collate_ug,contains,icu_collate_aa,icu_collate_ar,icu_collate_bn,icu_collate_da,icu_collate_el,icu_collate_ff,icu_collate_fr,icu_collate_pl,icu_collate_ps,icu_collate_ssy,replace,rpad,string_split_regex,strpos,to_binary,arg_min_nulls_last,which_secret,register_external_resource_type,parquet_metadata,read_json,query_table,bit_length,collate_ar_sa,collate_az,collate_da,collate_el,collate_ff,collate_ga,collate_gu,collate_lkt,collate_nl,collate_vo,icu_collate_af,icu_collate_be,icu_collate_de_at,icu_collate_en,icu_collate_ka,icu_collate_ru,icu_collate_sq,icu_collate_xh,icu_collate_yo,json_extract,json_serialize_sql,left_grapheme,levenshtein,list_element,~~,not_like_escape,regexp_extract_all,right_grapheme,arg_min_null,add_grammar_extension,enable_profiling,pragma_table_info,collate_ee,collate_is,collate_lb,collate_lij,collate_noaccent,collate_sr_me,collate_ta,collate_yi,collate_zh_sg,array_extract,icu_collate_az,icu_collate_br,icu_collate_ca,icu_collate_lb,icu_collate_mr,icu_collate_sw,icu_collate_ta,icu_collate_uz,jaccard,json_extract_path_text,json_type,parse_duckdb_log_message,parse_path,strftime,upper,enable_logging,force_checkpoint,read_json_auto,collate_cs,collate_gl,collate_haw,collate_id,collate_id_id,collate_lt,collate_uk,collate_xh,collate_zu,currval,datesub,datetrunc,ends_with,from_base64,hive_partition_component,icu_collate_cy,icu_collate_ga,icu_collate_hy,icu_collate_ky,icu_collate_lt,icu_collate_mk,icu_collate_mn,icu_collate_nb,icu_collate_no,icu_collate_or,icu_collate_sgs,icu_collate_tr,icu_collate_vo,json_structure,left,not_ilike_escape,position,prefix,__internal_compress_string_usmallint,regexp_extract,reverse,url_decode,arg_max,remove_grammar_extension,read_parquet,parquet_page_index,collate_bn,collate_ms,collate_si,collate_wo,date_trunc,editdist3,from_json_strict,hamming,icu_collate_ee,icu_collate_eo,icu_collate_kl,icu_collate_ko,icu_collate_noaccent,icu_collate_zh_tw,jaro_winkler_similarity,json_valid,like_escape,~~~,path_join,printf,regexp_escape,trim,checkpoint,json_each,pragma_storage_info,collate_br,collate_kn,collate_ne,collate_nn,collate_pt,collate_sk,collate_sq,collate_ssy,from_binary,from_json,icu_collate_am,icu_collate_lv,icu_collate_sr_ba,icu_collate_wo,length_grapheme,nfc_normalize,parse_formatted_bytes,sha256,ucase,icu_collate_ur,max_by,import_database,json_execute_serialized_sql,parquet_full_metadata,pragma_metadata_info,read_duckdb,read_blob,collate_ceb,collate_eo,collate_ln,collate_mt,collate_sw,collate_th,collate_ur,collate_zh_hk,datediff,icu_collate_bal,icu_collate_fil,icu_collate_haw,icu_collate_ln,icu_collate_ms,icu_collate_ne,icu_collate_nl,json_contains,json_serialize_plan,!~~,overlay,regexp_split_to_array,__internal_compress_string_ubigint,str_split_regex,suffix,argmax,deregister_external_resource,register_external_resource,read_ndjson_objects,pragma_show,icu_collate_lkt,character_length,char_length,collate_hy,collate_km,collate_ko,collate_ky,collate_mn,collate_se,collate_to,collate_zh,date_part,error,icu_collate_bo,icu_collate_es,icu_collate_he_il,icu_collate_ug,icu_sort_key,json_exists,json_transform,lower,^@,substr,unbin,add_parquet_key,show,parquet_schema,collate_af,collate_ar,collate_chr,collate_et,collate_pa_in,collate_sl,collate_sr_ba,collate_vi,damerau_levenshtein,icu_collate_bs,icu_collate_cu,icu_collate_fa,icu_collate_fy,icu_collate_hi,icu_collate_id_id,icu_collate_ig,icu_collate_kk,icu_collate_lij,icu_collate_mt,icu_collate_pa,icu_collate_pt,icu_collate_sa,icu_collate_to,icu_collate_uk,icu_collate_zh_sg,instr,jaro_similarity,json_extract_string,md5_number,mismatches,parse_dirname,timezone,unhex,arg_min,
+System functions    duckdb_connection_count,duckdb_types,force_checkpoint,current_query,add,pi,uuidv4,platform,disable_object_cache,inet_client_port,pragma_platform,get_current_time,array_concat,count_star,enable_progress_bar,disable_progress_bar,pg_postmaster_start_time,inet_server_port,duckdb_functions,duckdb_live_query_metrics,duckdb_tables,duckdb_variables,array_zip,current_transaction_id,to_json,uuidv7,verify_parallelism,enable_object_cache,disable_verification,duckdb_coordinate_systems,duckdb_indexes,now,version,enable_profiling,enable_profile,duckdb_profiling_settings,dense_rank,disable_logging,duckdb_columns,duckdb_constraints,duckdb_dependencies,duckdb_grammar_extensions,array_cat,list_concat,row,uuid,enable_checkpoint_on_shutdown,user,duckdb_optimizers,pragma_version,array_value,array_to_json,list_pack,today,union_value,show_tables,database_list,duckdb_external_file_cache,duckdb_secret_type_parameters,json_quote,show_tables_expanded,extension_versions,enable_print_progress_bar,session_user,checkpoint,duckdb_databases,duckdb_eviction_queues,duckdb_extension_repositories,seq_scan,duckdb_temporary_files,duckdb_triggers,current_connection_id,current_database,current_localtimestamp,json_array,list_cat,map,struct_concat,unpivot_list,disable_profile,current_user,inet_client_addr,duckdb_approx_database_count,duckdb_external_resource_types,duckdb_log_contexts,pragma_database_size,pragma_metadata_info,+,functions,current_role,inet_server_addr,cume_dist,arrow_scan,duckdb_keywords,truncate_duckdb_logs,icu_calendar_names,current_query_id,random,pg_my_temp_schema,disable_profiling,duckdb_dialects,duckdb_extensions,disable_print_progress_bar,arrow_scan_dumb,duckdb_prepared_statements,duckdb_secret_types,pragma_user_agent,current_localtime,map_concat,row_to_json,struct_pack,collations,database_size,pg_conf_load_time,duckdb_schemas,duckdb_sequences,current_schema,gen_random_uuid,get_current_timestamp,txid_current,disable_verify_parallelism,current_catalog,rank_dense,percent_rank,duckdb_available_metrics,duckdb_views,json_object,list_value,list_zip,show_databases,enable_verification,disable_optimizer,rank,pg_timezone_names,user_agent,metadata_info,disable_checkpoint_on_shutdown,row_number,duckdb_memory,pragma_collations,current_date,transaction_timestamp,count,enable_optimizer,
+Date/Time functions dayname,dayofyear,add,minute,timezone_hour,approx_quantile,arg_max,dayofmonth,epoch,era,monthname,arg_min_null,julian,timezone_minute,age,millennium,millisecond,nanosecond,subtract,timezone,arg_min,json_copy_strftime_if_timestamp,isfinite,month,second,week,timetz_byte_comparable,day,epoch_ms,hour,microsecond,weekday,range,decade,epoch_us,isoyear,-,yearweek,avg,epoch_ns,+,quarter,weekofyear,argmax,mad,generate_series,last_day,arg_min_nulls_last,century,strftime,lttb,dayofweek,mean,max_by,isinf,arg_max_nulls_last,quantile_cont,min_by,equi_width_bins,isodow,year,argmin,arg_max_null,
+-- 0/7 - 0 ----------------------------------------------------------------
+.info keyword
+with,where,unique,true,trailing,to,then,table,summarize,some,select,returning,qualify,primary,window,placing,using,pivot_wider,pivot,order,not,lateral,intersect,or,array,on,variadic,initially,in,group,default,having,from,unpivot,desc,offset,null,analyse,column,fetch,pivot_longer,limit,both,false,collate,except,else,constraint,do,foreign,create,cast,describe,check,leading,asymmetric,asc,when,distinct,case,as,for,deferrable,symmetric,references,only,show,any,analyze,into,and,lambda,end,union,all,zone,wrapper,without,within,whitespace,week,version,varying,variable,value,validate,valid,unlogged,unencrypted,type,truncate,text,temp,tablespace,system,uncommitted,sysid,strict,stored,stdout,temporary,statistics,statement,start,standalone,sorted,skip,share,stable,serializable,sequences,sequence,secret,second,scroll,sample,rule,rows,role,revoke,returns,restrict,resource,views,replace,release,relative,ties,register,refresh,referencing,use,range,subscription,quote,program,procedure,procedural,prior,preserve,prepared,preceding,view,policy,persistent,percent,until,scope,partitioned,partition,savepoint,partial,parser,recursive,privileges,parallel,copy,overriding,year,options,trigger,option,old,nowait,new,cycle,move,locked,months,hours,minvalue,plans,minute,milliseconds,delimiter,others,microsecond,commit,materialized,match,lock,location,sets,macro,source,label,local,load,backward,listen,prepare,logged,volatile,csv,level,validator,key,isolation,instead,nothing,matched,target,insert,input,inline,excluding,no,inherits,inherit,immediate,indexes,escape,index,cursor,notify,increment,admin,including,declare,include,sql,quarter,import,ignore,user,if,minutes,header,oids,handler,schemas,groups,grant,cascade,millennia,simple,security,resources,global,function,forward,maxvalue,error,following,next,tables,external,language,extensions,cascaded,object,passing,filter,large,seconds,export_state,explain,replica,recheck,exact,depends,exclusive,encrypted,install,each,mode,domain,document,definer,session,double,discard,disable,microseconds,century,implicit,work,dictionary,detach,owned,millisecond,granted,trusted,destroy,cube,xml,delimiters,set,deferred,transaction,drop,virtual,reindex,defaults,storage,off,over,yes,decade,execute,committed,disconnect,deallocate,last,names,days,server,day,force,write,read,database,vacuum,data,exclude,invoker,operator,abort,configuration,cost,hour,conversion,ordinality,similarity,millennium,of,snapshot,constraints,template,insensitive,enum,continue,unlisten,quarters,nearest,respect,assignment,owner,characteristics,types,transform,connection,repeatable,attribute,connect,unknown,conflict,delete,begin,checkpoint,compression,nulls,comments,strip,distance,search,cache,comment,cluster,close,absolute,chain,catalog,secure,export,decades,centuries,stdin,aggregate,content,json,reassign,action,merge,add,identity,unbounded,password,first,ref,current,extension,restart,name,mapping,rename,publication,after,reset,assertion,alter,class,call,update,rollback,method,approx,leakproof,also,immutable,hold,encoding,month,weeks,schema,enable,functions,rollup,access,pragma,called,family,event,years,always,attach,before,tuple,unpack,tablesample,verbose,struct,similar,semi,right,overlaps,natural,positional,collation,map,isnull,is,join,inner,try_cast,by,ilike,authorization,glob,generated,full,cross,outer,asof,freeze,notnull,like,columns,at,binary,left,concurrently,anti,xmltable,xmlnamespaces,xmlforest,xmlexists,map,tuple,trim,xmlparse,xmlconcat,timestamp,substring,setof,row,time,precision,position,bit,overlay,xmlelement,out,numeric,interval,nullif,try_cast,grouping_id,values,integer,nchar,struct,national,varchar,grouping,treat,int,char,inout,decimal,between,exists,dec,generated,xmlserialize,xmlattributes,float,xmlpi,character,real,none,extract,bigint,smallint,xmlroot,boolean,columns,coalesce,
+-- 0/8 - 0 ----------------------------------------------------------------
+-- ignore end
+.info limit
+Name                         Limit
+---------------------------- -----
+Max binary literal length    0
+Max character literal length 0
+Max column name length       0
+Max columns in GROUP BY      0
+Max columns in an index      0
+Max columns in ORDER BY      0
+Max columns in SELECT        0
+Max columns in a table       0
+Max connections              0
+Max cursor name length       0
+Max index length             0
+Max schema name length       0
+Max procedure name length    0
+Max catalog name length      0
+Max row size                 0
+Max row size include BLOB    No
+Max statement length         0
+Max statements               0
+Max table name length        0
+Max tables in SELECT         0
+Max user name length         0
+Max logical LOB size         0
+-- 0/9 - 0 ----------------------------------------------------------------
+.info schema
+TABLE_SCHEM        TABLE_CATALOG
+------------------ -------------
+main               memory
+information_schema system
+main               system
+pg_catalog         system
+main               temp
+-- 0/10 - 0 ---------------------------------------------------------------
+.info server
+Name                     Value
+------------------------ ------------
+User                     
+URL                      jdbc:duckdb:
+Ready only               No
+Database product name    DuckDB
+Database product version v2.0.1
+Database major version   1
+Database major version   0
+Driver name              DuckDBJ
+Driver version           1.0
+JDBC major version       1
+JDBC minor version       0
+-- 0/11 - 0 ---------------------------------------------------------------
+.info table
+TABLE_TYPE
+---------------
+LOCAL TEMPORARY
+SYSTEM VIEW
+TABLE
+VIEW
+-- 0/12 - 0 ---------------------------------------------------------------
+.info typemap
+JDBC Type               SQL Type                 Max Precision
+----------------------- ------------------------ -------------
+BIT                     BOOLEAN                  
+BOOLEAN                 BOOLEAN                  
+TINYINT                 TINYINT                  
+SMALLINT                SMALLINT                 
+INTEGER                 INTEGER                  
+BIGINT                  BIGINT                   
+REAL                    REAL                     
+FLOAT                   FLOAT                    
+DOUBLE                  DOUBLE                   
+DECIMAL                 DECIMAL                  
+NUMERIC                 DECIMAL                  
+BINARY                  BLOB                     
+VARBINARY               BLOB                     
+LONGVARBINARY           BLOB                     
+BLOB                    BLOB                     
+CHAR                    VARCHAR                  
+VARCHAR                 VARCHAR                  
+LONGVARCHAR             VARCHAR                  
+CLOB                    VARCHAR                  
+NCHAR                   VARCHAR                  
+NVARCHAR                VARCHAR                  
+LONGNVARCHAR            VARCHAR                  
+NCLOB                   VARCHAR                  
+DATE                    DATE                     
+TIME                    TIME                     
+TIME_WITH_TIMEZONE      TIME WITH TIME ZONE      
+TIMESTAMP               TIMESTAMP                
+TIMESTAMP_WITH_TIMEZONE TIMESTAMP WITH TIME ZONE 
+DATALINK                                         
+NULL                                             
+ROWID                                            
+SQLXML                                           
+-- 0/13 - 0 ---------------------------------------------------------------
+.info importmap
+JDBC Type               SQL Type                 Max Precision
+----------------------- ------------------------ -------------
+BIT                     BOOLEAN                  
+BOOLEAN                 BOOLEAN                  
+TINYINT                 TINYINT                  
+SMALLINT                SMALLINT                 
+INTEGER                 INTEGER                  
+BIGINT                  BIGINT                   
+REAL                    REAL                     
+FLOAT                   FLOAT                    
+DOUBLE                  DOUBLE                   
+DECIMAL                 DECIMAL                  
+NUMERIC                 DECIMAL                  
+BINARY                  BLOB                     
+VARBINARY               BLOB                     
+LONGVARBINARY           BLOB                     
+BLOB                    BLOB                     
+CHAR                    VARCHAR                  
+VARCHAR                 VARCHAR                  
+LONGVARCHAR             VARCHAR                  
+CLOB                    VARCHAR                  
+NCHAR                   VARCHAR                  
+NVARCHAR                VARCHAR                  
+LONGNVARCHAR            VARCHAR                  
+NCLOB                   VARCHAR                  
+DATE                    DATE                     
+TIME                    TIME                     
+TIME_WITH_TIMEZONE      TIME WITH TIME ZONE      
+TIMESTAMP               TIMESTAMP                
+TIMESTAMP_WITH_TIMEZONE TIMESTAMP WITH TIME ZONE 
+DATALINK                                         
+NULL                                             
+ROWID                                            
+SQLXML                                           
+-- 0/14 - 0 ---------------------------------------------------------------
+.format csv
+-- 0/15 - 0 ---------------------------------------------------------------
+.info type
+TYPE_NAME,DATA_TYPE,PRECISION,LITERAL_PREFIX,LITERAL_SUFFIX,CREATE_PARAMS,NULLABLE,CASE_SENSITIVE,SEARCHABLE,UNSIGNED_ATTRIBUTE,FIXED_PREC_SCALE,AUTO_INCREMENT,LOCAL_TYPE_NAME,MINIMUM_SCALE,MAXIMUM_SCALE,SQL_DATA_TYPE,SQL_DATETIME_SUB,NUM_PREC_RADIX
+BOOLEAN,-7,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+TINYINT,-6,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+SMALLINT,5,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+INTEGER,4,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+BIGINT,-5,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+BIGINT,-5,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+FLOAT,6,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+REAL,7,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+DOUBLE,8,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+DECIMAL,2,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+DECIMAL,3,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+VARCHAR,1,0,,,,2,true,1,false,false,false,,0,0,0,0,10
+VARCHAR,12,0,,,,2,true,1,false,false,false,,0,0,0,0,10
+VARCHAR,-1,0,,,,2,true,1,false,false,false,,0,0,0,0,10
+DATE,91,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+TIME,92,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+TIMESTAMP,93,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+BLOB,-2,0,,,,2,true,1,false,false,false,,0,0,0,0,10
+BLOB,-3,0,,,,2,true,1,false,false,false,,0,0,0,0,10
+BLOB,-4,0,,,,2,true,1,false,false,false,,0,0,0,0,10
+NULL,-4,0,,,,2,true,2,false,false,false,,0,0,0,0,10
+-- 0/16 - 0 ---------------------------------------------------------------
+.format table
+-- 0/17 - 0 ---------------------------------------------------------------
+.info user
+
+-- 0/18 - 0 ---------------------------------------------------------------
+.quit
+-- 0/19 - 0 ---------------------------------------------------------------

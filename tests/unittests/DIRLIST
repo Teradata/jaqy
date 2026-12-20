@@ -4,10 +4,13 @@ commands
 csv
 debug
 derby
+duckdb
 excel
 format
 general
+h2
 json
+mariadb
 mysql
 parquet
 pipe

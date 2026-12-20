@@ -1,0 +1,332 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- export and import MariaDB data types
+--------------------------------------------------------------------------
+.run ../common/mariadb_setup.sql
+-- Running script: ../common/mariadb_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open -u root mariadb://localhost:3307/
+-- 0/2 - 0 ----------------------------------------------------------------
+USE vagrant;
+-- success. update count = 0
+-- 1/2 - 0 ----------------------------------------------------------------
+.format csv
+-- 1/3 - 0 ----------------------------------------------------------------
+
+-- MariaDB does not provide the parameter types, so binary types are not here.
+
+CREATE TABLE NumTable
+(
+	a  INTEGER,
+	c1 TINYINT,
+	c2 SMALLINT,
+	c3 MEDIUMINT,
+	c4 INTEGER,
+	c5 BIGINT,
+	c6 FLOAT,
+	c7 DOUBLE
+);
+-- success. update count = 0
+-- 2/3 - 0 ----------------------------------------------------------------
+
+INSERT INTO NumTable VALUES (1, -127, -12345, -123456, -123456789, -1234567890, -1234.5, -4.5e15);
+-- success. update count = 1
+-- 3/3 - 0 ----------------------------------------------------------------
+INSERT INTO NumTable VALUES (2, 127, 12345, 1234567, 123456789, 1234567890, 1234.5, 4.5e15);
+-- success. update count = 1
+-- 4/3 - 0 ----------------------------------------------------------------
+INSERT INTO NumTable VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 5/3 - 0 ----------------------------------------------------------------
+
+.export json t.json
+-- 5/4 - 0 ----------------------------------------------------------------
+SELECT * FROM NumTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 6/4 - 0 ----------------------------------------------------------------
+DELETE FROM NumTable;
+-- success. update count = 3
+-- 7/4 - 0 ----------------------------------------------------------------
+.import json t.json
+-- 7/5 - 0 ----------------------------------------------------------------
+INSERT INTO NumTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}}, {{c5}}, {{c6}}, {{c7}});
+-- success --
+Id,Affected_rows
+-- activity count = 0
+-- 8/5 - 0 ----------------------------------------------------------------
+SELECT * FROM NumTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,c5,c6,c7
+1,-127,-12345,-123456,-123456789,-1234567890,-1234.5,-4500000000000000
+2,127,12345,1234567,123456789,1234567890,1234.5,4500000000000000
+3,,,,,,,
+-- activity count = 3
+-- 9/5 - 0 ----------------------------------------------------------------
+
+DROP TABLE NumTable;
+-- success. update count = 0
+-- 10/5 - 0 ---------------------------------------------------------------
+
+CREATE TABLE UnsignedTable
+(
+	a  INTEGER,
+	c1 TINYINT UNSIGNED,
+	c2 SMALLINT UNSIGNED,
+	c3 MEDIUMINT UNSIGNED,
+	c4 INTEGER UNSIGNED,
+	c5 BIGINT UNSIGNED
+);
+-- success. update count = 0
+-- 11/5 - 0 ---------------------------------------------------------------
+
+INSERT INTO UnsignedTable VALUES (1, 0, 0, 0, 0, 0);
+-- success. update count = 1
+-- 12/5 - 0 ---------------------------------------------------------------
+INSERT INTO UnsignedTable VALUES (2, 255, 65535, 16777215, 123456789, 1234567890);
+-- success. update count = 1
+-- 13/5 - 0 ---------------------------------------------------------------
+INSERT INTO UnsignedTable VALUES (3, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 14/5 - 0 ---------------------------------------------------------------
+
+.export json t.json
+-- 14/6 - 0 ---------------------------------------------------------------
+SELECT * FROM UnsignedTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 15/6 - 0 ---------------------------------------------------------------
+DELETE FROM UnsignedTable;
+-- success. update count = 3
+-- 16/6 - 0 ---------------------------------------------------------------
+.import json t.json
+-- 16/7 - 0 ---------------------------------------------------------------
+INSERT INTO UnsignedTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}}, {{c5}});
+-- success --
+Id,Affected_rows
+-- activity count = 0
+-- 17/7 - 0 ---------------------------------------------------------------
+SELECT * FROM UnsignedTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,c5
+1,0,0,0,0,0
+2,255,65535,16777215,123456789,1234567890
+3,,,,,
+-- activity count = 3
+-- 18/7 - 0 ---------------------------------------------------------------
+
+DROP TABLE UnsignedTable;
+-- success. update count = 0
+-- 19/7 - 0 ---------------------------------------------------------------
+
+CREATE TABLE DecTable
+(
+	a  INTEGER,
+	c1 DECIMAL(3,2),
+	c2 DECIMAL(9,2),
+	c3 DECIMAL(22,2),
+	c4 DECIMAL(31,2)
+);
+-- success. update count = 0
+-- 20/7 - 0 ---------------------------------------------------------------
+
+INSERT INTO DecTable VALUES (1, -1.23, -1234567.89, -12345678901234567890.12, -12345678901234567890123456789.01);
+-- success. update count = 1
+-- 21/7 - 0 ---------------------------------------------------------------
+INSERT INTO DecTable VALUES (2, 1.23, 1234567.89, 12345678901234567890.12, 12345678901234567890123456789.01);
+-- success. update count = 1
+-- 22/7 - 0 ---------------------------------------------------------------
+INSERT INTO DecTable VALUES (3, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 23/7 - 0 ---------------------------------------------------------------
+
+.export json t.json
+-- 23/8 - 0 ---------------------------------------------------------------
+SELECT * FROM DecTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 24/8 - 0 ---------------------------------------------------------------
+DELETE FROM DecTable;
+-- success. update count = 3
+-- 25/8 - 0 ---------------------------------------------------------------
+.import json t.json
+-- 25/9 - 0 ---------------------------------------------------------------
+INSERT INTO DecTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}});
+-- success --
+Id,Affected_rows
+-- activity count = 0
+-- 26/9 - 0 ---------------------------------------------------------------
+SELECT * FROM DecTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4
+1,-1.23,-1234567.89,-12345678901234567890.12,-12345678901234567890123456789.01
+2,1.23,1234567.89,12345678901234567890.12,12345678901234567890123456789.01
+3,,,,
+-- activity count = 3
+-- 27/9 - 0 ---------------------------------------------------------------
+
+DROP TABLE DecTable;
+-- success. update count = 0
+-- 28/9 - 0 ---------------------------------------------------------------
+
+CREATE TABLE StrTable
+(
+	a   INTEGER,
+	c1  CHAR(5),
+	c2  VARCHAR(255),
+	c3  NCHAR(5),
+	c4  NVARCHAR(255),
+	c5  TINYTEXT,
+	c6  TEXT,
+	c7  MEDIUMTEXT,
+	c8  LONGTEXT,
+	c9  ENUM('one', 'two'),
+	c10 SET('one', 'two')
+);
+-- success. update count = 0
+-- 29/9 - 0 ---------------------------------------------------------------
+
+INSERT INTO StrTable VALUES (1, 'abcde', 'aa', 'abcde', 'aa', 'aa', 'aa', 'aa', 'aa', 'one', 'one');
+-- success. update count = 1
+-- 30/9 - 0 ---------------------------------------------------------------
+INSERT INTO StrTable VALUES (2, 'fghij', 'bbb', 'fghij', 'bbb', 'bbb', 'bbb', 'bbb', 'bbb', 'two', 'one,two');
+-- success. update count = 1
+-- 31/9 - 0 ---------------------------------------------------------------
+INSERT INTO StrTable VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 32/9 - 0 ---------------------------------------------------------------
+
+.export json t.json
+-- 32/10 - 0 --------------------------------------------------------------
+SELECT * FROM StrTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 33/10 - 0 --------------------------------------------------------------
+DELETE FROM StrTable;
+-- success. update count = 3
+-- 34/10 - 0 --------------------------------------------------------------
+.import json t.json
+-- 34/11 - 0 --------------------------------------------------------------
+INSERT INTO StrTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}}, {{c5}}, {{c6}}, {{c7}}, {{c8}}, {{c9}}, {{c10}});
+-- success --
+Id,Affected_rows
+-- activity count = 0
+-- 35/11 - 0 --------------------------------------------------------------
+SELECT * FROM StrTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10
+1,abcde,aa,abcde,aa,aa,aa,aa,aa,one,one
+2,fghij,bbb,fghij,bbb,bbb,bbb,bbb,bbb,two,"one,two"
+3,,,,,,,,,,
+-- activity count = 3
+-- 36/11 - 0 --------------------------------------------------------------
+
+DROP TABLE StrTable;
+-- success. update count = 0
+-- 37/11 - 0 --------------------------------------------------------------
+
+CREATE TABLE TimeTable
+(
+	a  INTEGER,
+	c1 DATE,
+	c2 TIME,
+	c3 DATETIME,
+	c4 DATETIME(6),
+	c5 TIMESTAMP NULL
+);
+-- success. update count = 0
+-- 38/11 - 0 --------------------------------------------------------------
+
+INSERT INTO TimeTable VALUES (1, '2001-02-03', '12:34:56', '2001-02-03 12:34:56', '2001-02-03 12:34:56.123456', '2001-02-03 12:34:56');
+-- success. update count = 1
+-- 39/11 - 0 --------------------------------------------------------------
+INSERT INTO TimeTable VALUES (2, '2001-03-04', '23:59:59', '2002-03-04 12:34:56', '2002-03-04 12:34:56.654321', '2001-03-04 12:34:56');
+-- success. update count = 1
+-- 40/11 - 0 --------------------------------------------------------------
+INSERT INTO TimeTable VALUES (3, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 41/11 - 0 --------------------------------------------------------------
+
+.export json t.json
+-- 41/12 - 0 --------------------------------------------------------------
+SELECT * FROM TimeTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 42/12 - 0 --------------------------------------------------------------
+DELETE FROM TimeTable;
+-- success. update count = 3
+-- 43/12 - 0 --------------------------------------------------------------
+.import json t.json
+-- 43/13 - 0 --------------------------------------------------------------
+INSERT INTO TimeTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}}, {{c5}});
+-- success --
+Id,Affected_rows
+-- activity count = 0
+-- 44/13 - 0 --------------------------------------------------------------
+SELECT * FROM TimeTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,c5
+1,2001-02-03,12:34:56,2001-02-03 12:34:56,2001-02-03 12:34:56.123456,2001-02-03 12:34:56
+2,2001-03-04,23:59:59,2002-03-04 12:34:56,2002-03-04 12:34:56.654321,2001-03-04 12:34:56
+3,,,,,
+-- activity count = 3
+-- 45/13 - 0 --------------------------------------------------------------
+
+DROP TABLE TimeTable;
+-- success. update count = 0
+-- 46/13 - 0 --------------------------------------------------------------
+
+CREATE TABLE OtherTable
+(
+	a  INTEGER,
+	c1 JSON,
+	c2 UUID,
+	c3 INET4,
+	c4 INET6,
+	c5 XMLTYPE
+);
+-- success. update count = 0
+-- 47/13 - 0 --------------------------------------------------------------
+
+INSERT INTO OtherTable VALUES (1, '{"a":[1,2]}', '12345678-1234-1234-1234-123456789abc', '192.168.0.1', '::1', '<a>1</a>');
+-- success. update count = 1
+-- 48/13 - 0 --------------------------------------------------------------
+INSERT INTO OtherTable VALUES (2, '[]', '87654321-4321-4321-4321-cba987654321', '10.0.0.1', '2001:db8::ff00:42:8329', '<b/>');
+-- success. update count = 1
+-- 49/13 - 0 --------------------------------------------------------------
+INSERT INTO OtherTable VALUES (3, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 50/13 - 0 --------------------------------------------------------------
+
+.export json t.json
+-- 50/14 - 0 --------------------------------------------------------------
+SELECT * FROM OtherTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 51/14 - 0 --------------------------------------------------------------
+DELETE FROM OtherTable;
+-- success. update count = 3
+-- 52/14 - 0 --------------------------------------------------------------
+.import json t.json
+-- 52/15 - 0 --------------------------------------------------------------
+INSERT INTO OtherTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}}, {{c5}});
+-- success --
+Id,Affected_rows
+-- activity count = 0
+-- 53/15 - 0 --------------------------------------------------------------
+SELECT * FROM OtherTable ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,c5
+1,"{""a"":[1,2]}",12345678-1234-1234-1234-123456789abc,192.168.0.1,::1,<a>1</a>
+2,[],87654321-4321-4321-4321-cba987654321,10.0.0.1,2001:db8::ff00:42:8329,<b/>
+3,,,,,
+-- activity count = 3
+-- 54/15 - 0 --------------------------------------------------------------
+
+DROP TABLE OtherTable;
+-- success. update count = 0
+-- 55/15 - 0 --------------------------------------------------------------
+
+.close
+-- 55/16 - 0 --------------------------------------------------------------
