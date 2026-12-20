@@ -214,16 +214,16 @@ DECIMAL                 decimal
 NUMERIC                 numeric                 
 BINARY                  binary({0,number,#})    2147483648
 VARBINARY               varbinary({0,number,#}) 2147483648
-LONGVARBINARY           varbinary({0,number,#}) 2147483648
-BLOB                                            
+LONGVARBINARY           varbinary(max)          
+BLOB                    varbinary(max)          
 CHAR                    char({0,number,#})      2147483648
 VARCHAR                 varchar({0,number,#})   2147483648
-LONGVARCHAR             varchar({0,number,#})   2147483648
-CLOB                    varchar({0,number,#})   2147483648
+LONGVARCHAR             varchar(max)            
+CLOB                    varchar(max)            
 NCHAR                   nchar({0,number,#})     1073741824
 NVARCHAR                nvarchar({0,number,#})  1073741824
-LONGNVARCHAR            nvarchar({0,number,#})  1073741824
-NCLOB                   nvarchar({0,number,#})  1073741824
+LONGNVARCHAR            nvarchar(max)           
+NCLOB                   nvarchar(max)           
 DATE                    date                    
 TIME                    time                    
 TIME_WITH_TIMEZONE                              
@@ -250,16 +250,16 @@ DECIMAL                 decimal
 NUMERIC                 numeric                 
 BINARY                  binary({0,number,#})    2147483648
 VARBINARY               varbinary({0,number,#}) 2147483648
-LONGVARBINARY           varbinary({0,number,#}) 2147483648
-BLOB                                            
+LONGVARBINARY           varbinary(max)          
+BLOB                    varbinary(max)          
 CHAR                    char({0,number,#})      2147483648
 VARCHAR                 varchar({0,number,#})   2147483648
-LONGVARCHAR             varchar({0,number,#})   2147483648
-CLOB                    varchar({0,number,#})   2147483648
+LONGVARCHAR             varchar(max)            
+CLOB                    varchar(max)            
 NCHAR                   nchar({0,number,#})     1073741824
 NVARCHAR                nvarchar({0,number,#})  1073741824
-LONGNVARCHAR            nvarchar({0,number,#})  1073741824
-NCLOB                   nvarchar({0,number,#})  1073741824
+LONGNVARCHAR            nvarchar(max)           
+NCLOB                   nvarchar(max)           
 DATE                    date                    
 TIME                    time                    
 TIME_WITH_TIMEZONE                              

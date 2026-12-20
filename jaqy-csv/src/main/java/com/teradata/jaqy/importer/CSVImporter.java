@@ -105,7 +105,7 @@ public class CSVImporter implements JaqyImporter
                 headers[i] = map.get (i);
             }
         }
-        m_schemaInfo = CSVUtils.getSchemaInfo (headers, m_iterator, m_naFilter ? m_naValues : null, m_options.precise, m_options.scanThreshold);
+        m_schemaInfo = CSVUtils.getSchemaInfo (headers, m_iterator, m_naFilter ? m_naValues : null, m_options.importInfoMap, m_options.precise, m_options.scanThreshold);
         m_parser.close ();
         // reopen the file since we just did the scan
         openFile (m_file, m_options.charset, m_options.format);

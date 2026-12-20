@@ -20,6 +20,7 @@ import java.nio.charset.Charset;
 import java.sql.ResultSetMetaData;
 import java.sql.Types;
 import java.util.Iterator;
+import java.util.Map;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
@@ -91,7 +92,7 @@ public class CSVUtils
         throw new IllegalArgumentException ("unknown csv format: " + format);
     }
 
-    private static SchemaInfo getSchemaInfo (String[] headers, ScanColumnInfo[] scanColumnInfos, boolean precise)
+    private static SchemaInfo getSchemaInfo (String[] headers, ScanColumnInfo[] scanColumnInfos, Map<Integer, CSVImportInfo> importInfoMap, boolean precise)
     {
         int numColumns = scanColumnInfos.length;
         FullColumnInfo[] columnInfos = new FullColumnInfo[numColumns];
@@ -114,7 +115,16 @@ public class CSVUtils
 
             columnInfo.nullable = scanColumnInfo.nullable ? ResultSetMetaData.columnNullable : ResultSetMetaData.columnNoNulls;
 
-            if (scanColumnInfo.type == Types.CHAR)
+            CSVImportInfo importInfo = importInfoMap == null ? null : importInfoMap.get (i);
+            if (importInfo != null)
+            {
+                // The cell is the name of a file with the value.  A blank
+                // cell is NULL.
+                columnInfo.type = importInfo.isBinary () ? Types.BLOB : Types.CLOB;
+                columnInfo.precision = Integer.MAX_VALUE;
+                columnInfo.nullable = ResultSetMetaData.columnNullable;
+            }
+            else if (scanColumnInfo.type == Types.CHAR)
             {
                 if (scanColumnInfo.maxLength < 1)
                 {
@@ -173,6 +183,9 @@ public class CSVUtils
      * @param   naValues
      *          the values which are loaded as NULL.  It is null if N/A value
      *          filtering is not enabled.
+     * @param   importInfoMap
+     *          the columns that have the names of files with the values,
+     *          which are CLOB or BLOB.  It can be null.
      * @param   precise
      *          whether to use DECIMAL for numbers with decimal points.
      * @param   limit
@@ -180,7 +193,7 @@ public class CSVUtils
      *          negative to stop automatically.
      * @return  the schema.  It is null if there are no data.
      */
-    public static SchemaInfo getSchemaInfo (String[] headers, Iterator<CSVRecord> iterator, String[] naValues, boolean precise, long limit)
+    public static SchemaInfo getSchemaInfo (String[] headers, Iterator<CSVRecord> iterator, String[] naValues, Map<Integer, CSVImportInfo> importInfoMap, boolean precise, long limit)
     {
         int numColumns = -1;
         ScanColumnInfo[] scanColumnInfos = null;
@@ -218,6 +231,10 @@ public class CSVUtils
             }
             for (int i = 0; i < numColumns; ++i)
             {
+                // The file names say nothing about the type.
+                if (importInfoMap != null &&
+                    importInfoMap.containsKey (i))
+                    continue;
                 ScanColumnInfo scanColumnInfo = scanColumnInfos[i];
                 String s = record.get (i);
                 boolean isNa = false;
@@ -356,6 +373,6 @@ public class CSVUtils
         if (rowCount == 0)
             return null;
 
-        return getSchemaInfo (headers, scanColumnInfos, precise);
+        return getSchemaInfo (headers, scanColumnInfos, importInfoMap, precise);
     }
 }

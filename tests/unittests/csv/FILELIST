@@ -15,6 +15,13 @@ csv_import_null.sql
 csv_lob_1.sql
 csv_lob_2.sql
 csv_lob_3.sql
+csv_lob_duckdb.sql
+csv_lob_h2.sql
+csv_lob_mariadb.sql
+csv_lob_mysql.sql
+csv_lob_postgresql.sql
+csv_lob_sqlite.sql
+csv_lob_sqlserver.sql
 csv_xml_1.sql
 duckdb_data_types.sql
 h2_data_types.sql

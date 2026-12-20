@@ -1,0 +1,65 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- CSV columns with the names of files, and the schema of the import
+--------------------------------------------------------------------------
+.run ../common/mariadb_setup.sql
+-- Running script: ../common/mariadb_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open -u root mariadb://localhost:3307/
+-- 0/2 - 0 ----------------------------------------------------------------
+USE vagrant;
+-- success. update count = 0
+-- 1/2 - 0 ----------------------------------------------------------------
+.format table
+-- 1/3 - 0 ----------------------------------------------------------------
+
+-- The file names are not the data, so column b is a CLOB and c a BLOB.
+.import csv -h -e UTF-8 -j2 -k3 lib/lob_files.csv
+-- 1/4 - 0 ----------------------------------------------------------------
+.importschema
+Column Type     Nullable
+------ -------- --------
+a      INTEGER  No
+b      LONGTEXT Yes
+c      LONGBLOB Yes
+-- 1/5 - 0 ----------------------------------------------------------------
+.importtable LobTable
+-- Table Schema --
+CREATE TABLE LobTable
+(
+	`a` INTEGER NOT NULL,
+	`b` LONGTEXT,
+	`c` LONGBLOB
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO LobTable VALUES (?,?,?)
+-- success --
+Id Affected_rows
+-- -------------
+-- activity count = 0
+-- 3/6 - 0 ----------------------------------------------------------------
+.desc LobTable
+Field Type     Null Key Default Extra
+----- -------- ---- --- ------- -----
+a     int(11)  NO       ?       
+b     longtext YES      ?       
+c     longblob YES      ?       
+-- 3/7 - 0 ----------------------------------------------------------------
+SELECT * FROM LobTable ORDER BY 1;
+-- success --
+a b             c
+- ------------- ------
+1 Hello, world. 616263
+2 ?             ?
+3 Grüße
+        646566
+-- activity count = 3
+-- 4/7 - 0 ----------------------------------------------------------------
+DROP TABLE LobTable;
+-- success. update count = 0
+-- 5/7 - 0 ----------------------------------------------------------------
+
+.close
+-- 5/8 - 0 ----------------------------------------------------------------

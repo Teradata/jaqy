@@ -254,6 +254,14 @@ public class TypeMap
             return null;
         if (typeInfo.typeFormat != null)
         {
+            // A large object without a size, such as a CLOB from a file,
+            // gets the largest size the type allows.
+            if ((type == Types.CLOB || type == Types.NCLOB || type == Types.BLOB) &&
+                typeInfo.maxPrecision > 0 &&
+                precision > typeInfo.maxPrecision)
+            {
+                precision = (int)typeInfo.maxPrecision;
+            }
             return typeInfo.typeFormat.format (new Object[]{ precision, scale });
         }
 
