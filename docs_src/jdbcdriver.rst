@@ -19,3 +19,9 @@ You will need to download them separately.  Here are some links that you may fin
 +-------------------+----------------------------------------------------------------------------------------+
 | Teradata          | https://downloads.teradata.com/download/connectivity/jdbc-driver                       |
 +-------------------+----------------------------------------------------------------------------------------+
+
+.. note::
+
+	The Apache Derby project was retired in October 2025.  Its existing releases
+	can still be downloaded and used with Jaqy, but there will be no new releases
+	or fixes.
