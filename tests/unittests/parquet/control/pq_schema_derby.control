@@ -1,0 +1,98 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- schema detection needs to check the first row
+--------------------------------------------------------------------------
+.run ../common/derby_setup.sql
+-- Running script: ../common/derby_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open derby:memory:schemaDB;create=true
+-- 0/2 - 0 ----------------------------------------------------------------
+
+CREATE TABLE MyTable (a INTEGER, b VARCHAR(50), c VARCHAR(10) FOR BIT DATA);
+-- success. update count = 0
+-- 1/2 - 0 ----------------------------------------------------------------
+INSERT INTO MyTable VALUES (1, 'the longest value is in the first row', X'deadbeef');
+-- success. update count = 1
+-- 2/2 - 0 ----------------------------------------------------------------
+INSERT INTO MyTable VALUES (2, 'two', X'de');
+-- success. update count = 1
+-- 3/2 - 0 ----------------------------------------------------------------
+INSERT INTO MyTable VALUES (3, 'six', X'ad');
+-- success. update count = 1
+-- 4/2 - 0 ----------------------------------------------------------------
+
+.export pq schema1.parquet
+-- 4/3 - 0 ----------------------------------------------------------------
+SELECT * FROM MyTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 5/3 - 0 ----------------------------------------------------------------
+.import pq schema1.parquet
+-- 5/4 - 0 ----------------------------------------------------------------
+.importtable SchemaTable1
+-- Table Schema --
+CREATE TABLE SchemaTable1
+(
+	"A" INTEGER,
+	"B" VARCHAR(37),
+	"C" VARCHAR (4) FOR BIT DATA
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO SchemaTable1 VALUES (?,?,?)
+-- success. update count = 1
+-- 7/5 - 0 ----------------------------------------------------------------
+SELECT * FROM SchemaTable1 ORDER BY a;
+-- success --
+A B                                     C
+- ------------------------------------- --------
+1 the longest value is in the first row deadbeef
+2 two                                   de
+3 six                                   ad
+-- activity count = 3
+-- 8/5 - 0 ----------------------------------------------------------------
+
+-- just one row
+.export pq schema2.parquet
+-- 8/6 - 0 ----------------------------------------------------------------
+SELECT * FROM MyTable WHERE a = 1;
+-- success --
+-- activity count = 1
+-- 9/6 - 0 ----------------------------------------------------------------
+.import pq schema2.parquet
+-- 9/7 - 0 ----------------------------------------------------------------
+.importtable SchemaTable2
+-- Table Schema --
+CREATE TABLE SchemaTable2
+(
+	"A" INTEGER,
+	"B" CHAR(37),
+	"C" CHAR (4) FOR BIT DATA
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO SchemaTable2 VALUES (?,?,?)
+-- success. update count = 1
+-- 11/8 - 0 ---------------------------------------------------------------
+SELECT * FROM SchemaTable2 ORDER BY a;
+-- success --
+A B                                     C
+- ------------------------------------- --------
+1 the longest value is in the first row deadbeef
+-- activity count = 1
+-- 12/8 - 0 ---------------------------------------------------------------
+
+DROP TABLE SchemaTable1;
+-- success. update count = 0
+-- 13/8 - 0 ---------------------------------------------------------------
+DROP TABLE SchemaTable2;
+-- success. update count = 0
+-- 14/8 - 0 ---------------------------------------------------------------
+DROP TABLE MyTable;
+-- success. update count = 0
+-- 15/8 - 0 ---------------------------------------------------------------
+.close
+-- 15/9 - 0 ---------------------------------------------------------------
+.os rm -f schema1.parquet schema2.parquet
+-- 15/10 - 0 --------------------------------------------------------------

@@ -88,6 +88,10 @@ class ParquetImporter implements JaqyImporter
             return null;
         }
 
+        // Start from the beginning again, since the first row needs to be
+        // scanned as well.
+        m_reader.close ();
+        openFile (m_file);
         SchemaInfo schema = AvroUtils.getSchema (record.getSchema (), new JaqyParquetIterator (m_reader));
         m_reader.close ();
         openFile (m_file);
