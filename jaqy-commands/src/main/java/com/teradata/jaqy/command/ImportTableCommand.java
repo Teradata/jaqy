@@ -91,6 +91,23 @@ public class ImportTableCommand extends JaqyCommandAdapter
         JaqyConnection conn = session.getConnection ();
         JaqyHelper helper = conn.getHelper ();
 
+        if (interpreter.getImporter () == null)
+        {
+            interpreter.error ("There is no current import.");
+        }
+        try
+        {
+            importTable (tableName, checkExist, session, conn, helper, interpreter);
+        }
+        finally
+        {
+            // The import is done, even if there is an error.
+            interpreter.setQueryMode (QueryMode.Regular);
+        }
+    }
+
+    private void importTable (String tableName, boolean checkExist, Session session, JaqyConnection conn, JaqyHelper helper, JaqyInterpreter interpreter) throws Exception
+    {
         boolean tableExists = false;
         if (checkExist)
         {
@@ -99,10 +116,6 @@ public class ImportTableCommand extends JaqyCommandAdapter
         int columnCount = 0;
 
         JaqyImporter importer = interpreter.getImporter ();
-        if (importer == null)
-        {
-            interpreter.error ("There is no current import.");
-        }
         if (!tableExists)
         {
             SchemaInfo schemaInfo = importer.getSchema ();
@@ -117,12 +130,17 @@ public class ImportTableCommand extends JaqyCommandAdapter
             if (!prevCommit)
                 conn.setAutoCommit (true);
 
-            interpreter.println ("-- Table Schema --");
-            interpreter.println (sql);
-            session.executeQuery (sql, interpreter, 1);
-
-            if (!prevCommit)
-                conn.setAutoCommit (false);
+            try
+            {
+                interpreter.println ("-- Table Schema --");
+                interpreter.println (sql);
+                session.executeQuery (sql, interpreter, 1);
+            }
+            finally
+            {
+                if (!prevCommit)
+                    conn.setAutoCommit (false);
+            }
 
             columnCount = schemaInfo.columns.length;
         }
@@ -155,13 +173,6 @@ public class ImportTableCommand extends JaqyCommandAdapter
         String sql = buffer.toString ();
         interpreter.println ("-- INSERTION --");
         interpreter.println (sql);
-        try
-        {
-            session.importQuery (sql, interpreter);
-        }
-        finally
-        {
-            interpreter.setQueryMode (QueryMode.Regular);
-        }
+        session.importQuery (sql, interpreter);
     }
 }

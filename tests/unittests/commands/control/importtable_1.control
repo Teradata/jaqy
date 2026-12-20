@@ -109,7 +109,10 @@ CREATE TABLE MyTable2
 -- failure 1: [SQLITE_ERROR] SQL error or missing database (table MyTable2 already exists)
 -- 14/12 - 0 --------------------------------------------------------------
 SELECT * FROM MyTable2 ORDER BY a;
--- error: no parameters detected.
+-- success --
+a b c d
+- - - -
+-- activity count = 0
 -- 15/12 - 0 --------------------------------------------------------------
 
 DELETE FROM MyTable2;

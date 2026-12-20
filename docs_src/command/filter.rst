@@ -9,7 +9,8 @@ rows retrieved.
 Since the rows are filtered when they are retrieved, it does not cost extra
 memory.
 
-The filtering predicates are removed after being used.
+The filtering predicates are removed after being used.  With
+`.repeat <repeat.html>`__, they are used in each iteration.
 
 Syntax
 ~~~~~~

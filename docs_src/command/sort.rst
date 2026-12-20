@@ -6,7 +6,8 @@
 If `.limit <limit.html>`__ is used, then sorting is only applied to the rows
 retrieved.
 
-The sorting configuration is removed after the SQL query.
+The sorting configuration is removed after the SQL query.  With
+`.repeat <repeat.html>`__, it is used in each iteration.
 
 .. note:
 

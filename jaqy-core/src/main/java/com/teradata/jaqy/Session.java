@@ -31,6 +31,8 @@ import com.teradata.jaqy.schema.ParameterInfo;
 import com.teradata.jaqy.utils.DriverManagerUtils;
 import com.teradata.jaqy.utils.ImportExpressionHandler;
 import com.teradata.jaqy.utils.ParameterMetaDataUtils;
+import com.teradata.jaqy.utils.ProjectColumnList;
+import com.teradata.jaqy.utils.SortInfo;
 
 /**
  * @author Heng Yuan
@@ -355,7 +357,33 @@ public class Session
         }
     }
 
+    /**
+     * Execute a SQL, and clear the settings for a single query afterward.
+     *
+     * @param   sql
+     *          the SQL
+     * @param   interpreter
+     *          the interpreter
+     * @param   repeat
+     *          the number of times to execute the SQL
+     * @throws  Exception
+     *          in case of error
+     */
     public void executeQuery (String sql, JaqyInterpreter interpreter, long repeat) throws Exception
+    {
+        boolean success = false;
+        try
+        {
+            executeQueryInternal (sql, interpreter, repeat);
+            success = true;
+        }
+        finally
+        {
+            interpreter.clearQuerySettings (success);
+        }
+    }
+
+    private void executeQueryInternal (String sql, JaqyInterpreter interpreter, long repeat) throws Exception
     {
         interpreter.incSqlCount ();
         if (isClosed ())
@@ -378,11 +406,19 @@ public class Session
             m_globals.log (Level.INFO, "executeQuery - forwardOnly");
         }
 
+        // These are cleared when they are used, so set them in each iteration.
+        Predicate predicate = interpreter.getPredicate ();
+        SortInfo[] sortInfos = interpreter.getSortInfos ();
+        ProjectColumnList projectList = interpreter.getProjectList ();
+
         JaqyStatement stmt = createStatement (forwardOnly);
         try
         {
             for (int iter = 0; iter < repeat; ++iter)
             {
+                interpreter.setPredicate (predicate);
+                interpreter.setSortInfos (sortInfos);
+                interpreter.setProjectList (projectList);
                 setIteration (iter + 1);
                 if (repeat > 1)
                 {

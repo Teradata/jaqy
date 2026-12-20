@@ -108,7 +108,7 @@ DROP TABLE MyTable;
 -- 14/11 - 0 --------------------------------------------------------------
 SELECT * FROM MyTable ORDER BY a;
 -- failure 208: [S0002] Invalid object name 'MyTable'.
--- cause   11501: [S0002] The batch could not be analyzed because of compile errors.
+-- cause   16945: [S0002] The cursor was not declared.
 -- 15/11 - 0 --------------------------------------------------------------
 
 DROP TABLE MyTable;
