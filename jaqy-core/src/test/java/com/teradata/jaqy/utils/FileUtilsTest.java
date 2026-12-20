@@ -153,4 +153,60 @@ public class FileUtilsTest
 
         Assert.assertEquals (s1, s2);
     }
+
+    @Test
+    public void testAbort () throws Exception
+    {
+        File file = new File (m_folder.getRoot (), "abort.txt");
+        FilePath filePath = new FilePath (file);
+
+        OutputStream os = filePath.getOutputStream ();
+        os.write (new byte[100]);
+        Assert.assertTrue (file.exists ());
+        AbortableOutputStream.abort (os);
+        Assert.assertFalse (file.exists ());
+
+        // no partial file if the data cannot be read
+        InputStream is = new InputStream ()
+        {
+            private int m_count;
+
+            @Override
+            public int read () throws IOException
+            {
+                if (++m_count > 1000)
+                    throw new IOException ("test");
+                return 1;
+            }
+
+            @Override
+            public int read (byte[] b, int off, int len) throws IOException
+            {
+                b[off] = (byte)read ();
+                return 1;
+            }
+        };
+        try
+        {
+            FileUtils.writeFile (filePath, is, new byte[100]);
+            Assert.fail ();
+        }
+        catch (IOException ex)
+        {
+            Assert.assertEquals ("test", ex.getMessage ());
+        }
+        Assert.assertFalse (file.exists ());
+
+        // something that is not a regular file is not deleted.
+        File dir = m_folder.newFolder ("dir");
+        try
+        {
+            new FilePath (dir).getOutputStream ();
+            Assert.fail ();
+        }
+        catch (IOException ex)
+        {
+        }
+        Assert.assertTrue (dir.exists ());
+    }
 }

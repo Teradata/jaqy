@@ -52,6 +52,18 @@ public class PipeExporter implements JaqyExporter
         return m_rs;
     }
 
+    /**
+     * Take the ResultSet, so it is not closed with the exporter.
+     *
+     * @return  the ResultSet
+     */
+    public JaqyResultSet takeResultSet ()
+    {
+        JaqyResultSet rs = m_rs;
+        m_rs = null;
+        return rs;
+    }
+
     @Override
     public void close ()
     {

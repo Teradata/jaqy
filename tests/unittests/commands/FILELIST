@@ -13,6 +13,7 @@ exit_1.sql
 exit_2.sql
 exit_3.sql
 export.sql
+export_error.sql
 filter.sql
 handler.sql
 help.sql

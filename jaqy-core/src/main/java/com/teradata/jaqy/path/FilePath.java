@@ -97,7 +97,7 @@ public class FilePath implements Path
     @Override
     public OutputStream getOutputStream () throws IOException
     {
-        return new FileOutputStream (m_file);
+        return new LocalOutputStream (m_file);
     }
 
     public void delete ()

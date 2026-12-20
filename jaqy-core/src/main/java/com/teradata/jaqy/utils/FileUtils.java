@@ -53,16 +53,40 @@ public class FileUtils
         return new FilePath (file);
     }
 
+    /**
+     * Cancel an output after an error, without hiding that error.
+     */
+    private static void abort (OutputStream os)
+    {
+        try
+        {
+            AbortableOutputStream.abort (os);
+        }
+        catch (IOException ex)
+        {
+        }
+    }
+
     public static void writeFile (Path file, InputStream is, byte[] byteBuffer) throws IOException
     {
         OutputStream os = file.getOutputStream ();
-        int len;
-        while ((len = is.read (byteBuffer)) >= 0)
+        boolean success = false;
+        try
         {
-            os.write (byteBuffer, 0, len);
+            int len;
+            while ((len = is.read (byteBuffer)) >= 0)
+            {
+                os.write (byteBuffer, 0, len);
+            }
+            os.close ();
+            success = true;
         }
-        os.close ();
-        is.close ();
+        finally
+        {
+            if (!success)
+                abort (os);
+            is.close ();
+        }
     }
 
     public static long writeFile (Path file, Reader reader, char[] charBuffer) throws IOException
@@ -72,24 +96,45 @@ public class FileUtils
 
     public static long writeFile (Path file, Charset charset, Reader reader, char[] charBuffer) throws IOException
     {
-        Writer writer = new OutputStreamWriter (file.getOutputStream (), charset);
-        int len;
-        long length = 0;
-        while ((len = reader.read (charBuffer)) >= 0)
+        OutputStream os = file.getOutputStream ();
+        boolean success = false;
+        try
         {
-            writer.write (charBuffer, 0, len);
-            length += len;
+            Writer writer = new OutputStreamWriter (os, charset);
+            int len;
+            long length = 0;
+            while ((len = reader.read (charBuffer)) >= 0)
+            {
+                writer.write (charBuffer, 0, len);
+                length += len;
+            }
+            writer.close ();
+            success = true;
+            return length;
         }
-        writer.close ();
-        reader.close ();
-        return length;
+        finally
+        {
+            if (!success)
+                abort (os);
+            reader.close ();
+        }
     }
 
     public static void writeFile (Path file, byte[] bytes) throws IOException
     {
         OutputStream os = file.getOutputStream ();
-        os.write (bytes);
-        os.close ();
+        boolean success = false;
+        try
+        {
+            os.write (bytes);
+            os.close ();
+            success = true;
+        }
+        finally
+        {
+            if (!success)
+                abort (os);
+        }
     }
 
     public static void writeFile (Path file, String str) throws IOException
@@ -99,9 +144,7 @@ public class FileUtils
 
     public static void writeFile (Path file, Charset charset, String str) throws IOException
     {
-        Writer writer = new OutputStreamWriter (file.getOutputStream (), charset);
-        writer.write (str);
-        writer.close ();
+        writeFile (file, str.getBytes (charset));
     }
 
     public static byte[] readFile (Path file, long start, int length) throws IOException

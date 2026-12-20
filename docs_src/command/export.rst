@@ -3,7 +3,12 @@
 
 This command exports the next ResultSet from the database.
 
-If the SQL has an error, the export is canceled.
+If there is an error in the SQL or in writing the file, the export is canceled
+and the partial file is deleted.  With Amazon S3 and Azure, nothing is uploaded,
+and an existing object of the same name is not changed.
+
+Except for Parquet, an existing local file is overwritten when ``.export`` is
+executed.  So it is lost even if the SQL has an error afterward.
 
 Syntax
 ~~~~~~

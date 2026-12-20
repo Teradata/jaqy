@@ -27,6 +27,7 @@ import org.junit.Test;
 import com.teradata.jaqy.Globals;
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.interfaces.Path;
+import com.teradata.jaqy.utils.AbortableOutputStream;
 
 /**
  * @author  Heng Yuan
@@ -121,6 +122,14 @@ public class WasbPathTest
         try
         {
             Path path = handler.getPath ("wasb://testerrors@/missing.txt", interpreter);
+            // nothing is changed if it is canceled.
+            Path canceled = handler.getPath ("wasb://testerrors@/canceled.txt", interpreter);
+            OutputStream os = canceled.getOutputStream ();
+            os.write (new byte[5 * 1024 * 1024]);
+            AbortableOutputStream.abort (os);
+            os.close ();
+            Assert.assertFalse (canceled.exists ());
+
             try
             {
                 path.getInputStream ();

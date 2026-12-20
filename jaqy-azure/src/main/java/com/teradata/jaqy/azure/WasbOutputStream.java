@@ -17,13 +17,13 @@ package com.teradata.jaqy.azure;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 
 import com.azure.storage.blob.specialized.BlockBlobClient;
+import com.teradata.jaqy.utils.AbortableOutputStream;
 
 /**
  * Writes a block blob, one block at a time.  The blob is created, or replaced,
@@ -34,7 +34,7 @@ import com.azure.storage.blob.specialized.BlockBlobClient;
  *
  * @author  Heng Yuan
  */
-class WasbOutputStream extends OutputStream
+class WasbOutputStream extends AbortableOutputStream
 {
     private final static int BLOCK_SIZE = 4 * 1024 * 1024;
 
@@ -121,5 +121,13 @@ class WasbOutputStream extends OutputStream
             m_error = AzureUtils.getException (ex);
             throw m_error;
         }
+    }
+
+    @Override
+    public void abort ()
+    {
+        // The blob is not changed until the blocks are committed.  Azure
+        // removes the uncommitted blocks by itself.
+        m_closed = true;
     }
 }
