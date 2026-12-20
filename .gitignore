@@ -13,3 +13,4 @@ pom.xml.versionsBackup
 /tests/unittests/teradata/lib/
 /docs_src/_build
 /coverage
+/tests/unittests/drivers/duckdb.jar*

@@ -1,0 +1,1812 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- test H2 various array data types
+--------------------------------------------------------------------------
+.run ../common/h2_setup.sql
+-- Running script: ../common/h2_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open h2:mem:
+-- 0/2 - 0 ----------------------------------------------------------------
+.debug resultset on
+-- 0/3 - 0 ----------------------------------------------------------------
+
+CREATE TABLE NumArray
+(
+	a  INTEGER,
+	c1 BOOLEAN ARRAY,
+	c2 SMALLINT ARRAY,
+	c3 INTEGER ARRAY,
+	c4 BIGINT ARRAY,
+	c5 REAL ARRAY,
+	c6 DOUBLE PRECISION ARRAY,
+	c7 NUMERIC(31,2) ARRAY
+);
+-- success. update count = 0
+-- 1/3 - 0 ----------------------------------------------------------------
+.format table
+-- 1/4 - 0 ----------------------------------------------------------------
+.desc NumArray
+Column Type                   Nullable
+------ ---------------------- --------
+A      INTEGER                Yes
+C1     BOOLEAN ARRAY          Yes
+C2     SMALLINT ARRAY         Yes
+C3     INTEGER ARRAY          Yes
+C4     BIGINT ARRAY           Yes
+C5     REAL ARRAY             Yes
+C6     DOUBLE PRECISION ARRAY Yes
+C7     NUMERIC(31, 2) ARRAY   Yes
+-- 1/5 - 0 ----------------------------------------------------------------
+.desc -s NumArray
+CREATE TABLE NumArray
+(
+	"A" INTEGER,
+	"C1" BOOLEAN ARRAY,
+	"C2" SMALLINT ARRAY,
+	"C3" INTEGER ARRAY,
+	"C4" BIGINT ARRAY,
+	"C5" REAL ARRAY,
+	"C6" DOUBLE PRECISION ARRAY,
+	"C7" NUMERIC(31, 2) ARRAY
+)
+-- 1/6 - 0 ----------------------------------------------------------------
+
+INSERT INTO NumArray VALUES (1, ARRAY[TRUE, FALSE], ARRAY[-12345, NULL], ARRAY[-123456789, 123456789], ARRAY[-1234567890], ARRAY[-1234.5], ARRAY[-4.5e15], ARRAY[-12345678901234567890123456789.01]);
+-- success. update count = 1
+-- 2/6 - 0 ----------------------------------------------------------------
+INSERT INTO NumArray VALUES (2, ARRAY[], ARRAY[], ARRAY[NULL], ARRAY[1234567890], ARRAY[1234.5], ARRAY[4.5e15], ARRAY[1.23]);
+-- success. update count = 1
+-- 3/6 - 0 ----------------------------------------------------------------
+INSERT INTO NumArray VALUES (3, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 4/6 - 0 ----------------------------------------------------------------
+
+.format table
+-- 4/7 - 0 ----------------------------------------------------------------
+SELECT * FROM NumArray ORDER BY a;
+ResultSet Column Count                       8
+  Index                                        1
+    Name                                         A
+    Label                                        A
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 11
+    Precision                                    32
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         C1
+    Label                                        C1
+    Type                                         ARRAY
+    SQL Type                                     BOOLEAN ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         C2
+    Label                                        C2
+    Type                                         ARRAY
+    SQL Type                                     SMALLINT ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         C3
+    Label                                        C3
+    Type                                         ARRAY
+    SQL Type                                     INTEGER ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         C4
+    Label                                        C4
+    Type                                         ARRAY
+    SQL Type                                     BIGINT ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         C5
+    Label                                        C5
+    Type                                         ARRAY
+    SQL Type                                     REAL ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         C6
+    Label                                        C6
+    Type                                         ARRAY
+    SQL Type                                     DOUBLE PRECISION ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         C7
+    Label                                        C7
+    Type                                         ARRAY
+    SQL Type                                     NUMERIC(31, 2) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+A C1            C2             C3                      C4            C5        C6        C7
+- ------------- -------------- ----------------------- ------------- --------- --------- -----------------------------------
+1 [true, false] [-12345, null] [-123456789, 123456789] [-1234567890] [-1234.5] [-4.5E15] [-12345678901234567890123456789.01]
+2 []            []             [null]                  [1234567890]  [1234.5]  [4.5E15]  [1.23]
+3 ?             ?              ?                       ?             ?         ?         ?
+-- activity count = 3
+-- 5/7 - 0 ----------------------------------------------------------------
+.format csv
+-- 5/8 - 0 ----------------------------------------------------------------
+SELECT * FROM NumArray ORDER BY a;
+ResultSet Column Count                       8
+  Index                                        1
+    Name                                         A
+    Label                                        A
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 11
+    Precision                                    32
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         C1
+    Label                                        C1
+    Type                                         ARRAY
+    SQL Type                                     BOOLEAN ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         C2
+    Label                                        C2
+    Type                                         ARRAY
+    SQL Type                                     SMALLINT ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         C3
+    Label                                        C3
+    Type                                         ARRAY
+    SQL Type                                     INTEGER ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         C4
+    Label                                        C4
+    Type                                         ARRAY
+    SQL Type                                     BIGINT ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         C5
+    Label                                        C5
+    Type                                         ARRAY
+    SQL Type                                     REAL ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         C6
+    Label                                        C6
+    Type                                         ARRAY
+    SQL Type                                     DOUBLE PRECISION ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         C7
+    Label                                        C7
+    Type                                         ARRAY
+    SQL Type                                     NUMERIC(31, 2) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+A,C1,C2,C3,C4,C5,C6,C7
+1,"[true, false]","[-12345, null]","[-123456789, 123456789]",[-1234567890],[-1234.5],[-4.5E15],[-12345678901234567890123456789.01]
+2,[],[],[null],[1234567890],[1234.5],[4.5E15],[1.23]
+3,,,,,,,
+-- activity count = 3
+-- 6/8 - 0 ----------------------------------------------------------------
+.format json -p on
+-- 6/9 - 0 ----------------------------------------------------------------
+SELECT * FROM NumArray ORDER BY a;
+ResultSet Column Count                       8
+  Index                                        1
+    Name                                         A
+    Label                                        A
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 11
+    Precision                                    32
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         C1
+    Label                                        C1
+    Type                                         ARRAY
+    SQL Type                                     BOOLEAN ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         C2
+    Label                                        C2
+    Type                                         ARRAY
+    SQL Type                                     SMALLINT ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         C3
+    Label                                        C3
+    Type                                         ARRAY
+    SQL Type                                     INTEGER ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         C4
+    Label                                        C4
+    Type                                         ARRAY
+    SQL Type                                     BIGINT ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        6
+    Name                                         C5
+    Label                                        C5
+    Type                                         ARRAY
+    SQL Type                                     REAL ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        7
+    Name                                         C6
+    Label                                        C6
+    Type                                         ARRAY
+    SQL Type                                     DOUBLE PRECISION ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        8
+    Name                                         C7
+    Label                                        C7
+    Type                                         ARRAY
+    SQL Type                                     NUMERIC(31, 2) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NUMARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"A" : 1,
+		"C1" : [
+			true,
+			false
+		],
+		"C2" : [
+			-12345,
+			null
+		],
+		"C3" : [
+			-123456789,
+			123456789
+		],
+		"C4" : [
+			-1234567890
+		],
+		"C5" : [
+			-1234.5
+		],
+		"C6" : [
+			-4500000000000000
+		],
+		"C7" : [
+			-12345678901234567890123456789.01
+		]
+	},
+	{
+		"A" : 2,
+		"C1" : [],
+		"C2" : [],
+		"C3" : [
+			null
+		],
+		"C4" : [
+			1234567890
+		],
+		"C5" : [
+			1234.5
+		],
+		"C6" : [
+			4500000000000000
+		],
+		"C7" : [
+			1.23
+		]
+	},
+	{
+		"A" : 3,
+		"C1" : null,
+		"C2" : null,
+		"C3" : null,
+		"C4" : null,
+		"C5" : null,
+		"C6" : null,
+		"C7" : null
+	}
+]
+-- activity count = 3
+-- 7/9 - 0 ----------------------------------------------------------------
+
+DROP TABLE NumArray;
+-- success. update count = 0
+-- 8/9 - 0 ----------------------------------------------------------------
+
+CREATE TABLE StrArray
+(
+	a  INTEGER,
+	c1 VARCHAR(10) ARRAY,
+	c2 CHAR(3) ARRAY,
+	c3 VARBINARY(10) ARRAY,
+	c4 UUID ARRAY
+);
+-- success. update count = 0
+-- 9/9 - 0 ----------------------------------------------------------------
+.format table
+-- 9/10 - 0 ---------------------------------------------------------------
+.desc StrArray
+Column Type                        Nullable
+------ --------------------------- --------
+A      INTEGER                     Yes
+C1     CHARACTER VARYING(10) ARRAY Yes
+C2     CHARACTER(3) ARRAY          Yes
+C3     BINARY VARYING(10) ARRAY    Yes
+C4     UUID ARRAY                  Yes
+-- 9/11 - 0 ---------------------------------------------------------------
+.desc -s StrArray
+CREATE TABLE StrArray
+(
+	"A" INTEGER,
+	"C1" CHARACTER VARYING(10) ARRAY,
+	"C2" CHARACTER(3) ARRAY,
+	"C3" BINARY VARYING(10) ARRAY,
+	"C4" UUID ARRAY
+)
+-- 9/12 - 0 ---------------------------------------------------------------
+
+INSERT INTO StrArray VALUES (1, ARRAY['aa', NULL], ARRAY['abc'], ARRAY[X'deadbeef', NULL], ARRAY['12345678-1234-1234-1234-123456789abc']);
+-- success. update count = 1
+-- 10/12 - 0 --------------------------------------------------------------
+INSERT INTO StrArray VALUES (2, ARRAY[''], ARRAY[], ARRAY[X'facefeed'], ARRAY[]);
+-- success. update count = 1
+-- 11/12 - 0 --------------------------------------------------------------
+INSERT INTO StrArray VALUES (3, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 12/12 - 0 --------------------------------------------------------------
+
+.format table
+-- 12/13 - 0 --------------------------------------------------------------
+SELECT * FROM StrArray ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         A
+    Label                                        A
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 11
+    Precision                                    32
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         C1
+    Label                                        C1
+    Type                                         ARRAY
+    SQL Type                                     CHARACTER VARYING(10) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         C2
+    Label                                        C2
+    Type                                         ARRAY
+    SQL Type                                     CHARACTER(3) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         C3
+    Label                                        C3
+    Type                                         ARRAY
+    SQL Type                                     BINARY VARYING(10) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         C4
+    Label                                        C4
+    Type                                         ARRAY
+    SQL Type                                     UUID ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+A C1         C2    C3               C4
+- ---------- ----- ---------------- --------------------------------------
+1 [aa, null] [abc] [deadbeef, null] [12345678-1234-1234-1234-123456789abc]
+2 []         []    [facefeed]       []
+3 ?          ?     ?                ?
+-- activity count = 3
+-- 13/13 - 0 --------------------------------------------------------------
+.format csv
+-- 13/14 - 0 --------------------------------------------------------------
+SELECT * FROM StrArray ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         A
+    Label                                        A
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 11
+    Precision                                    32
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         C1
+    Label                                        C1
+    Type                                         ARRAY
+    SQL Type                                     CHARACTER VARYING(10) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         C2
+    Label                                        C2
+    Type                                         ARRAY
+    SQL Type                                     CHARACTER(3) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         C3
+    Label                                        C3
+    Type                                         ARRAY
+    SQL Type                                     BINARY VARYING(10) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         C4
+    Label                                        C4
+    Type                                         ARRAY
+    SQL Type                                     UUID ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+A,C1,C2,C3,C4
+1,"[aa, null]",[abc],"[deadbeef, null]",[12345678-1234-1234-1234-123456789abc]
+2,[],[],[facefeed],[]
+3,,,,
+-- activity count = 3
+-- 14/14 - 0 --------------------------------------------------------------
+.format json -p on
+-- 14/15 - 0 --------------------------------------------------------------
+SELECT * FROM StrArray ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         A
+    Label                                        A
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 11
+    Precision                                    32
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         C1
+    Label                                        C1
+    Type                                         ARRAY
+    SQL Type                                     CHARACTER VARYING(10) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         C2
+    Label                                        C2
+    Type                                         ARRAY
+    SQL Type                                     CHARACTER(3) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         C3
+    Label                                        C3
+    Type                                         ARRAY
+    SQL Type                                     BINARY VARYING(10) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         C4
+    Label                                        C4
+    Type                                         ARRAY
+    SQL Type                                     UUID ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   STRARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"A" : 1,
+		"C1" : [
+			"aa",
+			null
+		],
+		"C2" : [
+			"abc"
+		],
+		"C3" : [
+			"3q2+7w==",
+			null
+		],
+		"C4" : [
+			"12345678-1234-1234-1234-123456789abc"
+		]
+	},
+	{
+		"A" : 2,
+		"C1" : [
+			""
+		],
+		"C2" : [],
+		"C3" : [
+			"+s7+7Q=="
+		],
+		"C4" : []
+	},
+	{
+		"A" : 3,
+		"C1" : null,
+		"C2" : null,
+		"C3" : null,
+		"C4" : null
+	}
+]
+-- activity count = 3
+-- 15/15 - 0 --------------------------------------------------------------
+
+DROP TABLE StrArray;
+-- success. update count = 0
+-- 16/15 - 0 --------------------------------------------------------------
+
+CREATE TABLE TimeArray
+(
+	a  INTEGER,
+	c1 DATE ARRAY,
+	c2 TIME ARRAY,
+	c3 TIMESTAMP ARRAY,
+	c4 TIMESTAMP WITH TIME ZONE ARRAY
+);
+-- success. update count = 0
+-- 17/15 - 0 --------------------------------------------------------------
+.format table
+-- 17/16 - 0 --------------------------------------------------------------
+.desc TimeArray
+Column Type                           Nullable
+------ ------------------------------ --------
+A      INTEGER                        Yes
+C1     DATE ARRAY                     Yes
+C2     TIME ARRAY                     Yes
+C3     TIMESTAMP ARRAY                Yes
+C4     TIMESTAMP WITH TIME ZONE ARRAY Yes
+-- 17/17 - 0 --------------------------------------------------------------
+.desc -s TimeArray
+CREATE TABLE TimeArray
+(
+	"A" INTEGER,
+	"C1" DATE ARRAY,
+	"C2" TIME ARRAY,
+	"C3" TIMESTAMP ARRAY,
+	"C4" TIMESTAMP WITH TIME ZONE ARRAY
+)
+-- 17/18 - 0 --------------------------------------------------------------
+
+INSERT INTO TimeArray VALUES (1, ARRAY[DATE '2001-02-03'], ARRAY[TIME '12:34:56'], ARRAY[TIMESTAMP '2001-02-03 12:34:56'], ARRAY[TIMESTAMP WITH TIME ZONE '2001-02-03 12:34:56-08:00']);
+-- success. update count = 1
+-- 18/18 - 0 --------------------------------------------------------------
+INSERT INTO TimeArray VALUES (2, ARRAY[DATE '2001-03-04'], ARRAY[TIME '23:59:59'], ARRAY[TIMESTAMP '2001-03-04 12:34:56'], ARRAY[TIMESTAMP WITH TIME ZONE '2001-02-03 12:34:56+08:00']);
+-- success. update count = 1
+-- 19/18 - 0 --------------------------------------------------------------
+INSERT INTO TimeArray VALUES (3, NULL, NULL, NULL, NULL);
+-- success. update count = 1
+-- 20/18 - 0 --------------------------------------------------------------
+
+.format table
+-- 20/19 - 0 --------------------------------------------------------------
+SELECT * FROM TimeArray ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         A
+    Label                                        A
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 11
+    Precision                                    32
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         C1
+    Label                                        C1
+    Type                                         ARRAY
+    SQL Type                                     DATE ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         C2
+    Label                                        C2
+    Type                                         ARRAY
+    SQL Type                                     TIME ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         C3
+    Label                                        C3
+    Type                                         ARRAY
+    SQL Type                                     TIMESTAMP ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         C4
+    Label                                        C4
+    Type                                         ARRAY
+    SQL Type                                     TIMESTAMP WITH TIME ZONE ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+A C1           C2         C3                      C4
+- ------------ ---------- ----------------------- ---------------------------
+1 [2001-02-03] [12:34:56] [2001-02-03 12:34:56.0] [2001-02-03T12:34:56-08:00]
+2 [2001-03-04] [23:59:59] [2001-03-04 12:34:56.0] [2001-02-03T12:34:56+08:00]
+3 ?            ?          ?                       ?
+-- activity count = 3
+-- 21/19 - 0 --------------------------------------------------------------
+.format csv
+-- 21/20 - 0 --------------------------------------------------------------
+SELECT * FROM TimeArray ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         A
+    Label                                        A
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 11
+    Precision                                    32
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         C1
+    Label                                        C1
+    Type                                         ARRAY
+    SQL Type                                     DATE ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         C2
+    Label                                        C2
+    Type                                         ARRAY
+    SQL Type                                     TIME ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         C3
+    Label                                        C3
+    Type                                         ARRAY
+    SQL Type                                     TIMESTAMP ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         C4
+    Label                                        C4
+    Type                                         ARRAY
+    SQL Type                                     TIMESTAMP WITH TIME ZONE ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+A,C1,C2,C3,C4
+1,[2001-02-03],[12:34:56],[2001-02-03 12:34:56.0],[2001-02-03T12:34:56-08:00]
+2,[2001-03-04],[23:59:59],[2001-03-04 12:34:56.0],[2001-02-03T12:34:56+08:00]
+3,,,,
+-- activity count = 3
+-- 22/20 - 0 --------------------------------------------------------------
+.format json -p on
+-- 22/21 - 0 --------------------------------------------------------------
+SELECT * FROM TimeArray ORDER BY a;
+ResultSet Column Count                       5
+  Index                                        1
+    Name                                         A
+    Label                                        A
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 11
+    Precision                                    32
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         C1
+    Label                                        C1
+    Type                                         ARRAY
+    SQL Type                                     DATE ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         C2
+    Label                                        C2
+    Type                                         ARRAY
+    SQL Type                                     TIME ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        4
+    Name                                         C3
+    Label                                        C3
+    Type                                         ARRAY
+    SQL Type                                     TIMESTAMP ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        5
+    Name                                         C4
+    Label                                        C4
+    Type                                         ARRAY
+    SQL Type                                     TIMESTAMP WITH TIME ZONE ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   TIMEARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"A" : 1,
+		"C1" : [
+			"2001-02-03"
+		],
+		"C2" : [
+			"12:34:56"
+		],
+		"C3" : [
+			"2001-02-03 12:34:56.0"
+		],
+		"C4" : [
+			"2001-02-03T12:34:56-08:00"
+		]
+	},
+	{
+		"A" : 2,
+		"C1" : [
+			"2001-03-04"
+		],
+		"C2" : [
+			"23:59:59"
+		],
+		"C3" : [
+			"2001-03-04 12:34:56.0"
+		],
+		"C4" : [
+			"2001-02-03T12:34:56+08:00"
+		]
+	},
+	{
+		"A" : 3,
+		"C1" : null,
+		"C2" : null,
+		"C3" : null,
+		"C4" : null
+	}
+]
+-- activity count = 3
+-- 23/21 - 0 --------------------------------------------------------------
+
+DROP TABLE TimeArray;
+-- success. update count = 0
+-- 24/21 - 0 --------------------------------------------------------------
+
+CREATE TABLE NestedArray
+(
+	a  INTEGER,
+	c1 INTEGER ARRAY ARRAY,
+	c2 ROW(x INTEGER, y VARCHAR(10)) ARRAY
+);
+-- success. update count = 0
+-- 25/21 - 0 --------------------------------------------------------------
+.format table
+-- 25/22 - 0 --------------------------------------------------------------
+.desc NestedArray
+Column Type                                              Nullable
+------ ------------------------------------------------- --------
+A      INTEGER                                           Yes
+C1     INTEGER ARRAY ARRAY                               Yes
+C2     ROW("X" INTEGER, "Y" CHARACTER VARYING(10)) ARRAY Yes
+-- 25/23 - 0 --------------------------------------------------------------
+.desc -s NestedArray
+CREATE TABLE NestedArray
+(
+	"A" INTEGER,
+	"C1" INTEGER ARRAY ARRAY,
+	"C2" ROW("X" INTEGER, "Y" CHARACTER VARYING(10)) ARRAY
+)
+-- 25/24 - 0 --------------------------------------------------------------
+
+INSERT INTO NestedArray VALUES (1, ARRAY[ARRAY[1], ARRAY[2, 3]], ARRAY[ROW(1, 'a')]);
+-- success. update count = 1
+-- 26/24 - 0 --------------------------------------------------------------
+INSERT INTO NestedArray VALUES (2, ARRAY[ARRAY[], NULL], ARRAY[ROW(NULL, NULL), NULL]);
+-- success. update count = 1
+-- 27/24 - 0 --------------------------------------------------------------
+INSERT INTO NestedArray VALUES (3, NULL, NULL);
+-- success. update count = 1
+-- 28/24 - 0 --------------------------------------------------------------
+
+.format table
+-- 28/25 - 0 --------------------------------------------------------------
+SELECT * FROM NestedArray ORDER BY a;
+ResultSet Column Count                       3
+  Index                                        1
+    Name                                         A
+    Label                                        A
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NESTEDARRAY
+    Display Size                                 11
+    Precision                                    32
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         C1
+    Label                                        C1
+    Type                                         ARRAY
+    SQL Type                                     INTEGER ARRAY ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NESTEDARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         C2
+    Label                                        C2
+    Type                                         ARRAY
+    SQL Type                                     ROW("X" INTEGER, "Y" CHARACTER VARYING(10)) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NESTEDARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+A C1            C2
+- ------------- ------------------------
+1 [[1], [2, 3]] [ROW (1, a)]
+2 [[], null]    [ROW (null, null), null]
+3 ?             ?
+-- activity count = 3
+-- 29/25 - 0 --------------------------------------------------------------
+.format csv
+-- 29/26 - 0 --------------------------------------------------------------
+SELECT * FROM NestedArray ORDER BY a;
+ResultSet Column Count                       3
+  Index                                        1
+    Name                                         A
+    Label                                        A
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NESTEDARRAY
+    Display Size                                 11
+    Precision                                    32
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         C1
+    Label                                        C1
+    Type                                         ARRAY
+    SQL Type                                     INTEGER ARRAY ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NESTEDARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         C2
+    Label                                        C2
+    Type                                         ARRAY
+    SQL Type                                     ROW("X" INTEGER, "Y" CHARACTER VARYING(10)) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NESTEDARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+A,C1,C2
+1,"[[1], [2, 3]]","[ROW (1, a)]"
+2,"[[], null]","[ROW (null, null), null]"
+3,,
+-- activity count = 3
+-- 30/26 - 0 --------------------------------------------------------------
+.format json -p on
+-- 30/27 - 0 --------------------------------------------------------------
+SELECT * FROM NestedArray ORDER BY a;
+ResultSet Column Count                       3
+  Index                                        1
+    Name                                         A
+    Label                                        A
+    Type                                         INTEGER
+    SQL Type                                     INTEGER
+    Java Class                                   java.lang.Integer
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NESTEDARRAY
+    Display Size                                 11
+    Precision                                    32
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       Y
+    Writable                                     Y
+  Index                                        2
+    Name                                         C1
+    Label                                        C1
+    Type                                         ARRAY
+    SQL Type                                     INTEGER ARRAY ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NESTEDARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+  Index                                        3
+    Name                                         C2
+    Label                                        C2
+    Type                                         ARRAY
+    SQL Type                                     ROW("X" INTEGER, "Y" CHARACTER VARYING(10)) ARRAY
+    Java Class                                   java.sql.Array
+    Catalog                                      UNNAMED
+    Schema                                       PUBLIC
+    Table Name                                   NESTEDARRAY
+    Display Size                                 2147483647
+    Precision                                    65536
+    Scale                                        0
+    Auto Increment                               N
+    Case Sensitive                               Y
+    Currency                                     N
+    Definitely Writable                          N
+    Nullable                                     1
+    Read Only                                    N
+    Searchable                                   Y
+    Signed                                       N
+    Writable                                     Y
+-- success --
+[
+	{
+		"A" : 1,
+		"C1" : [
+			"[1]",
+			"[2, 3]"
+		],
+		"C2" : [
+			"ROW (1, a)"
+		]
+	},
+	{
+		"A" : 2,
+		"C1" : [
+			"[]",
+			null
+		],
+		"C2" : [
+			"ROW (null, null)",
+			null
+		]
+	},
+	{
+		"A" : 3,
+		"C1" : null,
+		"C2" : null
+	}
+]
+-- activity count = 3
+-- 31/27 - 0 --------------------------------------------------------------
+
+DROP TABLE NestedArray;
+-- success. update count = 0
+-- 32/27 - 0 --------------------------------------------------------------
+
+.close
+-- 32/28 - 0 --------------------------------------------------------------

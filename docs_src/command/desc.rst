@@ -64,5 +64,5 @@ use database specific SQL rather than the generic approach used.  For instance,
 Teradata uses ``HELP TABLE <tableName>`` and ``SHOW TABLE <tableName>`` to get
 the column information, and the table schema, respectively.
 
-By default, MySQL, Teradata, SQLite have been configured to use the native
-approach to display the table columns and schema.
+By default, DuckDB, MariaDB, MySQL, SQLite and Teradata have been configured to
+use the native approach to display the table columns and schema.

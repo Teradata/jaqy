@@ -32,7 +32,9 @@ It is designed with the following features in mind.
   import and export formats, etc.
 
 Jaqy is mainly tested against `SQLite <https://github.com/xerial/sqlite-jdbc>`__,
-`Apache Derby <https://db.apache.org/derby/>`__, `MySQL <https://www.mysql.com/>`__,
+`Apache Derby <https://db.apache.org/derby/>`__, `DuckDB <https://duckdb.org/>`__,
+`H2 <https://www.h2database.com/>`__, `MariaDB <https://mariadb.org/>`__,
+`MySQL <https://www.mysql.com/>`__,
 `Microsoft SQL Server <https://www.microsoft.com/en-us/sql-server/>`__ and
 `PostgreSQL <https://www.postgresql.org/>`__,
 since they can be easily made available as part of

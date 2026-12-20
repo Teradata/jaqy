@@ -1,7 +1,10 @@
 .protocol oracle oracle.jdbc.driver.OracleDriver
 .protocol mysql com.mysql.cj.jdbc.Driver
+.protocol mariadb org.mariadb.jdbc.Driver
 .protocol postgresql org.postgresql.Driver
 .protocol sqlite org.sqlite.JDBC
+.protocol h2 org.h2.Driver
+.protocol duckdb org.duckdb.DuckDBDriver
 .protocol sqlserver com.microsoft.sqlserver.jdbc.SQLServerDriver
 .protocol teradata com.teradata.jdbc.TeraDriver
 .alias quit
@@ -11,6 +14,44 @@
 [
 {
 	"protocol":	"mysql",
+	"features": {
+		"schema" : false,
+		"stream" : false,
+		"setObjectType" : false
+	},
+	"typeMap": [
+		{ "type" : "CHAR", "name" : "CHAR({0,number,#})", "maxPrecision" : 255 },
+		{ "type" : "VARCHAR", "name" : "VARCHAR({0,number,#})", "maxPrecision" : 21845 }
+	],
+	"importTypeMap": [
+		{ "type" : "CHAR", "name" : "TEXT", "maxPrecision" : 65535 },
+		{ "type" : "VARCHAR", "name" : "TEXT", "maxPrecision" : 65535 },
+		{ "type" : "LONGVARCHAR", "name" : "MEDIUMTEXT", "maxPrecision" : 16777215 },
+		{ "type" : "CLOB", "name" : "LONGTEXT", "maxPrecision" : 2147483647 },
+		{ "type" : "NCHAR", "name" : "TEXT", "maxPrecision" : 32767 },
+		{ "type" : "NVARCHAR", "name" : "TEXT", "maxPrecision" : 32767 },
+		{ "type" : "LONGNVARCHAR", "name" : "MEDIUMTEXT", "maxPrecision" : 8388607 },
+		{ "type" : "NCLOB", "name" : "LONGTEXT", "maxPrecision" : 1073741823 },
+		{ "type" : "BINARY", "name" : "BLOB", "maxPrecision" : 65535 },
+		{ "type" : "VARBINARY", "name" : "BLOB", "maxPrecision" : 65535 },
+		{ "type" : "LONGVARBINARY", "name" : "MEDIUMBLOB", "maxPrecision" : 16777215 },
+		{ "type" : "BLOB", "name" : "LONGBLOB", "maxPrecision" : 2147483647 }
+	],
+	"catalogSQL": {
+		"sql" : "SELECT DATABASE()",
+		"field" : 1
+	},
+	"tableSchemaSQL": {
+		"sql" : "SHOW CREATE TABLE {0}",
+		"field" : 2
+	},
+	"tableColumnSQL": {
+		"sql" : "DESCRIBE {0}",
+		"field" : 1
+	}
+},
+{
+	"protocol":	"mariadb",
 	"features": {
 		"schema" : false,
 		"stream" : false,
@@ -84,6 +125,31 @@
 	},
 	"tableColumnSQL": {
 		"sql" : "PRAGMA table_info([{0}])",
+		"field" : 1
+	}
+},
+{
+	"protocol":	"duckdb",
+	"features": {
+		"setObjectType" : false
+	},
+	"typeMap": [
+		{ "type" : "BOOLEAN", "name" : "BOOLEAN" },
+		{ "type" : "BLOB", "name" : "BLOB" },
+		{ "type" : "CLOB", "name" : "VARCHAR" },
+		{ "type" : "NCHAR", "name" : "VARCHAR" },
+		{ "type" : "NVARCHAR", "name" : "VARCHAR" },
+		{ "type" : "LONGNVARCHAR", "name" : "VARCHAR" },
+		{ "type" : "NCLOB", "name" : "VARCHAR" },
+		{ "type" : "TIME_WITH_TIMEZONE", "name" : "TIME WITH TIME ZONE" },
+		{ "type" : "TIMESTAMP_WITH_TIMEZONE", "name" : "TIMESTAMP WITH TIME ZONE" }
+	],
+	"tableSchemaSQL": {
+		"sql" : "SELECT sql FROM duckdb_tables() WHERE lower(''{0}'') IN (lower(table_name), lower(schema_name || ''.'' || table_name)) ORDER BY schema_name = current_schema() DESC LIMIT 1",
+		"field" : 1
+	},
+	"tableColumnSQL": {
+		"sql" : "DESCRIBE {0}",
 		"field" : 1
 	}
 },

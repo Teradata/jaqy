@@ -36,7 +36,7 @@ jobs:
       - name: Install hexdump
         run: command -v hexdump || (sudo apt-get update && sudo apt-get install -y bsdextrautils)
 
-      - name: Start MySQL, PostgreSQL, SQL Server and Azurite
+      - name: Start MySQL, MariaDB, PostgreSQL, SQL Server and Azurite
         run: docker compose up -d --quiet-pull --wait --wait-timeout 180
 
       - name: Build and run unit tests

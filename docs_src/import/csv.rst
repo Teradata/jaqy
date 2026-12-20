@@ -73,8 +73,8 @@ being filtered.  The default list has it, but a list specified using
 
 .. note::
 
-	MySQL and SQLite JDBC drivers do not give the column types of an existing
-	table.  For these databases, empty cells are only converted to NULL
+	MariaDB, MySQL and SQLite JDBC drivers do not give the column types of an
+	existing table.  For these databases, empty cells are only converted to NULL
 	if `.importtable <../command/importtable.html>`__ creates the table, or
 	if ``--nafilter`` is specified.
 
