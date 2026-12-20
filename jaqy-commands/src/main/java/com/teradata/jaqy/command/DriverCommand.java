@@ -16,7 +16,6 @@
 package com.teradata.jaqy.command;
 
 import java.sql.Driver;
-import java.sql.SQLException;
 
 import com.teradata.jaqy.JDBCWrapperDriver;
 import com.teradata.jaqy.JaqyInterpreter;
