@@ -17,10 +17,10 @@ CREATE TABLE MyTable (a INTEGER, b VARCHAR(100));
 .import csv -h lib/import4.csv
 -- 1/3 - 0 ----------------------------------------------------------------
 .importschema
-Column Type    Nullable
------- ------- --------
-a      INTEGER No
-b      INTEGER Yes
+Column Type       Nullable
+------ ---------- --------
+a      INTEGER    No
+b      VARCHAR(3) Yes
 -- 1/4 - 0 ----------------------------------------------------------------
 INSERT INTO MyTable VALUES (?, ?);
 -- success. update count = 1

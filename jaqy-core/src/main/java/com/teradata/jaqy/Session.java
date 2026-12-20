@@ -28,6 +28,7 @@ import com.teradata.jaqy.connection.JaqyStatement;
 import com.teradata.jaqy.interfaces.*;
 import com.teradata.jaqy.parser.FieldParser;
 import com.teradata.jaqy.schema.ParameterInfo;
+import com.teradata.jaqy.schema.SchemaInfo;
 import com.teradata.jaqy.utils.DriverManagerUtils;
 import com.teradata.jaqy.utils.ImportExpressionHandler;
 import com.teradata.jaqy.utils.ParameterMetaDataUtils;
@@ -253,6 +254,22 @@ public class Session
 
     public void importQuery (String sql, JaqyInterpreter interpreter) throws Exception
     {
+        importQuery (sql, null, interpreter);
+    }
+
+    /**
+     * Import data using a SQL.
+     *
+     * @param   sql
+     *          the SQL.
+     * @param   schemaInfo
+     *          the schema used to create the table, in the order of the
+     *          parameters.  It is null if it is not known.
+     * @param   interpreter
+     *          the interpreter.
+     */
+    public void importQuery (String sql, SchemaInfo schemaInfo, JaqyInterpreter interpreter) throws Exception
+    {
         interpreter.incSqlCount ();
 
         JaqyPreparedStatement stmt = null;
@@ -278,6 +295,11 @@ public class Session
                 throw new IOException ("no parameters detected.");
             for (ParameterInfo paramInfo : parameterInfos)
                 helper.fixParameterInfo (paramInfo);
+            if (schemaInfo != null)
+            {
+                for (int i = 0; i < parameterInfos.length && i < schemaInfo.columns.length; ++i)
+                    parameterInfos[i].tableType = schemaInfo.columns[i].type;
+            }
 
             int columns = stmt.getParameterCount ();
             long batchCount = 0;

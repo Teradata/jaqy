@@ -15,11 +15,18 @@
  */
 package com.teradata.jaqy.schema;
 
+import java.sql.Types;
+
 /**
  * @author  Heng Yuan
  */
 public class ParameterInfo extends BasicColumnInfo
 {
+    /**
+     * The type of the column in the table created by .importtable command.
+     * Some JDBC drivers do not give the actual parameter types.
+     */
+    public int tableType = Types.NULL;
     public int nullable;
     public boolean signed;
     public int mode;

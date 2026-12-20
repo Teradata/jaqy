@@ -40,6 +40,7 @@ import com.teradata.jaqy.utils.CSVImportInfo;
 import com.teradata.jaqy.utils.CSVUtils;
 import com.teradata.jaqy.utils.FileUtils;
 import com.teradata.jaqy.utils.ImporterUtils;
+import com.teradata.jaqy.utils.TypesUtils;
 
 /**
  * @author  Heng Yuan
@@ -59,7 +60,7 @@ public class CSVImporter implements JaqyImporter
     private Iterator<CSVRecord> m_iterator;
     private CSVRecord m_record;
     private boolean m_naFilter;
-    private String[] m_naValues;
+    private String[] m_naValues = DEFAULT_NA_VALUES;
     private SchemaInfo m_schemaInfo;
     private int[] m_exps;
 
@@ -76,7 +77,6 @@ public class CSVImporter implements JaqyImporter
         m_parser = format.parse (reader);
         m_headers = m_parser.getHeaderMap ();
         m_iterator = m_parser.iterator ();
-        m_naValues = DEFAULT_NA_VALUES;
     }
 
     @Override
@@ -105,7 +105,7 @@ public class CSVImporter implements JaqyImporter
                 headers[i] = map.get (i);
             }
         }
-        m_schemaInfo = CSVUtils.getSchemaInfo (headers, m_iterator, m_naValues, m_options.precise, m_options.scanThreshold);
+        m_schemaInfo = CSVUtils.getSchemaInfo (headers, m_iterator, m_naFilter ? m_naValues : null, m_options.precise, m_options.scanThreshold);
         m_parser.close ();
         // reopen the file since we just did the scan
         openFile (m_file, m_options.charset, m_options.format);
@@ -193,6 +193,11 @@ public class CSVImporter implements JaqyImporter
                 else
                     return new FileClob (file, importInfo.charset);
             }
+            // An empty cell cannot be a number, so it has to be NULL.
+            if (value.length () == 0 &&
+                (TypesUtils.isNumber (paramInfo.type) ||
+                 TypesUtils.isNumber (paramInfo.tableType)))
+                return null;
             return value;
         }
         catch (ArrayIndexOutOfBoundsException ex)
