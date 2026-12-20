@@ -1,0 +1,59 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- CSV columns with the names of files, and the schema of the import
+--------------------------------------------------------------------------
+.run ../common/h2_setup.sql
+-- Running script: ../common/h2_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open h2:mem:
+-- 0/2 - 0 ----------------------------------------------------------------
+.format table
+-- 0/3 - 0 ----------------------------------------------------------------
+
+-- The file names are not the data, so column b is a CLOB and c a BLOB.
+.import csv -h -e UTF-8 -j2 -k3 lib/lob_files.csv
+-- 0/4 - 0 ----------------------------------------------------------------
+.importschema
+Column Type                   Nullable
+------ ---------------------- --------
+a      INTEGER                No
+b      CHARACTER LARGE OBJECT Yes
+c      BINARY LARGE OBJECT    Yes
+-- 0/5 - 0 ----------------------------------------------------------------
+.importtable LobTable
+-- Table Schema --
+CREATE TABLE LobTable
+(
+	"a" INTEGER NOT NULL,
+	"b" CHARACTER LARGE OBJECT,
+	"c" BINARY LARGE OBJECT
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO LobTable VALUES (?,?,?)
+-- success. update count = 1
+-- 2/6 - 0 ----------------------------------------------------------------
+.desc LobTable
+Column Type                   Nullable
+------ ---------------------- --------
+a      INTEGER                No
+b      CHARACTER LARGE OBJECT Yes
+c      BINARY LARGE OBJECT    Yes
+-- 2/7 - 0 ----------------------------------------------------------------
+SELECT * FROM LobTable ORDER BY 1;
+-- success --
+a b             c
+- ------------- ------
+1 Hello, world. 616263
+2 ?             ?
+3 Grüße
+        646566
+-- activity count = 3
+-- 3/7 - 0 ----------------------------------------------------------------
+DROP TABLE LobTable;
+-- success. update count = 0
+-- 4/7 - 0 ----------------------------------------------------------------
+
+.close
+-- 4/8 - 0 ----------------------------------------------------------------

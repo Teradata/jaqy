@@ -174,15 +174,16 @@
 		{ "type" : "BOOLEAN", "name" : "bit" },
 		{ "type" : "BINARY", "name" : "binary({0,number,#})", "maxPrecision" : 2147483648 },
 		{ "type" : "VARBINARY", "name" : "varbinary({0,number,#})", "maxPrecision" : 2147483648 },
-		{ "type" : "LONGVARBINARY", "name" : "varbinary({0,number,#})", "maxPrecision" : 2147483648 },
+		{ "type" : "LONGVARBINARY", "name" : "varbinary(max)", "maxPrecision" : 2147483647 },
+		{ "type" : "BLOB", "name" : "varbinary(max)", "maxPrecision" : 2147483647 },
 		{ "type" : "CHAR", "name" : "char({0,number,#})", "maxPrecision" : 2147483648 },
 		{ "type" : "VARCHAR", "name" : "varchar({0,number,#})", "maxPrecision" : 2147483648 },
-		{ "type" : "LONGVARCHAR", "name" : "varchar({0,number,#})", "maxPrecision" : 2147483648 },
-		{ "type" : "CLOB", "name" : "varchar({0,number,#})", "maxPrecision" : 2147483648 },
+		{ "type" : "LONGVARCHAR", "name" : "varchar(max)", "maxPrecision" : 2147483647 },
+		{ "type" : "CLOB", "name" : "varchar(max)", "maxPrecision" : 2147483647 },
 		{ "type" : "NCHAR", "name" : "nchar({0,number,#})", "maxPrecision" : 1073741824 },
 		{ "type" : "NVARCHAR", "name" : "nvarchar({0,number,#})", "maxPrecision" : 1073741824 },
-		{ "type" : "LONGNVARCHAR", "name" : "nvarchar({0,number,#})", "maxPrecision" : 1073741824 },
-		{ "type" : "NCLOB", "name" : "nvarchar({0,number,#})", "maxPrecision" : 1073741824 }
+		{ "type" : "LONGNVARCHAR", "name" : "nvarchar(max)", "maxPrecision" : 1073741823 },
+		{ "type" : "NCLOB", "name" : "nvarchar(max)", "maxPrecision" : 1073741823 }
 	]
 },
 {

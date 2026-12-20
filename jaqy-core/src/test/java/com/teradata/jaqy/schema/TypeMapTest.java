@@ -16,6 +16,8 @@
 package com.teradata.jaqy.schema;
 
 import java.sql.Types;
+import java.text.MessageFormat;
+import java.util.HashMap;
 
 import org.junit.Assert;
 import org.junit.Test;
@@ -55,5 +57,33 @@ public class TypeMapTest
         Assert.assertTrue (TypeMap.isSameType ("VARCHAR(100) CHARACTER SET LATIN", "VARCHAR"));
         Assert.assertTrue (TypeMap.isSameType ("VARCHAR(100) CHARACTER SET LATIN", "VARCHAR CHARACTER SET LATIN"));
         Assert.assertTrue (TypeMap.isSameType ("CHAR(100) FOR BIT DATA", "CHAR() FOR BIT DATA"));
+    }
+
+    private static TypeInfo getTypeInfo (int type, String name, long maxPrecision)
+    {
+        TypeInfo info = new TypeInfo ();
+        info.type = type;
+        info.typeName = name;
+        info.maxPrecision = maxPrecision;
+        if (name.indexOf ('{') >= 0)
+            info.typeFormat = new MessageFormat (name);
+        return info;
+    }
+
+    @Test
+    public void lobSizeTest ()
+    {
+        HashMap<Integer, TypeInfo> map = new HashMap<Integer, TypeInfo> ();
+        map.put (Types.VARCHAR, getTypeInfo (Types.VARCHAR, "VARCHAR({0,number,#})", 64000));
+        map.put (Types.CLOB, getTypeInfo (Types.CLOB, "CLOB({0,number,#})", 2097088000));
+        map.put (Types.BLOB, getTypeInfo (Types.BLOB, "varbinary(max)", 0));
+        TypeMap typeMap = new TypeMap (map);
+
+        // A large object without a size gets the largest size.
+        Assert.assertEquals ("CLOB(2097088000)", typeMap.getTypeName (Types.CLOB, Integer.MAX_VALUE, 0, false));
+        Assert.assertEquals ("CLOB(100)", typeMap.getTypeName (Types.CLOB, 100, 0, false));
+        Assert.assertEquals ("varbinary(max)", typeMap.getTypeName (Types.BLOB, Integer.MAX_VALUE, 0, false));
+        // Other types keep their sizes.
+        Assert.assertEquals ("VARCHAR(70000)", typeMap.getTypeName (Types.VARCHAR, 70000, 0, false));
     }
 }

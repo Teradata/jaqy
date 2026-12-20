@@ -120,6 +120,9 @@ path relative to the csv file.
 	.import csv -h -e UTF-16LE -j2 -k3 file1.csv
 	INSERT INTO MyTable VALUES (?, ?, ?);
 
+For the automatic schema discovery below, these columns are CLOB and BLOB
+columns, which are always nullable.  A blank entry is NULL.
+
 
 Automatic Schema Discovery
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
