@@ -16,6 +16,7 @@
 package com.teradata.jaqy.utils;
 
 import java.io.IOException;
+import java.io.OutputStream;
 
 import org.apache.parquet.io.OutputFile;
 import org.apache.parquet.io.PositionOutputStream;
@@ -28,6 +29,7 @@ import com.teradata.jaqy.interfaces.Path;
 public class JaqyParquetOutputFile implements OutputFile
 {
     private final Path m_path;
+    private OutputStream m_os;
 
     public JaqyParquetOutputFile (Path path)
     {
@@ -37,13 +39,25 @@ public class JaqyParquetOutputFile implements OutputFile
     @Override
     public PositionOutputStream create (long blockSizeHint) throws IOException
     {
-        return new JaqyParquetPositionOutputStream (m_path.getOutputStream ());
+        m_os = m_path.getOutputStream ();
+        return new JaqyParquetPositionOutputStream (m_os);
     }
 
     @Override
     public PositionOutputStream createOrOverwrite (long blockSizeHint) throws IOException
     {
-        return new JaqyParquetPositionOutputStream (m_path.getOutputStream ());
+        return create (blockSizeHint);
+    }
+
+    /**
+     * Cancel the output.
+     *
+     * @throws  IOException
+     *          in case of error.
+     */
+    public void abort () throws IOException
+    {
+        AbortableOutputStream.abort (m_os);
     }
 
     @Override

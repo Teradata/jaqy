@@ -1,0 +1,73 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- A failed export does not leave a partial file.
+--------------------------------------------------------------------------
+.run ../common/derby_setup.sql
+-- Running script: ../common/derby_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open derby:memory:pq_export_errorDB;create=true
+-- 0/2 - 0 ----------------------------------------------------------------
+
+CREATE TABLE MyTable (a INTEGER);
+-- success. update count = 0
+-- 1/2 - 0 ----------------------------------------------------------------
+INSERT INTO MyTable VALUES (1), (2), (3), (4);
+-- success. update count = 4
+-- 2/2 - 0 ----------------------------------------------------------------
+
+-- The query has an error at the 3rd row.
+.export pq file_error.parquet
+-- 2/3 - 0 ----------------------------------------------------------------
+SELECT a, 10 / (3 - a) AS b FROM MyTable;
+-- success --
+-- failure 30000: [22012] Attempt to divide by zero.
+-- 3/3 - 0 ----------------------------------------------------------------
+
+.export pq -r 1 -c zstd file_error.parquet
+-- 3/4 - 0 ----------------------------------------------------------------
+SELECT a, 10 / (3 - a) AS b FROM MyTable;
+-- success --
+-- failure 30000: [22012] Attempt to divide by zero.
+-- 4/4 - 0 ----------------------------------------------------------------
+
+.os echo file_error.*
+file_error.*
+-- 4/5 - 0 ----------------------------------------------------------------
+
+-- The same file can be used afterward.
+.export pq file_error.parquet
+-- 4/6 - 0 ----------------------------------------------------------------
+SELECT a, 10 / (5 - a) AS b FROM MyTable;
+-- success --
+-- activity count = 4
+-- 5/6 - 0 ----------------------------------------------------------------
+.import pq file_error.parquet
+-- 5/7 - 0 ----------------------------------------------------------------
+.importtable MyTable2
+-- Table Schema --
+CREATE TABLE MyTable2
+(
+	"A" INTEGER,
+	"B" INTEGER
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO MyTable2 VALUES (?,?)
+-- success. update count = 1
+-- 7/8 - 0 ----------------------------------------------------------------
+SELECT * FROM MyTable2 ORDER BY a;
+-- success --
+A  B
+- --
+1  2
+2  3
+3  5
+4 10
+-- activity count = 4
+-- 8/8 - 0 ----------------------------------------------------------------
+
+.close
+-- 8/9 - 0 ----------------------------------------------------------------
+.os rm -f file_error.parquet
+-- 8/10 - 0 ---------------------------------------------------------------

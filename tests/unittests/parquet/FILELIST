@@ -1,3 +1,4 @@
+pq_export_error.sql
 postgresql_array_nulls.sql
 postgresql_array_types.sql
 postgresql_composite_types.sql

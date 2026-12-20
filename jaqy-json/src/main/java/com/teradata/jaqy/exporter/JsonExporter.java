@@ -15,9 +15,9 @@
  */
 package com.teradata.jaqy.exporter;
 
+import java.io.IOException;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
-import java.io.Writer;
 import java.util.HashMap;
 
 import javax.json.spi.JsonProvider;
@@ -29,6 +29,7 @@ import org.yuanheng.cookjson.CookJsonProvider;
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.interfaces.JaqyExporter;
 import com.teradata.jaqy.interfaces.JaqyResultSet;
+import com.teradata.jaqy.utils.AbortableOutputStream;
 import com.teradata.jaqy.utils.JsonUtils;
 
 /**
@@ -37,23 +38,12 @@ import com.teradata.jaqy.utils.JsonUtils;
 class JsonExporter implements JaqyExporter
 {
     private final JsonExporterOptions m_options;
-    private Writer m_out;
     private OutputStream m_os;
 
     public JsonExporter (OutputStream os, JsonExporterOptions options)
     {
         m_options = options;
-        switch (m_options.format)
-        {
-            case Text:
-                m_out = new OutputStreamWriter (os, m_options.charset);
-                m_os = null;
-                break;
-            case Bson:
-                m_out = null;
-                m_os = os;
-                break;
-        }
+        m_os = os;
     }
 
     @Override
@@ -85,7 +75,7 @@ class JsonExporter implements JaqyExporter
                         config.put (CookJsonProvider.BINARY_FORMAT, CookJsonProvider.BINARY_FORMAT_HEX);
                         break;
                 }
-                g = (CookJsonGenerator)provider.createGeneratorFactory (config).createGenerator (m_out);
+                g = (CookJsonGenerator)provider.createGeneratorFactory (config).createGenerator (new OutputStreamWriter (m_os, m_options.charset));
                 break;
             }
             case Bson:
@@ -96,34 +86,15 @@ class JsonExporter implements JaqyExporter
 
         long count = JsonUtils.print (interpreter.getGlobals (), g, rs, 0);
         g.close ();
+        m_os = null;
 
         return count;
     }
 
     @Override
-    public void close ()
+    public void close () throws IOException
     {
-        if (m_out != null)
-        {
-            try
-            {
-                m_out.close ();
-                m_out = null;
-            }
-            catch (Exception ex)
-            {
-            }
-        }
-        if (m_os != null)
-        {
-            try
-            {
-                m_os.close ();
-                m_os = null;
-            }
-            catch (Exception ex)
-            {
-            }
-        }
+        AbortableOutputStream.abort (m_os);
+        m_os = null;
     }
 }

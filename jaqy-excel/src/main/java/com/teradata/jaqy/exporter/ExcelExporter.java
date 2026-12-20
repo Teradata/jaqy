@@ -16,6 +16,7 @@
 package com.teradata.jaqy.exporter;
 
 import java.io.IOException;
+import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.sql.SQLException;
@@ -34,6 +35,7 @@ import com.teradata.jaqy.interfaces.JaqyResultSet;
 import com.teradata.jaqy.interfaces.Path;
 import com.teradata.jaqy.schema.SchemaInfo;
 import com.teradata.jaqy.typehandler.TypeHandler;
+import com.teradata.jaqy.utils.AbortableOutputStream;
 import com.teradata.jaqy.utils.ResultSetMetaDataUtils;
 
 /**
@@ -44,7 +46,8 @@ class ExcelExporter implements JaqyExporter
     private final static int WIDTH_ADJUST = 2;
 
     private final ExcelExporterOptions m_options;
-    private Workbook m_wb;
+    private final Workbook m_wb;
+    private OutputStream m_os;
 
     public ExcelExporter (Path file, ExcelExporterOptions options, JaqyInterpreter interpreter) throws IOException
     {
@@ -63,7 +66,8 @@ class ExcelExporter implements JaqyExporter
         pw.printf ("%s.%02d%02d", versions[0], sub1, sub2);
         pw.flush ();
         pw.close ();
-        m_wb = new Workbook (file.getOutputStream (), name, sw.toString ());
+        m_os = file.getOutputStream ();
+        m_wb = new Workbook (m_os, name, sw.toString ());
     }
 
     @Override
@@ -297,22 +301,15 @@ class ExcelExporter implements JaqyExporter
         writeFormat (ws, schemaInfo, count, headerTypes);
 
         m_wb.finish ();
-        m_wb = null;
+        m_os.close ();
+        m_os = null;
         return count;
     }
 
     @Override
-    public void close ()
+    public void close () throws IOException
     {
-        try
-        {
-            if (m_wb != null)
-            {
-                m_wb.finish ();
-            }
-        }
-        catch (Exception ex)
-        {
-        }
+        AbortableOutputStream.abort (m_os);
+        m_os = null;
     }
 }

@@ -876,8 +876,22 @@ public class JaqyInterpreter implements ExpressionHandler
         JaqyExporter exporter = getExporter ();
         if (exporter != null)
         {
-            setExporter (null);
-            m_activityCount = exporter.export (rs, this);
+            // It is detached rather than canceled.  The pipe export sets
+            // itself again.
+            m_exporter = null;
+            boolean success = false;
+            try
+            {
+                m_activityCount = exporter.export (rs, this);
+                success = true;
+            }
+            finally
+            {
+                if (!success)
+                {
+                    cancelExporter (exporter);
+                }
+            }
         }
         else if (m_quiet)
         {
@@ -975,23 +989,32 @@ public class JaqyInterpreter implements ExpressionHandler
     }
 
     /**
+     * Sets the exporter.  If there is an exporter that is not used yet, it is
+     * canceled.
+     *
      * @param   exporter
      *          the exporter to set
      */
     public void setExporter (JaqyExporter exporter)
     {
-        if (exporter != null && m_exporter != null)
-        {
-            try
-            {
-                m_exporter.close ();
-            }
-            catch (Exception ex)
-            {
-                m_globals.log (Level.INFO, ex);
-            }
-        }
+        JaqyExporter oldExporter = m_exporter;
         m_exporter = exporter;
+        if (oldExporter != null && oldExporter != exporter)
+        {
+            cancelExporter (oldExporter);
+        }
+    }
+
+    private void cancelExporter (JaqyExporter exporter)
+    {
+        try
+        {
+            exporter.close ();
+        }
+        catch (Exception ex)
+        {
+            m_globals.log (Level.INFO, ex);
+        }
     }
 
     /**

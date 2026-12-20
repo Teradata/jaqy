@@ -15,6 +15,7 @@
  */
 package com.teradata.jaqy.exporter;
 
+import java.io.IOException;
 import java.io.OutputStream;
 import java.util.logging.Level;
 
@@ -30,6 +31,7 @@ import com.teradata.jaqy.interfaces.JaqyExporter;
 import com.teradata.jaqy.interfaces.JaqyHelper;
 import com.teradata.jaqy.interfaces.JaqyResultSet;
 import com.teradata.jaqy.schema.SchemaInfo;
+import com.teradata.jaqy.utils.AbortableOutputStream;
 import com.teradata.jaqy.utils.AvroUtils;
 import com.teradata.jaqy.utils.ResultSetMetaDataUtils;
 
@@ -38,7 +40,7 @@ import com.teradata.jaqy.utils.ResultSetMetaDataUtils;
  */
 class AvroExporter implements JaqyExporter
 {
-    private final OutputStream m_os;
+    private OutputStream m_os;
     private final CodecFactory m_codecFactory;
 
     public AvroExporter (OutputStream os, CodecFactory codecFactory)
@@ -70,18 +72,14 @@ class AvroExporter implements JaqyExporter
 
         long count = AvroUtils.print (dataFileWriter, schema, rs, schemaInfo);
         dataFileWriter.close ();
+        m_os = null;
         return count;
     }
 
     @Override
-    public void close ()
+    public void close () throws IOException
     {
-        try
-        {
-            m_os.close ();
-        }
-        catch (Exception ex)
-        {
-        }
+        AbortableOutputStream.abort (m_os);
+        m_os = null;
     }
 }

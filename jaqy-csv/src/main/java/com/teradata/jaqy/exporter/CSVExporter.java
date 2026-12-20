@@ -26,6 +26,7 @@ import com.teradata.jaqy.interfaces.JaqyHelper;
 import com.teradata.jaqy.interfaces.JaqyResultSet;
 import com.teradata.jaqy.interfaces.Path;
 import com.teradata.jaqy.typehandler.TypeHandler;
+import com.teradata.jaqy.utils.AbortableOutputStream;
 import com.teradata.jaqy.utils.CSVExportInfo;
 import com.teradata.jaqy.utils.FileHandler;
 
@@ -35,14 +36,14 @@ import com.teradata.jaqy.utils.FileHandler;
 class CSVExporter implements JaqyExporter
 {
     private final Path m_file;
-    private final Writer m_out;
+    private OutputStream m_os;
     private final CSVExporterOptions m_options;
 
     public CSVExporter (Path file, CSVExporterOptions options) throws IOException
     {
         m_file = file;
         m_options = options;
-        m_out = new OutputStreamWriter (file.getOutputStream (), options.charset);
+        m_os = file.getOutputStream ();
     }
 
     @Override
@@ -54,13 +55,14 @@ class CSVExporter implements JaqyExporter
     @Override
     public long export (JaqyResultSet rs, JaqyInterpreter interpreter) throws Exception
     {
-        PrintWriter pw = new PrintWriter (new BufferedWriter (m_out));
+        // Do not use PrintWriter, since it hides the errors.
+        Writer out = new BufferedWriter (new OutputStreamWriter (m_os, m_options.charset));
         JaqyResultSetMetaData metaData = rs.getMetaData ();
         int columns = metaData.getColumnCount ();
         TypeHandler[] handlers = new TypeHandler[columns];
 
         JaqyHelper helper = rs.getHelper ();
-        CSVPrinter printer = new CSVPrinter (pw, m_options.format);
+        CSVPrinter printer = new CSVPrinter (out, m_options.format);
         for (int i = 0; i < columns; ++i)
         {
             // print the header row
@@ -85,18 +87,14 @@ class CSVExporter implements JaqyExporter
             printer.println ();
         }
         printer.close ();
+        m_os = null;
         return count;
     }
 
     @Override
-    public void close ()
+    public void close () throws IOException
     {
-        try
-        {
-            m_out.close ();
-        }
-        catch (Exception ex)
-        {
-        }
+        AbortableOutputStream.abort (m_os);
+        m_os = null;
     }
 }

@@ -84,6 +84,9 @@ public interface Path
     public InputStream getInputStream () throws IOException;
     /**
      * Creates an output stream for writing data.
+     * <p>
+     * The data is complete once the stream is closed.  If the stream is an
+     * AbortableOutputStream, it can be canceled instead.
      *
      * @return  an OutputStream for writing data.
      * @throws  IOException

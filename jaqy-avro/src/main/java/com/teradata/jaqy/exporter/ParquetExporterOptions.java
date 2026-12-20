@@ -26,10 +26,9 @@ import org.apache.parquet.avro.AvroWriteSupport;
 import org.apache.parquet.conf.PlainParquetConfiguration;
 import org.apache.parquet.hadoop.ParquetWriter;
 import org.apache.parquet.hadoop.metadata.CompressionCodecName;
+import org.apache.parquet.io.OutputFile;
 
-import com.teradata.jaqy.interfaces.Path;
 import com.teradata.jaqy.utils.JaqyParquetCodecFactory;
-import com.teradata.jaqy.utils.JaqyParquetOutputFile;
 
 /**
  * @author  Heng Yuan
@@ -42,9 +41,9 @@ class ParquetExporterOptions
     public int rowCount = -1;
     public int paddingSize = -1;
 
-    public ParquetWriter<GenericRecord> build (Path path, Schema schema) throws IOException
+    public ParquetWriter<GenericRecord> build (OutputFile file, Schema schema) throws IOException
     {
-        AvroParquetWriter.Builder<GenericRecord> builder = AvroParquetWriter.<GenericRecord>builder (new JaqyParquetOutputFile (path))
+        AvroParquetWriter.Builder<GenericRecord> builder = AvroParquetWriter.<GenericRecord>builder (file)
                 .withDataModel(GenericData.get())
                 .withCodecFactory (new JaqyParquetCodecFactory ())
                 .withCompressionCodec (codec)

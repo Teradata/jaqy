@@ -16,6 +16,7 @@
 package com.teradata.jaqy.interfaces;
 
 import java.io.Closeable;
+import java.io.IOException;
 
 import com.teradata.jaqy.JaqyInterpreter;
 
@@ -41,4 +42,15 @@ public interface JaqyExporter extends Closeable
      *          in case of error
      */
     public long export (JaqyResultSet rs, JaqyInterpreter interpreter) throws Exception;
+    /**
+     * Cancel the export, and do not keep a partial output.
+     * <p>
+     * It is called if the export is not used, or if
+     * {@link #export(JaqyResultSet, JaqyInterpreter)} has an error.  It is
+     * not called if the export is successful, so
+     * {@link #export(JaqyResultSet, JaqyInterpreter)} needs to complete the
+     * output.
+     */
+    @Override
+    public void close () throws IOException;
 }

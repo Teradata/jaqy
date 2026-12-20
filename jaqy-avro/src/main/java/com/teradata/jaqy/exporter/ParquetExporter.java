@@ -15,6 +15,7 @@
  */
 package com.teradata.jaqy.exporter;
 
+import java.io.IOException;
 import java.util.logging.Level;
 
 import org.apache.avro.Schema;
@@ -28,6 +29,7 @@ import com.teradata.jaqy.interfaces.JaqyResultSet;
 import com.teradata.jaqy.interfaces.Path;
 import com.teradata.jaqy.schema.SchemaInfo;
 import com.teradata.jaqy.utils.AvroUtils;
+import com.teradata.jaqy.utils.JaqyParquetOutputFile;
 import com.teradata.jaqy.utils.ResultSetMetaDataUtils;
 
 /**
@@ -58,10 +60,45 @@ class ParquetExporter implements JaqyExporter
         Schema schema = AvroUtils.getSchema (schemaInfo, helper);
         interpreter.getGlobals ().log (Level.INFO, "schema is " + schema.toString (true));
 
-        try (ParquetWriter<GenericRecord> writer = m_options.build (m_path, schema))
+        JaqyParquetOutputFile file = new JaqyParquetOutputFile (m_path);
+        ParquetWriter<GenericRecord> writer = null;
+        boolean success = false;
+        try
         {
+            writer = m_options.build (file, schema);
             long count = AvroUtils.print (writer, schema, rs, schemaInfo);
+            writer.close ();
+            success = true;
             return count;
+        }
+        finally
+        {
+            if (!success)
+            {
+                cancel (file, writer);
+            }
+        }
+    }
+
+    private void cancel (JaqyParquetOutputFile file, ParquetWriter<GenericRecord> writer)
+    {
+        // Closing the writer completes the file, so cancel the file first.
+        try
+        {
+            file.abort ();
+        }
+        catch (IOException ex)
+        {
+        }
+        // This has an error since the file is canceled, but it still frees the
+        // resources.
+        try
+        {
+            if (writer != null)
+                writer.close ();
+        }
+        catch (Exception ex)
+        {
         }
     }
 

@@ -81,6 +81,9 @@ public class ExportCommand extends JaqyCommandAdapter
         {
             String name = args[0];
             args = StringUtils.shiftArgs (args);
+            // Cancel the current export first, since it can be for the same
+            // file.
+            interpreter.setExporter (null);
             JaqyExporter exporter = interpreter.getGlobals ().getExporterManager ().getHandler (name, args, interpreter);
             if (exporter == null)
             {
