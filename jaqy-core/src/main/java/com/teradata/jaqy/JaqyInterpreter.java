@@ -258,6 +258,39 @@ public class JaqyInterpreter implements ExpressionHandler
     }
 
     /**
+     * Gets the text to echo for a line, with the secrets of a command,
+     * such as the password of .open, hidden.
+     *
+     * @param   line
+     *          the line to echo.
+     * @return  the text to echo.
+     */
+    public String hideSecrets (String line)
+    {
+        if (line == null || !line.startsWith ("."))
+            return line;
+        try
+        {
+            ParseCommand parseCmd = new ParseCommand ();
+            parseCommand (parseCmd, line, true);
+            if (parseCmd.alias != null || parseCmd.call == null || parseCmd.args == null)
+                return line;
+            String[] args = parseCmd.call.hideSecrets (parseCmd.args);
+            if (args == null)
+                return line;
+            StringBuilder builder = new StringBuilder ();
+            builder.append (parseCmd.silent ? ".@" : ".").append (parseCmd.cmd);
+            for (String arg : args)
+                builder.append (' ').append (arg);
+            return builder.toString ();
+        }
+        catch (Exception ex)
+        {
+            return line;
+        }
+    }
+
+    /**
      * Parse a command line.
      *
      * @param   parseCmd
@@ -439,7 +472,7 @@ public class JaqyInterpreter implements ExpressionHandler
                         {
                             if (!parseCmd.silent)
                             {
-                                display.echo (this, line, interactive);
+                                display.echo (this, hideSecrets (line), interactive);
                             }
                             executeCommand (parseCmd, interactive);
                             // Check if the command setParseAction.  If so, update

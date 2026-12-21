@@ -25,6 +25,17 @@ user, password, and the database URL in the output.
 
 	.@open -u root mysql://localhost/vagrant
 
+Passwords and keys are shown as ``****`` when a command is echoed, so
+``.open -u root -p secret mysql://localhost/vagrant`` is shown as
+``.open -u root -p **** mysql://localhost/vagrant``.  This applies to
+
+* the ``-p`` password of ``.open``, ``-D`` properties whose names contain
+  ``password``, ``secret`` or ``token``, and a password in the URL,
+  such as ``PASSWORD=secret`` or ``//user:secret@host``.
+* ``.s3 secret`` and ``.wasb key``.
+
+The arguments of an alias are shown as they are.  Use ``.@`` to hide them.
+
 It should be noted that by default, commands in ``~/.jqrc`` is not echoed.
 So it is not necessary to use ``.@`` prefix there.
 

@@ -32,6 +32,9 @@ import com.teradata.jaqy.parser.CommandParser;
  */
 public class StringUtils
 {
+    /** The text shown in place of a password or a key. */
+    public final static String HIDDEN_SECRET = "****";
+
     private final static char getChar (int v)
     {
         return (char) ((v < 10) ? ('0' + v) : ('a' + v - 10));

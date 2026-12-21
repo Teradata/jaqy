@@ -20,6 +20,7 @@ import java.sql.SQLException;
 import com.teradata.jaqy.CommandArgumentType;
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.s3.S3Utils;
+import com.teradata.jaqy.utils.StringUtils;
 
 /**
  * @author  Heng Yuan
@@ -41,6 +42,16 @@ public class S3Command extends JaqyCommandAdapter
     public CommandArgumentType getArgumentType ()
     {
         return CommandArgumentType.file;
+    }
+
+    @Override
+    public String[] hideSecrets (String[] args)
+    {
+        if (args.length < 2 || !"secret".equals (args[0]))
+            return null;
+        String[] hidden = args.clone ();
+        hidden[1] = StringUtils.HIDDEN_SECRET;
+        return hidden;
     }
 
     @Override
