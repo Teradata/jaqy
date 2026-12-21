@@ -77,7 +77,7 @@ ResultSet Column Count                       9
     Java Class                                   java.lang.Integer
     Catalog                                      
     Schema                                       
-    Table Name                                   GeoTable
+    Table Name                                   
     Display Size                                 11
     Precision                                    10
     Scale                                        0
@@ -98,7 +98,7 @@ ResultSet Column Count                       9
     Java Class                                   [B
     Catalog                                      
     Schema                                       
-    Table Name                                   GeoTable
+    Table Name                                   
     Display Size                                 2147483647
     Precision                                    2147483647
     Scale                                        0
@@ -119,7 +119,7 @@ ResultSet Column Count                       9
     Java Class                                   [B
     Catalog                                      
     Schema                                       
-    Table Name                                   GeoTable
+    Table Name                                   
     Display Size                                 2147483647
     Precision                                    2147483647
     Scale                                        0
@@ -140,7 +140,7 @@ ResultSet Column Count                       9
     Java Class                                   [B
     Catalog                                      
     Schema                                       
-    Table Name                                   GeoTable
+    Table Name                                   
     Display Size                                 2147483647
     Precision                                    2147483647
     Scale                                        0
@@ -161,7 +161,7 @@ ResultSet Column Count                       9
     Java Class                                   [B
     Catalog                                      
     Schema                                       
-    Table Name                                   GeoTable
+    Table Name                                   
     Display Size                                 2147483647
     Precision                                    2147483647
     Scale                                        0
@@ -182,7 +182,7 @@ ResultSet Column Count                       9
     Java Class                                   [B
     Catalog                                      
     Schema                                       
-    Table Name                                   GeoTable
+    Table Name                                   
     Display Size                                 2147483647
     Precision                                    2147483647
     Scale                                        0
@@ -203,7 +203,7 @@ ResultSet Column Count                       9
     Java Class                                   [B
     Catalog                                      
     Schema                                       
-    Table Name                                   GeoTable
+    Table Name                                   
     Display Size                                 2147483647
     Precision                                    2147483647
     Scale                                        0
@@ -224,7 +224,7 @@ ResultSet Column Count                       9
     Java Class                                   [B
     Catalog                                      
     Schema                                       
-    Table Name                                   GeoTable
+    Table Name                                   
     Display Size                                 2147483647
     Precision                                    2147483647
     Scale                                        0
@@ -245,7 +245,7 @@ ResultSet Column Count                       9
     Java Class                                   [B
     Catalog                                      
     Schema                                       
-    Table Name                                   GeoTable
+    Table Name                                   
     Display Size                                 2147483647
     Precision                                    2147483647
     Scale                                        0

@@ -55,7 +55,7 @@ ResultSet Column Count                       2
     Java Class                                   java.lang.Integer
     Catalog                                      
     Schema                                       
-    Table Name                                   xmlTable
+    Table Name                                   
     Display Size                                 11
     Precision                                    10
     Scale                                        0
@@ -76,7 +76,7 @@ ResultSet Column Count                       2
     Java Class                                   java.lang.String
     Catalog                                      
     Schema                                       
-    Table Name                                   xmlTable
+    Table Name                                   
     Display Size                                 1073741823
     Precision                                    1073741823
     Scale                                        0

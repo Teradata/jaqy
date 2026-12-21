@@ -79,11 +79,11 @@ DROP TABLE MyTable;
 -- Table Schema --
 CREATE TABLE MyTable
 (
-	"a" int4,
-	"b" numeric(3,2),
-	"c" numeric(3,2),
-	"d" numeric(8,5),
-	"e" int8
+	"a" int4 NOT NULL,
+	"b" numeric(3,2) NOT NULL,
+	"c" numeric(3,2) NOT NULL,
+	"d" numeric(8,5) NOT NULL,
+	"e" int8 NOT NULL
 )
 -- success. update count = 0
 -- INSERTION --

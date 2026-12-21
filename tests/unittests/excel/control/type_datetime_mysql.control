@@ -84,7 +84,7 @@ DROP TABLE MyTable;
 -- Table Schema --
 CREATE TABLE MyTable
 (
-	`a` INTEGER,
+	`a` INTEGER NOT NULL,
 	`b` DECIMAL(6,1),
 	`c` DECIMAL(17,12),
 	`d` DECIMAL(16,11)
@@ -116,7 +116,7 @@ DROP TABLE MyTable;
 -- Table Schema --
 CREATE TABLE MyTable
 (
-	`a` INTEGER,
+	`a` INTEGER NOT NULL,
 	`b` DATE,
 	`c` TIME,
 	`d` DATETIME
