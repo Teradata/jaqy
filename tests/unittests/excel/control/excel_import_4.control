@@ -23,9 +23,9 @@ Jaqy Console 1.2.0
 CREATE TABLE MyTable
 (
 	"a" INTEGER,
-	"b" REAL(3,2),
-	"c" REAL(3,2),
-	"d" REAL(8,5)
+	"b" NUMERIC(3,2),
+	"c" NUMERIC(3,2),
+	"d" NUMERIC(8,5)
 )
 -- success. update count = 0
 -- INSERTION --
@@ -56,9 +56,9 @@ DROP TABLE MyTable;
 CREATE TABLE MyTable
 (
 	"a" INTEGER,
-	"b" REAL(3,2),
-	"c" REAL(3,2),
-	"d" REAL(8,5)
+	"b" NUMERIC(3,2),
+	"c" NUMERIC(3,2),
+	"d" NUMERIC(8,5)
 )
 -- success. update count = 1
 -- INSERTION --

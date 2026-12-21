@@ -86,4 +86,26 @@ public class TypeMapTest
         // Other types keep their sizes.
         Assert.assertEquals ("VARCHAR(70000)", typeMap.getTypeName (Types.VARCHAR, 70000, 0, false));
     }
+
+    @Test
+    public void decimalSizeTest ()
+    {
+        HashMap<Integer, TypeInfo> map = new HashMap<Integer, TypeInfo> ();
+        map.put (Types.DECIMAL, getTypeInfo (Types.DECIMAL, "DECIMAL", 38));
+        map.put (Types.DOUBLE, getTypeInfo (Types.DOUBLE, "DOUBLE", 0));
+        TypeMap typeMap = new TypeMap (map);
+        Assert.assertEquals ("DECIMAL(38,0)", typeMap.getTypeName (Types.DECIMAL, 38, 0, false));
+        Assert.assertEquals ("DECIMAL(20,2)", typeMap.getTypeName (Types.DECIMAL, 20, 2, false));
+        // Too large for the DECIMAL of the database.
+        Assert.assertEquals ("DOUBLE", typeMap.getTypeName (Types.DECIMAL, 39, 0, false));
+
+        // A driver that does not give the size.
+        map.put (Types.DECIMAL, getTypeInfo (Types.DECIMAL, "DECIMAL", 0));
+        Assert.assertEquals ("DECIMAL(38,0)", typeMap.getTypeName (Types.DECIMAL, 38, 0, false));
+        Assert.assertEquals ("DOUBLE", typeMap.getTypeName (Types.DECIMAL, 39, 0, false));
+
+        // A database that allows more.
+        map.put (Types.DECIMAL, getTypeInfo (Types.DECIMAL, "NUMERIC", 1000));
+        Assert.assertEquals ("NUMERIC(70,0)", typeMap.getTypeName (Types.DECIMAL, 70, 0, false));
+    }
 }

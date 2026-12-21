@@ -1,0 +1,117 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- Schema discovery of numbers too big for INTEGER
+--------------------------------------------------------------------------
+.run ../common/sqlite_setup.sql
+-- Running script: ../common/sqlite_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open sqlite::memory:
+-- 0/2 - 0 ----------------------------------------------------------------
+.format table
+-- 0/3 - 0 ----------------------------------------------------------------
+
+-- b is BIGINT, c and d are DECIMAL.  e and f are DECIMAL if the database
+-- has a DECIMAL that large, and DOUBLE otherwise.
+.import csv -h lib/big_numbers.csv
+-- 0/4 - 0 ----------------------------------------------------------------
+.importschema
+Column Type          Nullable
+------ ------------- --------
+a      INTEGER       No
+b      INTEGER       Yes
+c      NUMERIC(19,0) Yes
+d      NUMERIC(25,0) Yes
+e      REAL          Yes
+f      REAL          Yes
+g      REAL          Yes
+-- 0/5 - 0 ----------------------------------------------------------------
+.importtable BigTable
+-- Table Schema --
+CREATE TABLE BigTable
+(
+	"a" INTEGER NOT NULL,
+	"b" INTEGER,
+	"c" NUMERIC(19,0),
+	"d" NUMERIC(25,0),
+	"e" REAL,
+	"f" REAL,
+	"g" REAL
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO BigTable VALUES (?,?,?,?,?,?,?)
+-- success. update count = 0
+-- 2/6 - 0 ----------------------------------------------------------------
+.desc BigTable
+cid name type          notnull dflt_value pk
+--- ---- ------------- ------- ---------- --
+  0 a    INTEGER             1          ?  0
+  1 b    INTEGER             0          ?  0
+  2 c    NUMERIC(19,0)       0          ?  0
+  3 d    NUMERIC(25,0)       0          ?  0
+  4 e    REAL                0          ?  0
+  5 f    REAL                0          ?  0
+  6 g    REAL                0          ?  0
+-- 2/7 - 0 ----------------------------------------------------------------
+SELECT * FROM BigTable ORDER BY 1;
+-- success --
+a                    b                     c                      d                      e                      f                      g
+- -------------------- --------------------- ---------------------- ---------------------- ---------------------- ----------------------
+1           3000000000  9.223372036854776E18 -1.2345678901234568E24  1.2345678901234568e39  1.2345678901234567e69                   1.25
+2 -9223372036854775808 -9.223372036854776E18  1.2345678901234568E24 -1.2345678901234568e39 -1.2345678901234567e69 -1.2345678901234568e39
+3  9223372036854775807                     1                      0                      1                      1                    0.5
+4                    ?                     ?                      ?                      ?                      ?                      ?
+-- activity count = 4
+-- 3/7 - 0 ----------------------------------------------------------------
+DROP TABLE BigTable;
+-- success. update count = 1
+-- 4/7 - 0 ----------------------------------------------------------------
+
+-- With -p, g is DECIMAL if the database has a DECIMAL that large.
+.import csv -h -p lib/big_numbers.csv
+-- 4/8 - 0 ----------------------------------------------------------------
+.importschema
+Column Type          Nullable
+------ ------------- --------
+a      INTEGER       No
+b      INTEGER       Yes
+c      NUMERIC(19,0) Yes
+d      NUMERIC(25,0) Yes
+e      REAL          Yes
+f      REAL          Yes
+g      REAL          Yes
+-- 4/9 - 0 ----------------------------------------------------------------
+.importtable BigTable
+-- Table Schema --
+CREATE TABLE BigTable
+(
+	"a" INTEGER NOT NULL,
+	"b" INTEGER,
+	"c" NUMERIC(19,0),
+	"d" NUMERIC(25,0),
+	"e" REAL,
+	"f" REAL,
+	"g" REAL
+)
+-- success. update count = 1
+-- INSERTION --
+INSERT INTO BigTable VALUES (?,?,?,?,?,?,?)
+-- success. update count = 0
+-- 6/10 - 0 ---------------------------------------------------------------
+SELECT * FROM BigTable ORDER BY 1;
+-- success --
+a                    b                     c                      d                      e                      f                      g
+- -------------------- --------------------- ---------------------- ---------------------- ---------------------- ----------------------
+1           3000000000  9.223372036854776E18 -1.2345678901234568E24  1.2345678901234568e39  1.2345678901234567e69                   1.25
+2 -9223372036854775808 -9.223372036854776E18  1.2345678901234568E24 -1.2345678901234568e39 -1.2345678901234567e69 -1.2345678901234568e39
+3  9223372036854775807                     1                      0                      1                      1                    0.5
+4                    ?                     ?                      ?                      ?                      ?                      ?
+-- activity count = 4
+-- 7/10 - 0 ---------------------------------------------------------------
+DROP TABLE BigTable;
+-- success. update count = 1
+-- 8/10 - 0 ---------------------------------------------------------------
+
+.close
+-- 8/11 - 0 ---------------------------------------------------------------

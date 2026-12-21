@@ -19,7 +19,7 @@ CREATE TABLE numTable1
 	"int1" INTEGER NOT NULL,
 	"int2" INTEGER NOT NULL,
 	"int4" INTEGER NOT NULL,
-	"int8" REAL NOT NULL,
+	"int8" INTEGER NOT NULL,
 	"dec" REAL NOT NULL,
 	"f4" REAL NOT NULL,
 	"f8" REAL NOT NULL
@@ -37,18 +37,18 @@ cid name type    notnull dflt_value pk
   1 int1 INTEGER       1          ?  0
   2 int2 INTEGER       1          ?  0
   3 int4 INTEGER       1          ?  0
-  4 int8 REAL          1          ?  0
+  4 int8 INTEGER       1          ?  0
   5 dec  REAL          1          ?  0
   6 f4   REAL          1          ?  0
   7 f8   REAL          1          ?  0
 -- 2/5 - 0 ----------------------------------------------------------------
 SELECT * FROM numTable1 ORDER BY 1;
 -- success --
-id int1   int2        int4                  int8  dec       f4        f8
--- ---- ------ ----------- --------------------- ---- -------- ---------
- 1    0      0           0                     0    0        0         0
- 2  127  32767  2147483647  9.223372036854776e18 3.14   3.4e38   3.4e300
- 3 -128 -32768 -2147483648 -9.223372036854776e16  -12 -3.4e-38 -3.4e-300
+id int1   int2        int4                int8  dec       f4        f8
+-- ---- ------ ----------- ------------------- ---- -------- ---------
+ 1    0      0           0                   0    0        0         0
+ 2  127  32767  2147483647 9223372036854775807 3.14   3.4e38   3.4e300
+ 3 -128 -32768 -2147483648  -92233720368547758  -12 -3.4e-38 -3.4e-300
 -- activity count = 3
 -- 3/5 - 0 ----------------------------------------------------------------
 DROP TABLE numTable1;

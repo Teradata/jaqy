@@ -1,0 +1,126 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- Schema discovery of numbers too big for INTEGER
+--------------------------------------------------------------------------
+.run ../common/mariadb_setup.sql
+-- Running script: ../common/mariadb_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open -u root mariadb://localhost:3307/
+-- 0/2 - 0 ----------------------------------------------------------------
+USE vagrant;
+-- success. update count = 0
+-- 1/2 - 0 ----------------------------------------------------------------
+.format table
+-- 1/3 - 0 ----------------------------------------------------------------
+
+-- b is BIGINT, c and d are DECIMAL.  e and f are DECIMAL if the database
+-- has a DECIMAL that large, and DOUBLE otherwise.
+.import csv -h lib/big_numbers.csv
+-- 1/4 - 0 ----------------------------------------------------------------
+.importschema
+Column Type          Nullable
+------ ------------- --------
+a      INTEGER       No
+b      BIGINT        Yes
+c      DECIMAL(19,0) Yes
+d      DECIMAL(25,0) Yes
+e      DECIMAL(40,0) Yes
+f      DOUBLE        Yes
+g      DOUBLE        Yes
+-- 1/5 - 0 ----------------------------------------------------------------
+.importtable BigTable
+-- Table Schema --
+CREATE TABLE BigTable
+(
+	`a` INTEGER NOT NULL,
+	`b` BIGINT,
+	`c` DECIMAL(19,0),
+	`d` DECIMAL(25,0),
+	`e` DECIMAL(40,0),
+	`f` DOUBLE,
+	`g` DOUBLE
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO BigTable VALUES (?,?,?,?,?,?,?)
+-- success --
+Id Affected_rows
+-- -------------
+-- activity count = 0
+-- 3/6 - 0 ----------------------------------------------------------------
+.desc BigTable
+Field Type          Null Key Default Extra
+----- ------------- ---- --- ------- -----
+a     int(11)       NO       ?       
+b     bigint(20)    YES      ?       
+c     decimal(19,0) YES      ?       
+d     decimal(25,0) YES      ?       
+e     decimal(40,0) YES      ?       
+f     double        YES      ?       
+g     double        YES      ?       
+-- 3/7 - 0 ----------------------------------------------------------------
+SELECT * FROM BigTable ORDER BY 1;
+-- success --
+a                    b                    c                          d                                         e                      f                      g
+- -------------------- -------------------- -------------------------- ----------------------------------------- ---------------------- ----------------------
+1           3000000000  9223372036854775808 -1234567890123456789012345  1234567890123456789012345678901234567890  1.2345678901234567e69                   1.25
+2 -9223372036854775808 -9223372036854775809  1234567890123456789012345 -1234567890123456789012345678901234567890 -1.2345678901234567e69 -1.2345678901234568e39
+3  9223372036854775807                    1                          0                                         1                      1                    0.5
+4                    ?                    ?                          ?                                         ?                      ?                      ?
+-- activity count = 4
+-- 4/7 - 0 ----------------------------------------------------------------
+DROP TABLE BigTable;
+-- success. update count = 0
+-- 5/7 - 0 ----------------------------------------------------------------
+
+-- With -p, g is DECIMAL if the database has a DECIMAL that large.
+.import csv -h -p lib/big_numbers.csv
+-- 5/8 - 0 ----------------------------------------------------------------
+.importschema
+Column Type          Nullable
+------ ------------- --------
+a      INTEGER       No
+b      BIGINT        Yes
+c      DECIMAL(19,0) Yes
+d      DECIMAL(25,0) Yes
+e      DECIMAL(40,0) Yes
+f      DOUBLE        Yes
+g      DECIMAL(42,2) Yes
+-- 5/9 - 0 ----------------------------------------------------------------
+.importtable BigTable
+-- Table Schema --
+CREATE TABLE BigTable
+(
+	`a` INTEGER NOT NULL,
+	`b` BIGINT,
+	`c` DECIMAL(19,0),
+	`d` DECIMAL(25,0),
+	`e` DECIMAL(40,0),
+	`f` DOUBLE,
+	`g` DECIMAL(42,2)
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO BigTable VALUES (?,?,?,?,?,?,?)
+-- success --
+Id Affected_rows
+-- -------------
+-- activity count = 0
+-- 7/10 - 0 ---------------------------------------------------------------
+SELECT * FROM BigTable ORDER BY 1;
+-- success --
+a                    b                    c                          d                                         e                      f                                            g
+- -------------------- -------------------- -------------------------- ----------------------------------------- ---------------------- --------------------------------------------
+1           3000000000  9223372036854775808 -1234567890123456789012345  1234567890123456789012345678901234567890  1.2345678901234567e69                                         1.25
+2 -9223372036854775808 -9223372036854775809  1234567890123456789012345 -1234567890123456789012345678901234567890 -1.2345678901234567e69 -1234567890123456789012345678901234567890.25
+3  9223372036854775807                    1                          0                                         1                      1                                         0.50
+4                    ?                    ?                          ?                                         ?                      ?                                            ?
+-- activity count = 4
+-- 8/10 - 0 ---------------------------------------------------------------
+DROP TABLE BigTable;
+-- success. update count = 0
+-- 9/10 - 0 ---------------------------------------------------------------
+
+.close
+-- 9/11 - 0 ---------------------------------------------------------------
