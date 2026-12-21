@@ -85,7 +85,7 @@ DROP TABLE MyTable;
 -- Table Schema --
 CREATE TABLE MyTable
 (
-	"a" int4,
+	"a" int4 NOT NULL,
 	"b" numeric(6,1),
 	"c" numeric(17,12),
 	"d" numeric(16,11),
@@ -120,7 +120,7 @@ DROP TABLE MyTable;
 -- Table Schema --
 CREATE TABLE MyTable
 (
-	"a" int4,
+	"a" int4 NOT NULL,
 	"b" date,
 	"c" time,
 	"d" timestamp,

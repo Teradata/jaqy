@@ -260,7 +260,6 @@ Test
 -- 35/3 - 0 ---------------------------------------------------------------
 SELECT CAST('2001-02-03 12:03:04.12' AS TIMESTAMP(2)) AS Test;
 -- failure 291: [S0001] CAST or CONVERT: invalid attributes specified for type 'timestamp'
--- cause   16945: [S0001] The cursor was not declared.
 -- 36/3 - 0 ---------------------------------------------------------------
 SELECT CAST('2001-02-03 12:03:04-08:00' AS TIMESTAMP WITH TIME ZONE) AS Test;
 -- failure 156: [S0001] Incorrect syntax near the keyword 'WITH'.
@@ -278,11 +277,9 @@ SELECT CAST('2001-02-03 12:03:04.12-08:00' AS TIMESTAMP(2) WITH TIME ZONE) AS Te
 -- Boolean type
 SELECT TRUE AS Test;
 -- failure 207: [S0001] Invalid column name 'TRUE'.
--- cause   16945: [S0001] The cursor was not declared.
 -- 39/3 - 0 ---------------------------------------------------------------
 SELECT FALSE AS Test;
 -- failure 207: [S0001] Invalid column name 'FALSE'.
--- cause   16945: [S0001] The cursor was not declared.
 -- 40/3 - 0 ---------------------------------------------------------------
 
 -- Distinct Types
@@ -292,7 +289,6 @@ CREATE TYPE MyInt AS INTEGER FINAL;
 
 SELECT CAST(123 AS MyINT) AS Test;
 -- failure 243: [S0001] Type MyINT is not a defined system type.
--- cause   16945: [S0001] The cursor was not declared.
 -- 42/3 - 0 ---------------------------------------------------------------
 
 DROP TYPE MyInt;
@@ -320,11 +316,9 @@ SELECT XMLELEMENT(NAME 'Customer', XMLATTRIBUTES('123' AS id), XMLFOREST('Joe' A
 --------------------------------------------------------------------------
 SELECT CAST('POINT(1 1)' AS ST_GEOMETRY) AS Test;
 -- failure 243: [S0001] Type ST_GEOMETRY is not a defined system type.
--- cause   16945: [S0001] The cursor was not declared.
 -- 46/3 - 0 ---------------------------------------------------------------
 SELECT CAST('POINT(1 1)' AS ST_GEOMETRY).ST_MBR () AS Test;
 -- failure 243: [S0001] Type ST_GEOMETRY is not a defined system type.
--- cause   16945: [S0001] The cursor was not declared.
 -- 47/3 - 0 ---------------------------------------------------------------
 .close
 -- 47/4 - 0 ---------------------------------------------------------------

@@ -14,19 +14,25 @@ Options
 	  -r,--rowthreshold <arg>      sets row threshold.  Scan up to this number of
 	                               rows to determine the size of the column.
 
-``-a`` option requires the ResultSet to be rewindable in order to scan all
-the rows.  If it is
-`TYPE_FORWARD_ONLY <https://docs.oracle.com/javase/8/docs/api/java/sql/ResultSet.html#TYPE_FORWARD_ONLY>`__
-(e.g. SQLite ResultSet), then an in-memory copy of the ResultSet is made.
-This action requires a lot of memory.  When this option is on,
+``-a`` option scans the first rows, up to ``-r`` rows, to find the column
+widths.  The text of these rows is kept until the widths are known, and the
+rest of the rows are printed as they are read.  If the rows kept use more
+than an eighth of the Java heap, such as with ``-r 0``, which scans all the
+rows, they are kept in a temporary file instead.  When this option is on,
 ``--columnthreshold`` and ``--maxsize`` options are ignored.  This option
 is on by default.
+
+The table format reads the rows once, from the first to the last, so
+drivers that can stream a result do not keep all of it in memory.  Some
+drivers need settings for that: PostgreSQL needs a fetch size (see
+`.set fetchsize <../setting/fetchsize.html>`__) and autocommit off, and
+MySQL needs ``useCursorFetch=true`` in the URL and a fetch size.
 
 ``-c`` option default value is 1.
 
 ``-m`` option default value is 100.
 
-``-r`` option default value is 1000.
+``-r`` option default value is 1000.  0 scans all the rows.
 
 .. note::
 

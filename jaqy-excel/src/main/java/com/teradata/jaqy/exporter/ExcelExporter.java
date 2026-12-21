@@ -44,6 +44,11 @@ import com.teradata.jaqy.utils.ResultSetMetaDataUtils;
 class ExcelExporter implements JaqyExporter
 {
     private final static int WIDTH_ADJUST = 2;
+    /**
+     * The number of rows kept in memory before they are written to the file.
+     * The column widths are set from these rows.
+     */
+    private final static int FLUSH_ROWS = 1000;
 
     private final ExcelExporterOptions m_options;
     private final Workbook m_wb;
@@ -111,6 +116,20 @@ class ExcelExporter implements JaqyExporter
     {
         int numColumns = schemaInfo.getNumColumns ();
 
+        // Without swap, each row is written to the file once FLUSH_ROWS rows
+        // are done, so the formats are set on each cell as it is written.
+        // With swap, each row is a column, so the whole sheet is kept and the
+        // formats are set at the end.
+        boolean stream = !m_options.swap;
+        boolean flushed = false;
+        String[] dateFormats = new String[numColumns];
+        String[] decimalFormats = new String[numColumns];
+        for (int i = 0; i < numColumns; ++i)
+        {
+            dateFormats[i] = getDateFormat (schemaInfo.getType (i + 1));
+            decimalFormats[i] = getDecimalFormat (schemaInfo, i + 1);
+        }
+
         JaqyHelper helper = rs.getHelper ();
         TypeHandler[] handlers = new TypeHandler[numColumns];
         for (int i = 0; i < numColumns; ++i)
@@ -139,6 +158,8 @@ class ExcelExporter implements JaqyExporter
                 if (obj instanceof Number)
                 {
                     ws.value (row, col, (Number)obj);
+                    if (stream && decimalFormats[i] != null && headerTypes[i] != Types.TIMESTAMP)
+                        ws.style (row, col).format (decimalFormats[i]).set ();
                 }
                 else if (obj instanceof Date)
                 {
@@ -146,16 +167,22 @@ class ExcelExporter implements JaqyExporter
                     // java.sql.Date and java.sql.Time do not support toInstant (),
                     // which is used by fastexcel.
                     ws.value (row, col, new Date (((Date)obj).getTime ()));
+                    if (stream)
+                        ws.style (row, col).format (dateFormats[i]).set ();
                 }
                 else if (obj instanceof LocalDate)
                 {
                     headerTypes[i] = Types.TIMESTAMP;
                     ws.value (row, col, (LocalDate)obj);
+                    if (stream)
+                        ws.style (row, col).format (dateFormats[i]).set ();
                 }
                 else if (obj instanceof LocalDateTime)
                 {
                     headerTypes[i] = Types.TIMESTAMP;
                     ws.value (row, col, (LocalDateTime)obj);
+                    if (stream)
+                        ws.style (row, col).format (dateFormats[i]).set ();
                 }
                 else if (obj instanceof Boolean)
                 {
@@ -163,7 +190,13 @@ class ExcelExporter implements JaqyExporter
                 }
                 else if (obj != null)
                 {
-                    ws.value (row, col, handlers[i].getString (rs, i + 1, interpreter));
+                    String str = handlers[i].getString (rs, i + 1, interpreter);
+                    // The shared strings are kept in memory until the end,
+                    // so the streamed rows keep their strings in the cell.
+                    if (stream)
+                        ws.inlineString (row, col, str);
+                    else
+                        ws.value (row, col, str);
                 }
 
                 if (m_options.swap)
@@ -186,99 +219,105 @@ class ExcelExporter implements JaqyExporter
                 ++row;
                 col = 0;
             }
+
+            if (stream && (count % FLUSH_ROWS) == 0)
+            {
+                if (!flushed)
+                {
+                    // The widths are written with the first rows.
+                    writeWidths (ws, schemaInfo, headerTypes);
+                    flushed = true;
+                }
+                ws.flush ();
+            }
+        }
+        if (stream && !flushed)
+        {
+            writeWidths (ws, schemaInfo, headerTypes);
         }
         return count;
     }
 
+    private static String getDateFormat (int type)
+    {
+        switch (type)
+        {
+            case Types.DATE:
+                return "yyyy-MM-dd";
+            case Types.TIME:
+            case Types.TIME_WITH_TIMEZONE:
+                return "hh:mm:ss";
+            default:
+                return "yyyy-MM-dd hh:mm:ss";
+        }
+    }
+
+    /**
+     * Gets the format of a DECIMAL or NUMERIC column with a scale.
+     *
+     * @return  the format, or null if the column does not need one.
+     */
+    private static String getDecimalFormat (SchemaInfo schemaInfo, int column) throws SQLException
+    {
+        int type = schemaInfo.getType (column);
+        if (type != Types.DECIMAL && type != Types.NUMERIC)
+            return null;
+        int scale = schemaInfo.getScale (column);
+        if (scale <= 0)
+            return null;
+        StringBuilder builder = new StringBuilder (scale + 2);
+        builder.append ("0.");
+        for (int j = 0; j < scale; ++j)
+        {
+            builder.append ('0');
+        }
+        return builder.toString ();
+    }
+
+    /**
+     * Sets the widths of date and decimal columns, when the rows are not
+     * swapped.
+     */
+    private void writeWidths (Worksheet ws, SchemaInfo schemaInfo, int[] headerTypes) throws SQLException
+    {
+        for (int i = 0; i < headerTypes.length; ++i)
+        {
+            if (headerTypes[i] == Types.TIMESTAMP)
+            {
+                ws.width (i, getDateFormat (schemaInfo.getType (i + 1)).length () + WIDTH_ADJUST);
+            }
+            else if (getDecimalFormat (schemaInfo, i + 1) != null)
+            {
+                ws.width (i, schemaInfo.getPrecision (i + 1) + WIDTH_ADJUST);
+            }
+        }
+    }
+
+    /**
+     * Sets the formats of the date and decimal rows, when the rows are
+     * swapped into columns.
+     */
     private void writeFormat (Worksheet ws, SchemaInfo schemaInfo, int count, int[] headerTypes) throws SQLException
     {
-        int rowMin = 0;
-        int colMin = 0;
-        int rowMax = 0;
-        int colMax = 0;
-
-        if (m_options.swap)
-        {
-            colMin = 1;
-            colMax = count + 1;
-        }
-        else
-        {
-            rowMin = 1;
-            rowMax = count + 1;
-        }
+        // The data are in columns 1 to count.
+        if (count == 0)
+            return;
+        int colMin = 1;
+        int colMax = count;
 
         int numColumns = headerTypes.length;
         for (int i = 0; i < numColumns; ++i)
         {
-            if (m_options.swap)
-            {
-                rowMin = i;
-                rowMax = i;
-            }
-            else
-            {
-                colMin = i;
-                colMax = i;
-            }
-
+            String format;
             if (headerTypes[i] == Types.TIMESTAMP)
-            {
-                String format;
-                switch (schemaInfo.getType (i + 1))
-                {
-                    case Types.DATE:
-                    {
-                        format = "yyyy-MM-dd";
-                        break;
-                    }
-                    case Types.TIME:
-                    case Types.TIME_WITH_TIMEZONE:
-                    {
-                        format = "hh:mm:ss";
-                        break;
-                    }
-                    default:
-                    {
-                        format = "yyyy-MM-dd hh:mm:ss";
-                        break;
-                    }
-                }
-                ws.range (rowMin, colMin, rowMax, colMax).style ().format (format).set ();
-                if (!m_options.swap)
-                {
-                    ws.width (i, format.length () + WIDTH_ADJUST);
-                }
-            }
+                format = getDateFormat (schemaInfo.getType (i + 1));
             else
+                format = getDecimalFormat (schemaInfo, i + 1);
+            if (format != null)
             {
-                int type = schemaInfo.getType (i + 1);
-                if (type == Types.DECIMAL ||
-                    type == Types.NUMERIC)
-                {
-                    int scale = schemaInfo.getScale (i + 1);
-                    if (scale > 0)
-                    {
-                        StringBuilder builder = new StringBuilder (scale + 2);
-                        builder.append ("0.");
-                        for (int j = 0; j < scale; ++j)
-                        {
-                            builder.append ('0');
-                        }
-                        ws.range (rowMin, colMin, rowMax, colMax).style ().format (builder.toString ()).set ();
-                        if (!m_options.swap)
-                        {
-                            int precision = schemaInfo.getPrecision (i + 1);
-                            ws.width (i, precision + WIDTH_ADJUST);
-                        }
-                    }
-                }
+                ws.range (i, colMin, i, colMax).style ().format (format).set ();
             }
         }
-
-        ws.setFitToPage (Boolean.TRUE);
-        ws.fitToWidth ((short)2);
-        ws.fitToHeight ((short)999);
     }
 
     @Override
@@ -297,8 +336,15 @@ class ExcelExporter implements JaqyExporter
         int[] headerTypes = new int[numColumns];
 
         writeHeader (ws, schemaInfo);
+        // These are written with the first rows, so they are set first.
+        ws.setFitToPage (Boolean.TRUE);
+        ws.fitToWidth ((short)2);
+        ws.fitToHeight ((short)999);
         int count = writeData (ws, rs, schemaInfo, headerTypes, interpreter);
-        writeFormat (ws, schemaInfo, count, headerTypes);
+        if (m_options.swap)
+        {
+            writeFormat (ws, schemaInfo, count, headerTypes);
+        }
 
         m_wb.finish ();
         m_os.close ();

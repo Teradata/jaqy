@@ -25,6 +25,7 @@ import com.teradata.jaqy.interfaces.JaqyPrinter;
 import com.teradata.jaqy.interfaces.JaqyResultSet;
 import com.teradata.jaqy.typehandler.TypeHandler;
 import com.teradata.jaqy.utils.ResultSetUtils;
+import com.teradata.jaqy.utils.RowCache;
 import com.teradata.jaqy.utils.StringUtils;
 import com.teradata.jaqy.utils.TypesUtils;
 
@@ -77,14 +78,11 @@ class TablePrinter implements JaqyPrinter
     public long print (JaqyResultSet rs, PrintWriter pw, long limit, JaqyInterpreter interpreter) throws Exception
     {
         JaqyHelper helper = rs.getHelper ();
-        // If the ResultSet is forward only, make an in-memory which allows
-        // rewind operation.
-        if (m_autoShrink && rs.getType () == ResultSet.TYPE_FORWARD_ONLY)
-        {
-            JaqyResultSet newRS = ResultSetUtils.copyResultSet (rs, limit, interpreter);
-            rs.close ();
-            rs = newRS;
-        }
+        // If the ResultSet is forward only, the text of the rows scanned for
+        // the column widths is kept, and printed after the widths are known.
+        // The rest of the rows are printed as they are read.
+        boolean forwardOnly = (rs.getType () == ResultSet.TYPE_FORWARD_ONLY);
+        RowCache headRows = null;
 
         JaqyResultSetMetaData metaData = rs.getMetaData ();
         int columns = metaData.getColumnCount ();
@@ -118,7 +116,7 @@ class TablePrinter implements JaqyPrinter
                     widths[i] = dispSize;
                 }
             }
-            shrink (columns, widths, rs, handlers, limit, interpreter);
+            headRows = shrink (columns, widths, rs, handlers, limit, forwardOnly, interpreter);
         }
         else
         {
@@ -174,25 +172,32 @@ class TablePrinter implements JaqyPrinter
         long count = 0;
         if (limit == 0)
             limit = Long.MAX_VALUE;
-        while (rs.next () && count < limit)
+        if (headRows != null)
+        {
+            try
+            {
+                String[] row;
+                while (count < limit && (row = headRows.next ()) != null)
+                {
+                    ++count;
+                    printRow (pw, row, widths, leftAligns);
+                }
+            }
+            finally
+            {
+                headRows.close ();
+                headRows = null;
+            }
+        }
+        String[] row = new String[columns];
+        while (count < limit && rs.next ())
         {
             ++count;
-            if (m_border)
-                pw.print ("| ");
             for (int i = 0; i < columns; ++i)
             {
-                if (i > 0)
-                {
-                    if (m_border)
-                        pw.print (" | ");
-                    else
-                        pw.print (' ');
-                }
-                StringUtils.print (pw, handlers[i].getString (rs, i + 1, interpreter), widths[i], leftAligns[i], (i < (columns - 1)) || m_border);
+                row[i] = handlers[i].getString (rs, i + 1, interpreter);
             }
-            if (m_border)
-                pw.print (" |");
-            pw.println ();
+            printRow (pw, row, widths, leftAligns);
         }
 
         if (m_border)
@@ -201,12 +206,39 @@ class TablePrinter implements JaqyPrinter
         return count;
     }
 
+    private void printRow (PrintWriter pw, String[] row, int[] widths, boolean[] leftAligns)
+    {
+        int columns = widths.length;
+        if (m_border)
+            pw.print ("| ");
+        for (int i = 0; i < columns; ++i)
+        {
+            if (i > 0)
+            {
+                if (m_border)
+                    pw.print (" | ");
+                else
+                    pw.print (' ');
+            }
+            StringUtils.print (pw, row[i], widths[i], leftAligns[i], (i < (columns - 1)) || m_border);
+        }
+        if (m_border)
+            pw.print (" |");
+        pw.println ();
+    }
+
     private boolean isLeftAlign (int type)
     {
         return !TypesUtils.isNumber (type);
     }
 
-    private void shrink (int columns, int[] widths, JaqyResultSet rs, TypeHandler[] handlers, long limit, JaqyInterpreter interpreter) throws Exception
+    /**
+     * Finds the column widths from the first rows.
+     *
+     * @return  the text of the rows scanned, if the ResultSet is forward
+     *          only, since they cannot be read again.  Otherwise null.
+     */
+    private RowCache shrink (int columns, int[] widths, JaqyResultSet rs, TypeHandler[] handlers, long limit, boolean forwardOnly, JaqyInterpreter interpreter) throws Exception
     {
         boolean[] skipShrink = new boolean[columns];
         boolean doScan = false;
@@ -217,28 +249,58 @@ class TablePrinter implements JaqyPrinter
                 doScan = true;
         }
         if (!doScan)
-            return;
+            return null;
         long threshold = m_scanThreshold;
         if (limit != 0 && threshold > limit)
             threshold = limit;
 
+        // The rows go to a file if they use a lot of memory, such as
+        // with -r 0, which scans all the rows.
+        RowCache rows = forwardOnly ? new RowCache () : null;
         long lineCount = 0;
-        while (rs.next () && lineCount < threshold)
+        try
         {
-            for (int i = 0; i < columns; ++i)
+            while (lineCount < threshold && rs.next ())
             {
-                if (skipShrink[i])
-                    continue;
-                int len = handlers[i].getLength (rs, i + 1, interpreter);
-                if (len == -1)
+                // A forward only ResultSet may not let a value, such as a LOB,
+                // be read twice, so the length is that of the text kept.
+                String[] row = (rows == null) ? null : new String[columns];
+                for (int i = 0; i < columns; ++i)
                 {
-                    len = 4;
+                    int len;
+                    if (row != null)
+                    {
+                        row[i] = handlers[i].getString (rs, i + 1, interpreter);
+                        if (skipShrink[i])
+                            continue;
+                        len = (row[i] == null) ? -1 : row[i].length ();
+                    }
+                    else
+                    {
+                        if (skipShrink[i])
+                            continue;
+                        len = handlers[i].getLength (rs, i + 1, interpreter);
+                    }
+                    if (len == -1)
+                    {
+                        len = 4;
+                    }
+                    widths[i] = Math.max (widths[i], len);
                 }
-                widths[i] = Math.max (widths[i], len);
+                if (row != null)
+                    rows.add (row);
+                ++lineCount;
             }
-            ++lineCount;
         }
-        rs.beforeFirst ();
+        catch (Exception ex)
+        {
+            if (rows != null)
+                rows.close ();
+            throw ex;
+        }
+        if (rows == null)
+            rs.beforeFirst ();
+        return rows;
     }
 
     @Override
@@ -250,6 +312,7 @@ class TablePrinter implements JaqyPrinter
     @Override
     public boolean isForwardOnly ()
     {
-        return false;
+        // Only the rows scanned for the column widths are kept in memory.
+        return true;
     }
 }

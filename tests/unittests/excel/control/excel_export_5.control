@@ -1,0 +1,81 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- .export excel with more rows than are kept in memory
+--------------------------------------------------------------------------
+.run ../common/postgresql_setup.sql
+-- Running script: ../common/postgresql_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open -u postgres postgresql://localhost/?stringtype=unspecified
+-- 0/2 - 0 ----------------------------------------------------------------
+
+CREATE TABLE MyTable(a INTEGER, b DATE, c TIMESTAMP, d NUMERIC(10,2), e VARCHAR(100));
+-- success. update count = 0
+-- 1/2 - 0 ----------------------------------------------------------------
+INSERT INTO MyTable
+SELECT x,
+       DATE '2001-01-01' + x,
+       TIMESTAMP '2001-01-01 01:02:03' + x * INTERVAL '1 minute',
+       x * 1.25,
+       'row ' || x
+FROM generate_series (1, 2500) AS x;
+-- success. update count = 2500
+-- 2/2 - 0 ----------------------------------------------------------------
+
+.export excel file5.xlsx
+-- 2/3 - 0 ----------------------------------------------------------------
+SELECT * FROM MyTable ORDER BY a;
+-- success --
+-- activity count = 2500
+-- 3/3 - 0 ----------------------------------------------------------------
+
+-- the column widths, and the number of rows written
+.os unzip -p file5.xlsx xl/worksheets/sheet1.xml | grep -o '<cols>.*</cols>'
+<cols><col min="2" max="2" width="12.0" outlineLevel="0" customWidth="true" bestFit="false"/><col min="3" max="3" width="21.0" outlineLevel="0" customWidth="true" bestFit="false"/><col min="4" max="4" width="12.0" outlineLevel="0" customWidth="true" bestFit="false"/><col min="5" max="5" width="9.42578125" outlineLevel="0" customWidth="true" bestFit="true"/></cols>
+-- 3/4 - 0 ----------------------------------------------------------------
+.os unzip -p file5.xlsx xl/worksheets/sheet1.xml | grep -o '<row ' | wc -l | tr -d ' '
+2501
+-- 3/5 - 0 ----------------------------------------------------------------
+
+CREATE TABLE MyTable2(a INTEGER, b DATE, c TIMESTAMP, d NUMERIC(10,2), e VARCHAR(100));
+-- success. update count = 0
+-- 4/5 - 0 ----------------------------------------------------------------
+.import excel -h file5.xlsx
+-- 4/6 - 0 ----------------------------------------------------------------
+INSERT INTO MyTable2 VALUES (?, ?, ?, ?, ?);
+-- 5/6 - 0 ----------------------------------------------------------------
+SELECT COUNT(*) FROM MyTable2;
+-- success --
+count
+-----
+ 2500
+-- activity count = 1
+-- 6/6 - 0 ----------------------------------------------------------------
+SELECT COUNT(*) AS "Different rows" FROM (SELECT * FROM MyTable EXCEPT SELECT * FROM MyTable2) AS t;
+-- success --
+Different rows
+--------------
+             0
+-- activity count = 1
+-- 7/6 - 0 ----------------------------------------------------------------
+SELECT * FROM MyTable2 WHERE a IN (1, 1000, 1001, 2000, 2001, 2500) ORDER BY a;
+-- success --
+   a b          c                         d e
+---- ---------- ------------------- ------- --------
+   1 2001-01-02 2001-01-01 01:03:03    1.25 row 1
+1000 2003-09-28 2001-01-01 17:42:03 1250.00 row 1000
+1001 2003-09-29 2001-01-01 17:43:03 1251.25 row 1001
+2000 2006-06-24 2001-01-02 10:22:03 2500.00 row 2000
+2001 2006-06-25 2001-01-02 10:23:03 2501.25 row 2001
+2500 2007-11-06 2001-01-02 18:42:03 3125.00 row 2500
+-- activity count = 6
+-- 8/6 - 0 ----------------------------------------------------------------
+
+DROP TABLE MyTable;
+-- success. update count = 0
+-- 9/6 - 0 ----------------------------------------------------------------
+DROP TABLE MyTable2;
+-- success. update count = 0
+-- 10/6 - 0 ---------------------------------------------------------------
+.os rm -f file5.xlsx
+-- 10/7 - 0 ---------------------------------------------------------------
