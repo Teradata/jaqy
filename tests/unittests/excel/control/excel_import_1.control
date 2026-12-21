@@ -6,7 +6,7 @@ Jaqy Console 1.2.0
 .run ../common/sqlserver_setup.sql
 -- Running script: ../common/sqlserver_setup.sql
 -- 0/1 - 0 ----------------------------------------------------------------
-.open -u sa -p yourStrong(!)Password sqlserver://localhost;encrypt=false
+.open -u sa -p **** sqlserver://localhost;encrypt=false
 -- 0/2 - 0 ----------------------------------------------------------------
 
 .import excel

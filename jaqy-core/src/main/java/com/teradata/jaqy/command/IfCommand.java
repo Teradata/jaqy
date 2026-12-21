@@ -95,7 +95,7 @@ public class IfCommand extends JaqyCommandAdapter
                 String[] lines = action.split ("\n");
                 for (String line : lines)
                 {
-                    display.echo (interpreter, "-- skip: " + line, false);
+                    display.echo (interpreter, "-- skip: " + interpreter.hideSecrets (line), false);
                 }
                 display.echo (interpreter, ".end " + getName (), false);
             }

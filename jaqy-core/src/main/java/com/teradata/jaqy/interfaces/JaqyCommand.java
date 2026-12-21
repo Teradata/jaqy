@@ -103,4 +103,17 @@ public interface JaqyCommand extends JaqyObject
      *          in case of error.
      */
     public void parse (String action, Object value, boolean silent, boolean interactive, Globals globals, JaqyInterpreter interpreter) throws Exception;
+
+    /**
+     * Gets the arguments to show when the command is echoed, with secrets
+     * such as passwords and keys hidden.
+     *
+     * @param   args
+     *          the command arguments.
+     * @return  the arguments to show, or null if nothing is hidden.
+     */
+    default String[] hideSecrets (String[] args)
+    {
+        return null;
+    }
 }

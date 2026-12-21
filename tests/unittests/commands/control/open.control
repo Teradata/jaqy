@@ -30,7 +30,7 @@ options:
 .open dummy::memory:
 -- error: Unknown protocol
 -- 0/7 - 0 ----------------------------------------------------------------
-.open -u dbc -p dbc teradata://dummy
+.open -u dbc -p **** teradata://dummy
 -- error: driver not found: com.teradata.jdbc.TeraDriver
 -- 0/8 - 0 ----------------------------------------------------------------
 .open -Duser=dbc teradata://dummy
@@ -45,3 +45,27 @@ options:
 -- error: invalid jar file path: /root/dummyjdbc.jar
 -- 0/12 - 0 ---------------------------------------------------------------
 
+
+-- Passwords are hidden when the command is echoed.
+.open -u dbc -p**** teradata://dummy
+-- error: driver not found: com.teradata.jdbc.TeraDriver
+-- 0/13 - 0 ---------------------------------------------------------------
+.open -u dbc --password=**** teradata://dummy
+-- error: driver not found: com.teradata.jdbc.TeraDriver
+-- 0/14 - 0 ---------------------------------------------------------------
+.open -u dbc -Dpassword=**** -D logmech=TD2 teradata://dummy
+-- error: driver not found: com.teradata.jdbc.TeraDriver
+-- 0/15 - 0 ---------------------------------------------------------------
+.open -u dbc -D password **** teradata://dummy
+-- error: driver not found: com.teradata.jdbc.TeraDriver
+-- 0/16 - 0 ---------------------------------------------------------------
+.open teradata://dummy/USER=dbc,PASSWORD=****,TMODE=ANSI
+-- error: driver not found: com.teradata.jdbc.TeraDriver
+-- 0/17 - 0 ---------------------------------------------------------------
+.open postgresql://dbc:****@localhost/db?password=****&ssl=true
+-- error: driver not found: org.postgresql.Driver
+-- 0/18 - 0 ---------------------------------------------------------------
+.if 1 == 2
+-- skip: .open -u dbc -p **** teradata://dummy
+.end if
+-- 0/19 - 0 ---------------------------------------------------------------

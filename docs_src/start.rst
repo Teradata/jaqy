@@ -84,7 +84,9 @@ prefix.
 
 .. tip::
 
-    Use ``.@open`` instead of ``.open`` in scripts to hide the command which contains the password.
+    The password is shown as ``****`` when the command is echoed.  Use
+    ``.@open`` instead of ``.open`` to hide the whole command, including the
+    user and the URL.
 
 Exeuting a SQL Query
 --------------------

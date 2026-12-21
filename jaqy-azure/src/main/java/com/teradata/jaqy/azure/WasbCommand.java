@@ -22,6 +22,7 @@ import com.teradata.jaqy.CommandArgumentType;
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.PropertyTable;
 import com.teradata.jaqy.command.JaqyCommandAdapter;
+import com.teradata.jaqy.utils.StringUtils;
 
 /**
  * @author  Heng Yuan
@@ -43,6 +44,16 @@ class WasbCommand extends JaqyCommandAdapter
     public CommandArgumentType getArgumentType ()
     {
         return CommandArgumentType.file;
+    }
+
+    @Override
+    public String[] hideSecrets (String[] args)
+    {
+        if (args.length < 2 || !"key".equals (args[0]))
+            return null;
+        String[] hidden = args.clone ();
+        hidden[1] = StringUtils.HIDDEN_SECRET;
+        return hidden;
     }
 
     @Override

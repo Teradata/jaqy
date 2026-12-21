@@ -31,7 +31,7 @@ type:
 -- 0/6 - 0 ----------------------------------------------------------------
 .wasb account devstoreaccount1
 -- 0/7 - 0 ----------------------------------------------------------------
-.wasb key Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==
+.wasb key ****
 -- 0/8 - 0 ----------------------------------------------------------------
 
 .run ../common/sqlite_setup.sql
