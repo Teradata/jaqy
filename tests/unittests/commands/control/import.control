@@ -40,8 +40,16 @@ csv type options:
                                                         floating values are
                                                         treated as DOUBLE
                                                         PRECISION.
-  -r,--rowthreshold <arg>                               sets row threshold in
-                                                        schema determination.
+  -r,--rowthreshold <arg>                               sets the number of
+                                                        rows to scan to find
+                                                        the schema.  0 scans
+                                                        all the rows.  The
+                                                        default is 1000 rows,
+                                                        more if there are
+                                                        blank cells, and all
+                                                        the rows if a column
+                                                        has text of different
+                                                        lengths.
   -t,--type <default | excel | rfc4180 | mysql | tdf>   sets the csv type.
   -v,--navalues <arg>                                   specifies a comma
                                                         delimited list of N/A
