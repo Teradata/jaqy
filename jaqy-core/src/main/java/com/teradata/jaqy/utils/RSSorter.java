@@ -15,6 +15,7 @@
  */
 package com.teradata.jaqy.utils;
 
+import java.math.BigDecimal;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.util.Comparator;
@@ -54,10 +55,25 @@ public class RSSorter implements Comparator<Object[]>
             {
                 v = sortInfo.nullLow ? 1 : -1;
             }
+            else if (o1 instanceof Number &&
+                     o2 instanceof Number &&
+                     o1.getClass () != o2.getClass ())
+            {
+                // Such as Integer and Double in the same SQLite column.
+                v = compareNumbers ((Number)o1, (Number)o2);
+            }
             else if (o1 instanceof Comparable &&
                      o2 instanceof Comparable)
             {
-                v = ((Comparable<Object>)o1).compareTo (o2);
+                try
+                {
+                    v = ((Comparable<Object>)o1).compareTo (o2);
+                }
+                catch (ClassCastException ex)
+                {
+                    // Values of different types in one column.
+                    v = o1.toString ().compareTo (o2.toString ());
+                }
             }
             else if (o1 instanceof byte[] &&
                      o2 instanceof byte[])
@@ -75,6 +91,19 @@ public class RSSorter implements Comparator<Object[]>
             }
         }
         return 0;
+    }
+
+    static int compareNumbers (Number n1, Number n2)
+    {
+        try
+        {
+            return new BigDecimal (n1.toString ()).compareTo (new BigDecimal (n2.toString ()));
+        }
+        catch (NumberFormatException ex)
+        {
+            // NaN and infinity
+            return Double.compare (n1.doubleValue (), n2.doubleValue ());
+        }
     }
 
     public static Comparator<Object[]> createSorter (ResultSetMetaData rsmd, SortInfo[] sortInfos) throws SQLException

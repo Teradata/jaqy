@@ -59,6 +59,12 @@ public class ConfigCommand extends JaqyCommandAdapter
     }
 
     @Override
+    public boolean isMultiLine (String[] args)
+    {
+        return true;
+    }
+
+    @Override
     public void parse (String action, Object value, boolean silent, boolean interactive, Globals globals, JaqyInterpreter interpreter) throws IOException
     {
         if (!silent)

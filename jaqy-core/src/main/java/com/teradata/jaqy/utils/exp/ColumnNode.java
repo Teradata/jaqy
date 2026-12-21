@@ -35,11 +35,25 @@ public class ColumnNode implements ExpNode
         m_name = name;
     }
 
+    /**
+     * A column given by its position, which is needed when several columns
+     * have the same name.
+     *
+     * @param   column
+     *          the column position, from 1.
+     */
+    public ColumnNode (int column)
+    {
+        m_name = null;
+        m_column = column;
+    }
+
     @Override
     public void bind (JaqyResultSet rs, VariableManager vm, JaqyInterpreter interpreter) throws SQLException
     {
         m_rs = rs;
-        m_column = rs.findColumn (m_name);
+        if (m_name != null)
+            m_column = rs.findColumn (m_name);
     }
 
     @Override

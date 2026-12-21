@@ -79,6 +79,45 @@ SELECT "OK";
 SELECT 'Error' AS "SQL Error";
 .end if
 
+-- A skipped .if with blocks inside.  Their .end lines do not end the .if.
+.if 1 == 2
+.alias skippedalias
+SELECT 'alias body';
+.end alias
+SELECT 'Should not run 1';
+.end if
+.if 1 == 2
+.script
+print ("script body")
+.end script
+SELECT 'Should not run 2';
+.end if
+.if 1 == 2
+.exec
+SELECT 'exec body';
+.end exec
+SELECT 'Should not run 3';
+.end if
+.if 1 == 2
+.config
+{}
+.end config
+SELECT 'Should not run 4';
+.end if
+.if 1 == 2
+.rem
+SELECT 'rem body';
+.end rem
+SELECT 'Should not run 5';
+.end if
+SELECT 'OK' AS "After the blocks";
+
+-- A line of spaces before a command
+   
+.format csv
+SELECT 'OK' AS "After spaces";
+.format table
+
 DROP TABLE MyTable;
 
 .close

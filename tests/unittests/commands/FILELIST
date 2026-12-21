@@ -50,6 +50,7 @@ set.sql
 sort_1.sql
 sort_2.sql
 sort_3.sql
+sort_4.sql
 timer.sql
 unalias.sql
 version.sql

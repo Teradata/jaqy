@@ -80,6 +80,8 @@ public class StringUtilsTest
         Assert.assertEquals ("\"abc\"", StringUtils.quoteJavaString ("abc"));
         Assert.assertEquals ("\"ab\\\"c\"", StringUtils.quoteJavaString ("ab\"c"));
         Assert.assertEquals ("\"\\\"abc\\\"\"", StringUtils.quoteJavaString ("\"abc\""));
+        Assert.assertEquals ("\"x\\\\y\"", StringUtils.quoteJavaString ("x\\y"));
+        Assert.assertEquals ("\"a\\nb\"", StringUtils.quoteJavaString ("a\nb"));
     }
 
     @Test
@@ -124,5 +126,28 @@ public class StringUtilsTest
         Assert.assertEquals ("abc", StringUtils.stripQuote ("abc", '"'));
         Assert.assertEquals ("\"abc", StringUtils.stripQuote ("\"abc", '"'));
         Assert.assertEquals ("abc", StringUtils.stripQuote ("\"abc\"", '"'));
+    }
+
+    @Test
+    public void unquoteTest ()
+    {
+        Assert.assertEquals ("my file.csv", StringUtils.unquote ("\"my file.csv\""));
+        Assert.assertEquals ("my file.csv", StringUtils.unquote ("'my file.csv'"));
+        Assert.assertEquals ("dir/my file.csv", StringUtils.unquote ("dir/\"my file\".csv"));
+        Assert.assertEquals ("it's.csv", StringUtils.unquote ("\"it's.csv\""));
+        Assert.assertEquals ("a\"b", StringUtils.unquote ("a\\\"b"));
+        // Other backslashes are kept for Windows paths.
+        Assert.assertEquals ("C:\\Test\\Temp", StringUtils.unquote ("C:\\Test\\Temp"));
+        Assert.assertEquals ("\\\\server\\share\\a.csv", StringUtils.unquote ("\\\\server\\share\\a.csv"));
+        Assert.assertEquals ("\\\\server\\my file.csv", StringUtils.unquote ("\"\\\\server\\my file.csv\""));
+        Assert.assertEquals ("abc.csv", StringUtils.unquote ("abc.csv"));
+    }
+
+    @Test
+    public void isBlankTest ()
+    {
+        Assert.assertTrue (StringUtils.isBlank (""));
+        Assert.assertTrue (StringUtils.isBlank (" \t "));
+        Assert.assertFalse (StringUtils.isBlank (" a "));
     }
 }

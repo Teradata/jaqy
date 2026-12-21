@@ -179,9 +179,66 @@ OK
 .end if
 -- 12/16 - 0 --------------------------------------------------------------
 
+-- A skipped .if with blocks inside.  Their .end lines do not end the .if.
+.if 1 == 2
+-- skip: .alias skippedalias
+-- skip: SELECT 'alias body';
+-- skip: .end alias
+-- skip: SELECT 'Should not run 1';
+.end if
+-- 12/17 - 0 --------------------------------------------------------------
+.if 1 == 2
+-- skip: .script
+-- skip: print ("script body")
+-- skip: .end script
+-- skip: SELECT 'Should not run 2';
+.end if
+-- 12/18 - 0 --------------------------------------------------------------
+.if 1 == 2
+-- skip: .exec
+-- skip: SELECT 'exec body';
+-- skip: .end exec
+-- skip: SELECT 'Should not run 3';
+.end if
+-- 12/19 - 0 --------------------------------------------------------------
+.if 1 == 2
+-- skip: .config
+-- skip: {}
+-- skip: .end config
+-- skip: SELECT 'Should not run 4';
+.end if
+-- 12/20 - 0 --------------------------------------------------------------
+.if 1 == 2
+-- skip: .rem
+-- skip: SELECT 'rem body';
+-- skip: .end rem
+-- skip: SELECT 'Should not run 5';
+.end if
+-- 12/21 - 0 --------------------------------------------------------------
+SELECT 'OK' AS "After the blocks";
+-- success --
+After the blocks
+----------------
+OK
+-- activity count = 1
+-- 13/21 - 0 --------------------------------------------------------------
+
+-- A line of spaces before a command
+   
+.format csv
+-- 13/22 - 0 --------------------------------------------------------------
+SELECT 'OK' AS "After spaces";
+-- success --
+After spaces
+OK
+-- activity count = 1
+-- 14/22 - 0 --------------------------------------------------------------
+.format table
+-- 14/23 - 0 --------------------------------------------------------------
+
 DROP TABLE MyTable;
 -- success. update count = 1
--- 13/16 - 0 --------------------------------------------------------------
+-- 15/23 - 0 --------------------------------------------------------------
 
 .close
--- 13/17 - 0 --------------------------------------------------------------
+-- 15/24 - 0 --------------------------------------------------------------

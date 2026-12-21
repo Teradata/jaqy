@@ -178,4 +178,33 @@ a
 1
 -- activity count = 1
 -- 2/3 - 0 ----------------------------------------------------------------
+
 == exit code: 6
+== last statement without a semicolon
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+.run ../common/sqlite_setup.sql
+-- Running script: ../common/sqlite_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open sqlite::memory:
+-- 0/2 - 0 ----------------------------------------------------------------
+SELECT 1 AS a;
+-- success --
+a
+-
+1
+-- activity count = 1
+-- 1/2 - 0 ----------------------------------------------------------------
+-- error: The last statement was not run, since it does not end with ;.
+== exit code: 4
+== .if without .end if
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+.run ../common/sqlite_setup.sql
+-- Running script: ../common/sqlite_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open sqlite::memory:
+-- 0/2 - 0 ----------------------------------------------------------------
+.if 1 == 1
+-- error: .end if is missing.
+== exit code: 4

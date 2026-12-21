@@ -119,6 +119,7 @@ public class OpenCommand extends JaqyCommandAdapter
                     String password = display.getPassword (interpreter, "Password: ");
                     prop.setProperty ("password", password);
                     hasPassword = true;
+                    break;
                 }
                 case 'D':
                 {

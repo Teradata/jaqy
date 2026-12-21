@@ -165,6 +165,57 @@ public class StringUtils
         return newArgs;
     }
 
+    /**
+     * Removes the quotes of an argument from the file argument parser, such
+     * as <code>"my file.csv"</code>.  In a name with quotes, <code>\"</code>
+     * and <code>\'</code> become the quote.  Other <code>\</code> are kept,
+     * so that Windows paths such as <code>\\server\share</code> work.
+     *
+     * @param   str
+     *          the argument.
+     * @return  the argument without the quotes.
+     */
+    public static String unquote (String str)
+    {
+        if (str.indexOf ('"') < 0 && str.indexOf ('\'') < 0)
+            return str;
+        StringBuilder builder = new StringBuilder (str.length ());
+        char inQuote = 0;
+        for (int i = 0; i < str.length (); ++i)
+        {
+            char ch = str.charAt (i);
+            if (ch == '\\' && i < (str.length () - 1))
+            {
+                char next = str.charAt (i + 1);
+                if (next == '"' || next == '\'')
+                {
+                    builder.append (next);
+                    ++i;
+                    continue;
+                }
+            }
+            if ((ch == '"' || ch == '\'') && (inQuote == 0 || inQuote == ch))
+            {
+                inQuote = (inQuote == 0) ? ch : 0;
+                continue;
+            }
+            builder.append (ch);
+        }
+        return builder.toString ();
+    }
+
+    /**
+     * Checks if a string has only white spaces.
+     *
+     * @param   str
+     *          the string to check.
+     * @return  true if the string is empty or only has white spaces.
+     */
+    public static boolean isBlank (String str)
+    {
+        return str.trim ().length () == 0;
+    }
+
     public static String trimEnd (String str)
     {
         if (str == null ||
@@ -188,24 +239,33 @@ public class StringUtils
 
     public static String quoteJavaString (String str)
     {
-        StringBuilder builder = new StringBuilder ();
+        StringBuilder builder = new StringBuilder (str.length () + 2);
         builder.append ('"');
-        int index = 0;
-        int fromIndex = 0;
-        while ((index = str.indexOf ('"', fromIndex)) >= 0)
+        for (int i = 0; i < str.length (); ++i)
         {
-            if (index == fromIndex)
+            char ch = str.charAt (i);
+            switch (ch)
             {
-                builder.append ("\\\"");
-                ++fromIndex;
-                continue;
+                case '"':
+                    builder.append ("\\\"");
+                    break;
+                case '\\':
+                    builder.append ("\\\\");
+                    break;
+                case '\n':
+                    builder.append ("\\n");
+                    break;
+                case '\r':
+                    builder.append ("\\r");
+                    break;
+                case '\t':
+                    builder.append ("\\t");
+                    break;
+                default:
+                    builder.append (ch);
+                    break;
             }
-            builder.append (str.substring (fromIndex, index));
-            builder.append ("\\\"");
-            fromIndex = index + 1;
         }
-        if (fromIndex < str.length ())
-            builder.append (str.substring (fromIndex));
         builder.append ('"');
         return builder.toString ();
     }

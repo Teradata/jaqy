@@ -463,7 +463,7 @@ public class JaqyInterpreter implements ExpressionHandler
                     }
                     continue;
                 }
-                if (line.length () == 0 || line.startsWith ("--"))
+                if (StringUtils.isBlank (line) || line.startsWith ("--"))
                 {
                     buffer.setLength (0);
                     if (!isVerbatim ())
@@ -471,7 +471,7 @@ public class JaqyInterpreter implements ExpressionHandler
                     continue;
                 }
             }
-            if (line.length () > 0)
+            if (!StringUtils.isBlank (line))
                 first = false;
             String trimmedLine = StringUtils.trimEnd (line);
             if (trimmedLine.endsWith (";"))
@@ -534,6 +534,19 @@ public class JaqyInterpreter implements ExpressionHandler
             {
                 buffer.append (line).append ('\n');
             }
+        }
+
+        if (!StringUtils.isBlank (buffer.toString ()))
+        {
+            handleError (new JaqyException ("The last statement was not run, since it does not end with ;."));
+        }
+        if (!m_actionStack.isEmpty ())
+        {
+            // Ignore the unfinished block so that it does not take the
+            // rest of an outer input.
+            handleError (new JaqyException (".end " + m_actionStack.firstElement ().cmd.getName () + " is missing."));
+            m_actionStack.clear ();
+            m_multiLineBuffer.setLength (0);
         }
     }
 
@@ -1082,6 +1095,7 @@ public class JaqyInterpreter implements ExpressionHandler
 
     public Path getPath (String name) throws IOException
     {
+        name = StringUtils.unquote (name);
         PathHandler handler = m_globals.getPathHandler (name);
         if (handler == null)
         {
