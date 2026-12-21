@@ -41,7 +41,7 @@ public class CSVImporterFactory extends JaqyHandlerFactoryImpl<CSVImporter>
         addOption ("v", "navalues", true, "specifies a comma delimited list of N/A values.  If it is not specified and --nafilter is enabled, then the default list is used.");
         addOption ("p", "precise", false, "Obtain precise decimal points if possible.  This option is only meaningful in generating a table schema.  By default, floating values are treated as DOUBLE PRECISION.");
         addOption ("h", "header", false, "indicates the file has a header");
-        addOption ("r", "rowthreshold", true, "sets the maximum number of rows to scan to find the schema.  0 scans all the rows.  By default, the scan stops once each column has 1000 numbers or same length strings.");
+        addOption ("r", "rowthreshold", true, "sets the number of rows to scan to find the schema.  0 scans all the rows.  The default is 1000 rows, more if there are blank cells, and all the rows if a column has text of different lengths.");
         addOption ("e", "encoding", true, "specifies the external file character set");
         addOption ("j", "clob", true, "specifies the external text file column");
         addOption ("k", "blob", true, "specifies the external binary file column");

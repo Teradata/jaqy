@@ -35,14 +35,16 @@ Options
 	                                                        floating values are
 	                                                        treated as DOUBLE
 	                                                        PRECISION.
-	  -r,--rowthreshold <arg>                               sets the maximum
-	                                                        number of rows to scan
-	                                                        to find the schema.  0
-	                                                        scans all the rows.
-	                                                        By default, the scan
-	                                                        stops once each column
-	                                                        has 1000 numbers or
-	                                                        same length strings.
+	  -r,--rowthreshold <arg>                               sets the number of
+	                                                        rows to scan to find
+	                                                        the schema.  0 scans
+	                                                        all the rows.  The
+	                                                        default is 1000 rows,
+	                                                        more if there are
+	                                                        blank cells, and all
+	                                                        the rows if a column
+	                                                        has text of different
+	                                                        lengths.
 	  -t,--type <default | excel | rfc4180 | mysql | tdf>   sets the csv type.
 	  -v,--navalues <arg>                                   specifies a comma
 	                                                        delimited list of N/A
@@ -94,22 +96,21 @@ table information.
 
 The default algorithm for schema detection is the following
 
-* For each column, 1000 non-N/A values are analyzed.  If all the values are
-  either fixed length string, or numeric values, the scan stops.
-* If any of the analyzed column contains variable length string, the entire
-  data file needs to be scanned to determine the maximum string length.
+* The first 1000 rows are scanned.  Blank cells and N/A values do not count,
+  so the scan goes on until each column has 1000 values.
+* If a column has text of different lengths, all the rows are scanned to find
+  the longest one.
 
-So the default scan can miss a value in a number column that comes after the
-first 1000, such as the first number with a decimal point, or one too large
-for an INTEGER.  The import then fails or loses data.  To scan all the rows,
-use ``-r 0``.
+So the default scan can miss a number that comes later, such as the first one
+with a decimal point, or one too large for an INTEGER.  The import then fails
+or loses data.  To scan all the rows, use ``-r 0``.
 
 .. code-block:: sql
 
 	.import csv -h -r 0 data.csv
 	.importtable MyTable
 
-``-r`` with a positive number scans at most that many rows.
+``-r`` with a positive number scans that many rows.
 
 CSV importer scans most CSV files pretty fast even with full file scan.  100MB
 can be scanned and imported in a few seconds.  Of course, your mileage may
