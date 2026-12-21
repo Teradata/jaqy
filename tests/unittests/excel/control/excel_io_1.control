@@ -83,7 +83,7 @@ CREATE TABLE MyTable
 	"b" numeric(3,2),
 	"c" numeric(3,2),
 	"d" numeric(8,5),
-	"e" float8
+	"e" int8
 )
 -- success. update count = 0
 -- INSERTION --

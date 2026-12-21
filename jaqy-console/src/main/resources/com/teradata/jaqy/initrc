@@ -119,6 +119,11 @@
 	"features": {
 		"stream" : false
 	},
+	"typeMap": [
+		{ "type" : "BIGINT", "name" : "INTEGER" },
+		{ "type" : "DECIMAL", "name" : "NUMERIC" },
+		{ "type" : "NUMERIC", "name" : "NUMERIC" }
+	],
 	"tableSchemaSQL": {
 		"sql" : "SELECT sql FROM SQLITE_MASTER WHERE NAME = ''{0}'' COLLATE NOCASE",
 		"field" : 1

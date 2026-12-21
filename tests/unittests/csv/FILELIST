@@ -38,3 +38,10 @@ csv_empty_sqlite.sql
 csv_empty_sqlserver.sql
 sqlite_data_types.sql
 sqlserver_data_types.sql
+csv_big_numbers_duckdb.sql
+csv_big_numbers_h2.sql
+csv_big_numbers_mariadb.sql
+csv_big_numbers_mysql.sql
+csv_big_numbers_postgresql.sql
+csv_big_numbers_sqlite.sql
+csv_big_numbers_sqlserver.sql

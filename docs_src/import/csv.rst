@@ -123,6 +123,19 @@ hours to import the data.
 * The default schema detection algorithm works fine for the data.
 * Or just manually specify the import INSERT statement.
 
+Number Types
+************
+
+The type of a number column depends on the values found in the scan.
+
+* Whole numbers are INTEGER if they fit, BIGINT if they fit in BIGINT, and
+  DECIMAL with enough digits otherwise.
+* Numbers with decimal points are DOUBLE.  With ``-p``, they are DECIMAL if
+  all of them have the same number of digits after the decimal point.
+* If a database's DECIMAL cannot hold that many digits, the column is DOUBLE.
+  The limit comes from the JDBC driver, and is 38 digits if the driver does
+  not give one.
+
 Example
 *******
 

@@ -15,6 +15,7 @@
  */
 package com.teradata.jaqy.schema;
 
+import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
@@ -33,6 +34,46 @@ import com.teradata.jaqy.utils.ResultSetUtils;
  */
 public class SchemaUtils
 {
+    private final static BigDecimal INT_MAX = BigDecimal.valueOf (Integer.MAX_VALUE);
+    private final static BigDecimal INT_MIN = BigDecimal.valueOf (Integer.MIN_VALUE);
+    private final static BigDecimal LONG_MAX = BigDecimal.valueOf (Long.MAX_VALUE);
+    private final static BigDecimal LONG_MIN = BigDecimal.valueOf (Long.MIN_VALUE);
+
+    /**
+     * Sets the type of a column of whole numbers: INTEGER or BIGINT if the
+     * values fit, otherwise DECIMAL with enough digits.  A database whose
+     * DECIMAL is too small gets DOUBLE instead, see {@link TypeMap}.
+     *
+     * @param   columnInfo
+     *          the column to set.
+     * @param   minValue
+     *          the smallest value.
+     * @param   maxValue
+     *          the largest value.
+     */
+    public static void setWholeNumberType (FullColumnInfo columnInfo, BigDecimal minValue, BigDecimal maxValue)
+    {
+        columnInfo.scale = 0;
+        if (maxValue.compareTo (INT_MAX) <= 0 &&
+            minValue.compareTo (INT_MIN) >= 0)
+        {
+            columnInfo.type = Types.INTEGER;
+            columnInfo.precision = 10;
+        }
+        else if (maxValue.compareTo (LONG_MAX) <= 0 &&
+                 minValue.compareTo (LONG_MIN) >= 0)
+        {
+            columnInfo.type = Types.BIGINT;
+            columnInfo.precision = 19;
+        }
+        else
+        {
+            columnInfo.type = Types.DECIMAL;
+            BigDecimal max = maxValue.abs ().max (minValue.abs ());
+            columnInfo.precision = max.setScale (0).precision ();
+        }
+    }
+
     public static String getQuotedIdentifier (String name, String quote)
     {
         // check if quoting is supported

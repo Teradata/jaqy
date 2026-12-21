@@ -53,7 +53,7 @@ c1     int4   Yes
 c2     int4   Yes
 c3     int4   Yes
 c4     float8 Yes
-c5     float8 Yes
+c5     int8   Yes
 -- 7/5 - 0 ----------------------------------------------------------------
 .importschema -s
 CREATE TABLE TABLENAME
@@ -63,7 +63,7 @@ CREATE TABLE TABLENAME
 	"c2" int4,
 	"c3" int4,
 	"c4" float8,
-	"c5" float8
+	"c5" int8
 )
 -- 7/6 - 0 ----------------------------------------------------------------
 .importtable NumTable2
@@ -75,7 +75,7 @@ CREATE TABLE NumTable2
 	"c2" int4,
 	"c3" int4,
 	"c4" float8,
-	"c5" float8
+	"c5" int8
 )
 -- success. update count = 0
 -- INSERTION --

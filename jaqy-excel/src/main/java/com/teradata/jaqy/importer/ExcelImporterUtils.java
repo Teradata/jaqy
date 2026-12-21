@@ -26,6 +26,7 @@ import org.dhatim.fastexcel.reader.Row;
 
 import com.teradata.jaqy.schema.FullColumnInfo;
 import com.teradata.jaqy.schema.SchemaInfo;
+import com.teradata.jaqy.schema.SchemaUtils;
 import com.teradata.jaqy.utils.StringUtils;
 
 /**
@@ -119,13 +120,9 @@ class ExcelImporterUtils
                         columnInfo.type = Types.DOUBLE;
                         columnInfo.scale = 0;
                     }
-                    else if (scanColumnInfo.scale <= 0 &&
-                             scanColumnInfo.precision < 11 &&
-                             scanColumnInfo.maxValue.compareTo (new BigDecimal (Integer.MAX_VALUE)) <= 0 &&
-                             scanColumnInfo.minValue.compareTo (new BigDecimal (Integer.MIN_VALUE)) >= 0)
+                    else if (scanColumnInfo.scale <= 0)
                     {
-                        columnInfo.type = Types.INTEGER;
-                        columnInfo.scale = 0;
+                        SchemaUtils.setWholeNumberType (columnInfo, scanColumnInfo.minValue, scanColumnInfo.maxValue);
                     }
                     else if (scanColumnInfo.scale > 0)
                     {

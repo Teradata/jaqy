@@ -31,6 +31,12 @@ public class TypeMap
     private final static int[] STRING_CAST = { Types.CHAR, Types.VARCHAR, Types.LONGVARCHAR, Types.CLOB };
     private final static int[] NSTRING_CAST = { Types.NCHAR, Types.NVARCHAR, Types.LONGNVARCHAR, Types.NCLOB };
     private final static int[] BINARY_CAST = { Types.BINARY, Types.VARBINARY, Types.LONGVARBINARY, Types.BLOB };
+    /**
+     * The DECIMAL size to assume if the driver does not give one.  It is the
+     * limit of many databases, such as SQL Server and DuckDB.
+     */
+    final static int DEFAULT_DECIMAL_PRECISION = 38;
+
     private final static int[] NUMBER_CAST = { Types.BOOLEAN, Types.TINYINT, Types.SMALLINT, Types.INTEGER, Types.BIGINT, Types.DECIMAL, Types.NUMERIC, Types.FLOAT, Types.REAL, Types.DOUBLE };
 
     private final static int[] s_typeMapTableList =
@@ -252,6 +258,17 @@ public class TypeMap
         TypeInfo typeInfo = getType (type, precision, exact);
         if (typeInfo == null)
             return null;
+        if (typeInfo.type == Types.DECIMAL || typeInfo.type == Types.NUMERIC)
+        {
+            // Use DOUBLE if the DECIMAL of the database is too small.
+            long maxPrecision = typeInfo.maxPrecision > 0 ? typeInfo.maxPrecision : DEFAULT_DECIMAL_PRECISION;
+            if (precision > maxPrecision)
+            {
+                String doubleName = getTypeName (Types.DOUBLE, 0, 0, exact);
+                if (doubleName != null)
+                    return doubleName;
+            }
+        }
         if (typeInfo.typeFormat != null)
         {
             // A large object without a size, such as a CLOB from a file,

@@ -2,6 +2,8 @@ excel
 ^^^^^
 
 Excel importer supports schema discovery.
+Number columns get their types the same way as in the
+`CSV importer <csv.html#number-types>`__, as if ``-p`` were always given.
 
 Note that while Excel exporter supports swap option, the importer does not
 support it.
