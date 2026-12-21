@@ -43,9 +43,30 @@ public class BinaryNode extends JSExpNode
         m_right.bind (rs, vm, interpreter);
     }
 
+    private boolean isComparison ()
+    {
+        switch (m_op)
+        {
+            case "==":
+            case "!=":
+            case "<":
+            case "<=":
+            case ">":
+            case ">=":
+                return true;
+        }
+        return false;
+    }
+
     @Override
     public String toString ()
     {
+        if (isComparison ())
+        {
+            // As in SQL, a comparison with NULL is not true.  JavaScript
+            // would treat null as 0, so null < 3 would be true.
+            return "(function(l,r){return l!=null&&r!=null&&l" + m_op + "r;})((" + m_left + "),(" + m_right + "))";
+        }
         return "((" + m_left + ")" + m_op + "(" + m_right + "))";
     }
 }

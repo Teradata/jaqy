@@ -47,3 +47,11 @@ SELECT * FROM NoSuchTable
 .handler error nosuchvariable + message
 SELECT * FROM NoSuchTable;
 SELECT 1 AS a;
+
+-- section last statement without a semicolon
+SELECT 1 AS a;
+SELECT 2 AS b
+
+-- section .if without .end if
+.if 1 == 1
+SELECT 1 AS a;

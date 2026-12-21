@@ -24,6 +24,7 @@ import com.teradata.jaqy.interfaces.JaqyExporter;
 import com.teradata.jaqy.interfaces.Path;
 import com.teradata.jaqy.utils.JaqyHandlerFactoryImpl;
 import com.teradata.jaqy.utils.ParquetUtils;
+import com.teradata.jaqy.utils.StringUtils;
 
 /**
  * @author  Heng Yuan
@@ -126,7 +127,7 @@ public class ParquetExporterFactory extends JaqyHandlerFactoryImpl<JaqyExporter>
 
         if (!specifiedCodec)
         {
-            options.codec = ParquetUtils.getCompressionCodecFromExtension (file);
+            options.codec = ParquetUtils.getCompressionCodecFromExtension (StringUtils.unquote (file));
         }
 
         Path path = interpreter.getPath (file);

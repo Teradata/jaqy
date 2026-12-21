@@ -60,7 +60,7 @@ public class ArrayOpNode extends JSExpNode
                 builder.append (',');
             builder.append (parameter);
         }
-        builder.append ("]." + m_function + "(function(anon_function_arg) {return " + m_exp + " " + m_op + " anon_function_arg;}))");
+        builder.append ("]." + m_function + "(function(anon_function_arg) {var l = " + m_exp + "; return l != null && anon_function_arg != null && l " + m_op + " anon_function_arg;}))");
         return builder.toString ();
     }
 }

@@ -49,6 +49,12 @@ SELECT * FROM MyTable ORDER BY a;
 .sort b DESC, a ASC
 SELECT * FROM MyTable ORDER BY a;
 
+-- Columns with the same name
+.project @2
+SELECT 1 AS x, 2 AS x;
+.project @1, @2 AS y
+SELECT 1 AS x, 2 AS x;
+
 DROP TABLE MyTable;
 
 .close

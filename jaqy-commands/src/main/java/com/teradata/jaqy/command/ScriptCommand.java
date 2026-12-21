@@ -105,6 +105,20 @@ public class ScriptCommand extends JaqyCommandAdapter
     }
 
     @Override
+    public boolean isMultiLine (String[] args)
+    {
+        // Without a file, the text up to .end script is used.
+        try
+        {
+            return getCommandLine (args).getArgs ().length == 0;
+        }
+        catch (Exception ex)
+        {
+            return false;
+        }
+    }
+
+    @Override
     public void parse (String action, Object value, boolean silent, boolean interactive, Globals globals, JaqyInterpreter interpreter) throws Exception
     {
         if (!silent)

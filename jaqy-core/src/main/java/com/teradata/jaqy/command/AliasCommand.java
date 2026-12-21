@@ -88,6 +88,13 @@ public class AliasCommand extends JaqyCommandAdapter
     }
 
     @Override
+    public boolean isMultiLine (String[] args)
+    {
+        // .alias name starts the alias body, which ends with .end alias.
+        return args != null && args.length > 0;
+    }
+
+    @Override
     public void parse (String action, Object value, boolean silent, boolean interactive, Globals globals, JaqyInterpreter interpreter)
     {
         if (!silent)

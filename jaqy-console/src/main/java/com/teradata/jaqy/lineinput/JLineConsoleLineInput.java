@@ -46,7 +46,8 @@ public class JLineConsoleLineInput implements LineInput
         {
             input.interactive = true;
             input.line = m_jline.readLine ();
-            return true;
+            // null means the end of the input, such as Ctrl-D.
+            return input.line != null;
         }
         catch (IOException ex)
         {

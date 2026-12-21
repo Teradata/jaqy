@@ -85,7 +85,7 @@ public class ProjectColumnList
                 columnInfos[i].name = column.asName;
                 columnInfos[i].label = column.asName;
             }
-            ColumnNode exp = new ColumnNode (column.name);
+            ColumnNode exp = new ColumnNode (index);
             exp.bind (rs, null, interpreter);
             exps[i] = exp;
         }

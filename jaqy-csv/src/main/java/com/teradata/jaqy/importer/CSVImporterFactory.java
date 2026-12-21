@@ -61,6 +61,12 @@ public class CSVImporterFactory extends JaqyHandlerFactoryImpl<CSVImporter>
         String[] naValues = null;
         Charset encoding = CSVUtils.DEFAULT_CHARSET;
 
+        // -t sets the base format, so it applies before the options that
+        // change it, such as -d and -h.
+        if (cmdLine.hasOption ('t'))
+        {
+            importOptions.format = CSVUtils.getFormat (cmdLine.getOptionValue ('t'));
+        }
         for (Option option : cmdLine.getOptions ())
         {
             switch (option.getOpt ().charAt (0))
@@ -85,7 +91,7 @@ public class CSVImporterFactory extends JaqyHandlerFactoryImpl<CSVImporter>
                 }
                 case 't':
                 {
-                    importOptions.format = CSVUtils.getFormat (option.getValue ());
+                    // already handled
                     break;
                 }
                 case 'f':

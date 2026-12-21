@@ -60,6 +60,12 @@ public class CSVExporterFactory extends JaqyHandlerFactoryImpl<JaqyExporter>
         CSVNameGen nameGen = new CSVNameGen (DEFAULT_NAME_PATTERN);
         Charset encoding = CSVUtils.DEFAULT_CHARSET;
 
+        // -t sets the base format, so it applies before the options that
+        // change it, such as -d and -h.
+        if (cmdLine.hasOption ('t'))
+        {
+            exportOptions.format = CSVUtils.getFormat (cmdLine.getOptionValue ('t'));
+        }
         for (Option option : cmdLine.getOptions ())
         {
             switch (option.getOpt ().charAt (0))
@@ -79,7 +85,7 @@ public class CSVExporterFactory extends JaqyHandlerFactoryImpl<JaqyExporter>
                 }
                 case 't':
                 {
-                    exportOptions.format = CSVUtils.getFormat (option.getValue ());
+                    // already handled
                     break;
                 }
                 case 'n':

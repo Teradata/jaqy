@@ -24,6 +24,13 @@ operators.  The following operators are also supported.
 * ``< ANY ( ... )``, ``< SOME ( ... )``, ``< ALL ( ... )`` etc
 * ``IN ( ... )``
 * ``LIKE 'regex'``.  The regex here is in JavaScript syntax.
+* ``IS NULL`` and ``IS NOT NULL``
+
+As in SQL, a comparison with NULL, such as ``a < 3`` or ``b <> 'x'``, is not
+true, so it does not keep a row whose value is NULL.
+
+In a string such as ``'x\y'``, ``\`` is an ordinary character.  To use ``'``
+in a string, write ``''``.
 
 JavaScript function calls are supported as well.
 
