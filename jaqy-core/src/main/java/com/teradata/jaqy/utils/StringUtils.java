@@ -124,12 +124,10 @@ public class StringUtils
             {
                 for (int i = s.length (); i < width; ++i)
                     pw.print (' ');
-                pw.print (s);
             }
-            else
-            {
-                pw.print (s.substring (0, width));
-            }
+            // A part of a number would look like a different number, so it is
+            // printed in full, even if the columns do not line up.
+            pw.print (s);
         }
     }
 

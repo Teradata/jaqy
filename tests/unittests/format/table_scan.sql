@@ -36,6 +36,19 @@ SELECT * FROM MyTable ORDER BY a;
 SELECT * FROM MyTable ORDER BY a;
 .eval var n = 0; while (save.next ()) ++n; print (n);
 
+-- A number wider than the column is not cut, but text is.
+CREATE TABLE WideTable (id INTEGER, a INTEGER, b DECIMAL(10,2), c VARCHAR(20));
+INSERT INTO WideTable VALUES (1, 1, 1.5, 'abc');
+INSERT INTO WideTable VALUES (2, -3000000, 12345.25, 'abcdefgh');
+INSERT INTO WideTable VALUES (3, NULL, NULL, NULL);
+.format table -r 1
+SELECT a, b, c, a FROM WideTable ORDER BY id;
+.format table -r 1 -b on
+SELECT a, b, c, a FROM WideTable ORDER BY id;
+.format table -b off -r 0
+SELECT a, b, c, a FROM WideTable ORDER BY id;
+
 .format table -r 1000
+DROP TABLE WideTable;
 DROP TABLE MyTable;
 .close
