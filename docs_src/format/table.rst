@@ -34,6 +34,10 @@ MySQL needs ``useCursorFetch=true`` in the URL and a fetch size.
 
 ``-r`` option default value is 1000.  0 scans all the rows.
 
+A value can be wider than its column, such as one after the scanned rows, or
+with ``-m``.  A number is printed in full, so the columns of that row do not
+line up.  Other values are cut to the width of the column.
+
 .. note::
 
 	* Binary types are converted to hexadecimal format.
