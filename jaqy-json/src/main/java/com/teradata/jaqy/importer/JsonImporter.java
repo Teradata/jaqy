@@ -18,7 +18,6 @@ package com.teradata.jaqy.importer;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.sql.Date;
 import java.sql.Types;
 import java.util.Collection;
@@ -204,36 +203,21 @@ class JsonImporter implements JaqyImporter
             case Types.TINYINT:
             case Types.SMALLINT:
             case Types.INTEGER:
+            case Types.BIGINT:
             {
                 if (v.getValueType () == ValueType.TRUE)
                     return 1;
                 else if (v.getValueType () == ValueType.FALSE)
                     return 0;
 
+                // The helper checks if the number fits in the column.
                 if (v instanceof JsonString)
                 {
-                    return Integer.parseInt (((JsonString)v).getString ());
+                    return ((JsonString)v).getString ();
                 }
                 else if (v instanceof JsonNumber)
                 {
-                    return ((JsonNumber)v).intValue ();
-                }
-                break;
-            }
-            case Types.BIGINT:
-            {
-                if (v.getValueType () == ValueType.TRUE)
-                    return BigInteger.ONE;
-                else if (v.getValueType () == ValueType.FALSE)
-                    return BigInteger.ZERO;
-
-                if (v instanceof JsonString)
-                {
-                    return Integer.parseInt (((JsonString)v).getString ());
-                }
-                else if (v instanceof JsonNumber)
-                {
-                    return ((JsonNumber)v).bigIntegerValue ();
+                    return ((JsonNumber)v).bigDecimalValue ();
                 }
                 break;
             }
@@ -316,7 +300,7 @@ class JsonImporter implements JaqyImporter
                         for (int i = 0; i < size; ++i)
                         {
                             JsonValue av = ((CookJsonArray)v).get (i);
-                            elements[i] = JsonUtils.toString (av);
+                            elements[i] = (av.getValueType () == ValueType.NULL) ? null : JsonUtils.toString (av);
                         }
                         return m_conn.getHelper ().createArrayOf (paramInfo, elements);
                     }
@@ -339,7 +323,7 @@ class JsonImporter implements JaqyImporter
                         for (int i = 0; i < size; ++i)
                         {
                             JsonValue av = ((CookJsonArray)v).get (i);
-                            elements[i] = JsonUtils.toString (av);
+                            elements[i] = (av.getValueType () == ValueType.NULL) ? null : JsonUtils.toString (av);
                         }
                         return m_conn.getHelper ().createStruct (paramInfo, elements);
                     }

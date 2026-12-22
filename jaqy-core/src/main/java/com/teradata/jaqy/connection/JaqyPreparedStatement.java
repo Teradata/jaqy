@@ -17,6 +17,7 @@ package com.teradata.jaqy.connection;
 
 import java.io.InputStream;
 import java.io.Reader;
+import java.math.BigDecimal;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.SQLXML;
@@ -69,6 +70,11 @@ public class JaqyPreparedStatement extends JaqyStatement
     public void addBatch () throws SQLException
     {
         m_statement.addBatch ();
+    }
+
+    public void setBigDecimal (int parameter, BigDecimal x) throws SQLException
+    {
+        m_statement.setBigDecimal (parameter, x);
     }
 
     public void setString (int parameter, String x) throws SQLException

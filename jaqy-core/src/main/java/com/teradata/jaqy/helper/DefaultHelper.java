@@ -739,6 +739,40 @@ public class DefaultHelper implements JaqyHelper
     }
 
     /**
+     * Sets a number for a column of whole numbers.  A number that is too
+     * large, or has a fraction, is given to the database unchanged, so that
+     * the result is the same as inserting the number using SQL.
+     */
+    private void setWholeNumber (JaqyPreparedStatement stmt, int columnIndex, ParameterInfo paramInfo, BigDecimal dec, Collection<Object> freeList, JaqyInterpreter interpreter) throws Exception
+    {
+        Object o;
+        try
+        {
+            switch (paramInfo.type)
+            {
+                case Types.TINYINT:
+                    o = dec.byteValueExact ();
+                    break;
+                case Types.SMALLINT:
+                    o = dec.shortValueExact ();
+                    break;
+                case Types.INTEGER:
+                    o = dec.intValueExact ();
+                    break;
+                default:
+                    o = dec.longValueExact ();
+                    break;
+            }
+        }
+        catch (ArithmeticException ex)
+        {
+            stmt.setBigDecimal (columnIndex, dec);
+            return;
+        }
+        setObject (stmt, columnIndex, paramInfo, o, freeList, interpreter);
+    }
+
+    /**
      * For numbers, we want to convert them to the appropriate data type
      * to avoid the hassle that sometimes some JDBC driver error out
      * on type conversion in edge cases.
@@ -754,27 +788,11 @@ public class DefaultHelper implements JaqyHelper
                 switch (paramInfo.type)
                 {
                     case Types.TINYINT:
-                    {
-                        BigDecimal dec = new BigDecimal (value);
-                        setObject (stmt, columnIndex, paramInfo, dec.byteValue (), freeList, interpreter);
-                        break;
-                    }
                     case Types.SMALLINT:
-                    {
-                        BigDecimal dec = new BigDecimal (value);
-                        setObject (stmt, columnIndex, paramInfo, dec.shortValue (), freeList, interpreter);
-                        break;
-                    }
                     case Types.INTEGER:
-                    {
-                        BigDecimal dec = new BigDecimal (value);
-                        setObject (stmt, columnIndex, paramInfo, dec.intValue (), freeList, interpreter);
-                        break;
-                    }
                     case Types.BIGINT:
                     {
-                        BigDecimal dec = new BigDecimal (value);
-                        setObject (stmt, columnIndex, paramInfo, dec.longValueExact (), freeList, interpreter);
+                        setWholeNumber (stmt, columnIndex, paramInfo, new BigDecimal (value), freeList, interpreter);
                         break;
                     }
                     case Types.REAL:
@@ -813,6 +831,14 @@ public class DefaultHelper implements JaqyHelper
                         stmt.setString (columnIndex, value);
                     }
                 }
+            }
+            else if (o instanceof Number &&
+                     (paramInfo.type == Types.TINYINT ||
+                      paramInfo.type == Types.SMALLINT ||
+                      paramInfo.type == Types.INTEGER ||
+                      paramInfo.type == Types.BIGINT))
+            {
+                setWholeNumber (stmt, columnIndex, paramInfo, new BigDecimal (o.toString ()), freeList, interpreter);
             }
             else
             {

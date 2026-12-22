@@ -1,0 +1,131 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- Importing numbers to the columns of whole numbers
+--------------------------------------------------------------------------
+.run ../common/h2_setup.sql
+-- Running script: ../common/h2_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open h2:mem:
+-- 0/2 - 0 ----------------------------------------------------------------
+.format table
+-- 0/3 - 0 ----------------------------------------------------------------
+
+CREATE TABLE WholeTable (id VARCHAR(20), s SMALLINT, i INTEGER, b BIGINT);
+-- success. update count = 0
+-- 1/3 - 0 ----------------------------------------------------------------
+.run lib/whole_numbers.sql
+-- Running script: lib/whole_numbers.sql
+-- 1/4 - 0 ----------------------------------------------------------------
+-- numbers that fit
+.import csv -h whole_numbers.csv
+-- 1/5 - 0 ----------------------------------------------------------------
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?);
+-- success. update count = 1
+-- 2/5 - 0 ----------------------------------------------------------------
+
+-- The database rounds, or cuts, a fraction.
+.import csv -h whole_numbers_fraction.csv
+-- 2/6 - 0 ----------------------------------------------------------------
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?);
+-- success. update count = 1
+-- 3/6 - 0 ----------------------------------------------------------------
+
+SELECT * FROM WholeTable ORDER BY id;
+-- success --
+ID            S          I                   B
+-------- ------ ---------- -------------------
+fits     -32768 2147483647 9223372036854775807
+fraction      2         -2                   3
+zeros         1          2                 300
+-- activity count = 3
+-- 4/6 - 0 ----------------------------------------------------------------
+DELETE FROM WholeTable;
+-- success. update count = 3
+-- 5/6 - 0 ----------------------------------------------------------------
+
+-- same with JSON
+.import json whole_numbers.json
+-- 5/7 - 0 ----------------------------------------------------------------
+INSERT INTO WholeTable (id, s, i, b) VALUES ({{id}}, {{s}}, {{i}}, {{b}});
+-- success. update count = 1
+-- 6/7 - 0 ----------------------------------------------------------------
+
+SELECT * FROM WholeTable ORDER BY id;
+-- success --
+ID            S          I                   B
+-------- ------ ---------- -------------------
+fits     -32768 2147483647 9223372036854775807
+fraction      2         -2                   3
+null          ?          ?                   ?
+string        5         -6          3000000000
+-- activity count = 4
+-- 7/7 - 0 ----------------------------------------------------------------
+DELETE FROM WholeTable;
+-- success. update count = 4
+-- 8/7 - 0 ----------------------------------------------------------------
+.run lib/whole_numbers_errors.sql
+-- Running script: lib/whole_numbers_errors.sql
+-- 8/8 - 0 ----------------------------------------------------------------
+-- The database has an error for a number that is too large.
+.import csv -h whole_numbers_large_s.csv
+-- 8/9 - 0 ----------------------------------------------------------------
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?);
+-- failure 22004: [22004] Numeric value out of range: "40000" in column "S"; SQL statement:
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?) [22004-224]
+-- cause   22004: [22004] Numeric value out of range: "40000" in column "S"; SQL statement:
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?) [22004-224]
+-- 9/9 - 0 ----------------------------------------------------------------
+.import csv -h whole_numbers_large_i.csv
+-- 9/10 - 0 ---------------------------------------------------------------
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?);
+-- failure 22004: [22004] Numeric value out of range: "3000000000" in column "I"; SQL statement:
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?) [22004-224]
+-- cause   22004: [22004] Numeric value out of range: "3000000000" in column "I"; SQL statement:
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?) [22004-224]
+-- 10/10 - 0 --------------------------------------------------------------
+.import csv -h whole_numbers_large_b.csv
+-- 10/11 - 0 --------------------------------------------------------------
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?);
+-- failure 22004: [22004] Numeric value out of range: "9223372036854775808" in column "B"; SQL statement:
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?) [22004-224]
+-- cause   22004: [22004] Numeric value out of range: "9223372036854775808" in column "B"; SQL statement:
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?) [22004-224]
+-- 11/11 - 0 --------------------------------------------------------------
+
+-- same with JSON
+.import json whole_numbers_large.json
+-- 11/12 - 0 --------------------------------------------------------------
+INSERT INTO WholeTable (id, i) VALUES ({{id}}, {{i}});
+-- failure 22004: [22004] Numeric value out of range: "3000000000" in column "I"; SQL statement:
+INSERT INTO WholeTable (id, i) VALUES (?, ?) [22004-224]
+-- cause   22004: [22004] Numeric value out of range: "3000000000" in column "I"; SQL statement:
+INSERT INTO WholeTable (id, i) VALUES (?, ?) [22004-224]
+-- 12/12 - 0 --------------------------------------------------------------
+.import json whole_numbers_bad.json
+-- 12/13 - 0 --------------------------------------------------------------
+INSERT INTO WholeTable (id, i) VALUES ({{id}}, {{i}});
+-- error: Invalid number format: abc
+-- 13/13 - 0 --------------------------------------------------------------
+.import json whole_numbers_boolean.json
+-- 13/14 - 0 --------------------------------------------------------------
+INSERT INTO WholeTable (id, s, i, b) VALUES ({{id}}, {{s}}, {{i}}, {{b}});
+-- success. update count = 1
+-- 14/14 - 0 --------------------------------------------------------------
+
+SELECT * FROM WholeTable ORDER BY id;
+-- success --
+ID      S I B
+------- - - -
+boolean 1 0 1
+-- activity count = 1
+-- 15/14 - 0 --------------------------------------------------------------
+DELETE FROM WholeTable;
+-- success. update count = 1
+-- 16/14 - 0 --------------------------------------------------------------
+DROP TABLE WholeTable;
+-- success. update count = 0
+-- 17/14 - 0 --------------------------------------------------------------
+
+.close
+-- 17/15 - 0 --------------------------------------------------------------

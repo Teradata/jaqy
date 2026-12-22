@@ -46,3 +46,10 @@ csv_big_numbers_mysql.sql
 csv_big_numbers_postgresql.sql
 csv_big_numbers_sqlite.sql
 csv_big_numbers_sqlserver.sql
+csv_whole_numbers_duckdb.sql
+csv_whole_numbers_h2.sql
+csv_whole_numbers_mariadb.sql
+csv_whole_numbers_mysql.sql
+csv_whole_numbers_postgresql.sql
+csv_whole_numbers_sqlite.sql
+csv_whole_numbers_sqlserver.sql
