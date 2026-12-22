@@ -18,6 +18,8 @@ package com.teradata.jaqy.resultset;
 import java.sql.NClob;
 import java.sql.SQLException;
 
+import com.teradata.jaqy.path.FilePath;
+
 /**
  * @author  Heng Yuan
  */
@@ -26,5 +28,14 @@ public class CachedNClob extends CachedClob implements NClob
     public CachedNClob (NClob clob, int cacheSize, char[] charBuffer) throws SQLException
     {
         super (clob, cacheSize, charBuffer);
+    }
+
+    /**
+     * Creates an object that was stored in a {@link RowStore}, which deletes
+     * the file.
+     */
+    CachedNClob (long length, String cache, FilePath file)
+    {
+        super (length, cache, file);
     }
 }

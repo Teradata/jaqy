@@ -9,10 +9,12 @@ retrieved.
 The sorting configuration is removed after the SQL query.  With
 `.repeat <repeat.html>`__, it is used in each iteration.
 
-.. note:
+.. note::
 
-	The sorting requires all the rows to be copied into memory.  As the result,
-	it is not suitable for large ResultSets.
+	The sorting requires a copy of all the rows.  If they use more than an
+	eighth of the Java heap, they are sorted using temporary files, which need
+	up to three times the space of the rows.  For large ResultSets, ``ORDER BY``
+	in the SQL is usually faster.
 
 Syntax
 ~~~~~~

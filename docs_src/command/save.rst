@@ -1,8 +1,12 @@
 .save
 -----
 
-``.save`` is used to make an in-memory copy of the current ResultSet being
-printed to a variable named 'save'.
+``.save`` is used to make a copy of the current ResultSet being printed to a
+variable named 'save'.
+
+The rows are kept in memory.  If they use more than an eighth of the Java
+heap, they are kept in a temporary file instead.  The values are the same in
+both cases.
 
 If the SQL has an error, nothing is saved, including from the following SQL.
 

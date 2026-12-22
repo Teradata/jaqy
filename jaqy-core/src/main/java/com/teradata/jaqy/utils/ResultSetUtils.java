@@ -16,7 +16,6 @@
 package com.teradata.jaqy.utils;
 
 import java.sql.*;
-import java.util.ArrayList;
 
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.PropertyTable;
@@ -123,15 +122,18 @@ public class ResultSetUtils
         return o;
     }
 
+    /**
+     * Copies the rows into memory.  The rows returned by
+     * {@link InMemoryResultSet#getRows} can be changed.
+     */
     public static InMemoryResultSet copyResultSet (ResultSet rs, long limit, JaqyHelper helper, JaqyInterpreter interpreter) throws SQLException
     {
         InMemoryResultSetMetaData rsmd = ResultSetMetaDataUtils.copyResultSetMetaData (rs.getMetaData (), helper);
-        ArrayList<Object[]> rows = new ArrayList<Object[]> ();
+        RowStore rows = new RowStore (Long.MAX_VALUE);
         Statement statement = rs.getStatement ();
         int columnCount = rsmd.getColumnCount ();
         if (limit == 0)
             limit = Long.MAX_VALUE;
-        boolean hasLob = false;
         while (rs.next () && limit > 0)
         {
             Object[] row = new Object[columnCount];
@@ -139,45 +141,48 @@ public class ResultSetUtils
             {
                 Object o = rs.getObject (i + 1);
                 row[i] = ResultSetUtils.copyIfNecessary (o, interpreter);
-                if (row[i] instanceof CachedClob ||
-                    row[i] instanceof CachedBlob ||
-                    row[i] instanceof CachedSQLXML)
-                    hasLob = true;
             }
             rows.add (row);
             --limit;
         }
-        InMemoryResultSet newRS = new InMemoryResultSet (rows, rsmd, statement);
-        newRS.setHasLob (hasLob);
-        return newRS;
+        return new InMemoryResultSet (rows, rsmd, statement);
     }
 
+    /**
+     * Copies the rows into memory, or to a temporary file if they use a lot
+     * of memory.
+     */
     public static JaqyResultSet copyResultSet (JaqyResultSet rs, long limit, JaqyInterpreter interpreter) throws SQLException
     {
         InMemoryResultSetMetaData rsmd = ResultSetMetaDataUtils.copyResultSetMetaData (rs.getMetaData ().getMetaData (), rs.getHelper ());
-        ArrayList<Object[]> rows = new ArrayList<Object[]> ();
+        RowStore rows = new RowStore ();
         JaqyStatement stmt = rs.getStatement ();
         int columnCount = rsmd.getColumnCount ();
         if (limit == 0)
             limit = Long.MAX_VALUE;
-        boolean hasLob = false;
-        while (rs.next () && limit > 0)
+        boolean success = false;
+        try
         {
-            Object[] row = new Object[columnCount];
-            for (int i = 0; i < columnCount; ++i)
+            while (rs.next () && limit > 0)
             {
-                Object o = rs.getObject (i + 1);
-                row[i] = ResultSetUtils.copyIfNecessary (o, interpreter);
-                if (row[i] instanceof CachedClob ||
-                    row[i] instanceof CachedBlob ||
-                    row[i] instanceof CachedSQLXML)
-                    hasLob = true;
+                Object[] row = new Object[columnCount];
+                for (int i = 0; i < columnCount; ++i)
+                {
+                    Object o = rs.getObject (i + 1);
+                    row[i] = ResultSetUtils.copyIfNecessary (o, interpreter);
+                }
+                rows.add (row);
+                --limit;
             }
-            rows.add (row);
-            --limit;
+            success = true;
+        }
+        finally
+        {
+            // Delete the temporary file.
+            if (!success)
+                rows.close ();
         }
         InMemoryResultSet newRS = new InMemoryResultSet (rows, rsmd, stmt == null ? null : stmt.getStatement ());
-        newRS.setHasLob (hasLob);
         JaqyDefaultResultSet jqrs = new JaqyDefaultResultSet (newRS, DummyHelper.getInstance ());
         jqrs.setStatement (stmt);
         return jqrs;
