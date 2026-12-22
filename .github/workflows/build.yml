@@ -37,7 +37,10 @@ jobs:
         run: command -v hexdump || (sudo apt-get update && sudo apt-get install -y bsdextrautils)
 
       - name: Start MySQL, MariaDB, PostgreSQL, SQL Server and Azurite
-        run: docker compose up -d --quiet-pull --wait --wait-timeout 180
+        # SQL Server sometimes crashes while it starts, so try once more.
+        run: |
+          start="docker compose up -d --quiet-pull --wait --wait-timeout 180"
+          $start || { echo "::warning::A service did not start. Trying once more."; $start; }
 
       - name: Build and run unit tests
         run: mvn -B -ntp clean ${{ env.COVERAGE == 'true' && 'clover:setup' || '' }} package
