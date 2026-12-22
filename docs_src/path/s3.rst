@@ -6,6 +6,13 @@ This feature requires ``jaqy-s3`` plugin.
 Both getting and uploading files are supported.  Uploading data to s3 requires
 local caching of the content in a file first.
 
+A file over 5 GB is uploaded in parts.  If there is an error, the parts are
+deleted, which needs the ``s3:AbortMultipartUpload`` permission.  If Jaqy is
+stopped during such an upload, the parts stay in the bucket, and are charged
+for, until they are removed.  A
+`lifecycle rule <https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html>`__
+of the bucket can do that.
+
 For the default credentials, please refer to
 `Default credentials provider chain <https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/credentials-chain.html>`__
 for the proper setup.  If there are no credentials, anonymous access is used,
