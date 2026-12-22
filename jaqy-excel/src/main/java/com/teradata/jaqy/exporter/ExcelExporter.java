@@ -49,10 +49,14 @@ class ExcelExporter implements JaqyExporter
      * The column widths are set from these rows.
      */
     private final static int FLUSH_ROWS = 1000;
+    /** The longest name of a worksheet in Excel. */
+    private final static int MAX_NAME_LENGTH = 31;
 
     private final ExcelExporterOptions m_options;
     private final Workbook m_wb;
     private OutputStream m_os;
+    /** Whether the ResultSet is at a row that is not written yet. */
+    private boolean m_hasRow;
 
     public ExcelExporter (Path file, ExcelExporterOptions options, JaqyInterpreter interpreter) throws IOException
     {
@@ -79,6 +83,18 @@ class ExcelExporter implements JaqyExporter
     public String getName ()
     {
         return "excel";
+    }
+
+    /**
+     * Gets the name of a worksheet, such as "Sheet (2)" for the second one.
+     */
+    static String getSheetName (String name, int sheetId)
+    {
+        if (sheetId == 1)
+            return name;
+        String suffix = " (" + sheetId + ")";
+        int length = Math.min (name.length (), MAX_NAME_LENGTH - suffix.length ());
+        return name.substring (0, length) + suffix;
     }
 
     private void writeHeader (Worksheet ws, SchemaInfo schemaInfo) throws SQLException
@@ -112,6 +128,12 @@ class ExcelExporter implements JaqyExporter
         }
     }
 
+    /**
+     * Writes the current row and the rows after it, until the worksheet is
+     * full.
+     *
+     * @return  the number of rows written.
+     */
     private int writeData (Worksheet ws, JaqyResultSet rs, SchemaInfo schemaInfo, int[] headerTypes, JaqyInterpreter interpreter) throws Exception
     {
         int numColumns = schemaInfo.getNumColumns ();
@@ -149,7 +171,7 @@ class ExcelExporter implements JaqyExporter
             max = Worksheet.MAX_COLS - 1;
 
         int count = 0;
-        while (rs.next () && count < max)
+        while (m_hasRow && count < max)
         {
             ++count;
             for (int i = 0; i < numColumns; ++i)
@@ -230,6 +252,7 @@ class ExcelExporter implements JaqyExporter
                 }
                 ws.flush ();
             }
+            m_hasRow = rs.next ();
         }
         if (stream && !flushed)
         {
@@ -327,29 +350,39 @@ class ExcelExporter implements JaqyExporter
         {
             m_options.sheetName = "sheet 1";
         }
-        Worksheet ws = m_wb.newWorksheet (m_options.sheetName);
-
         JaqyHelper helper = rs.getHelper ();
         SchemaInfo schemaInfo = ResultSetMetaDataUtils.getColumnInfo (rs.getMetaData (), helper);
 
         int numColumns = schemaInfo.getNumColumns ();
         int[] headerTypes = new int[numColumns];
 
-        writeHeader (ws, schemaInfo);
-        // These are written with the first rows, so they are set first.
-        ws.setFitToPage (Boolean.TRUE);
-        ws.fitToWidth ((short)2);
-        ws.fitToHeight ((short)999);
-        int count = writeData (ws, rs, schemaInfo, headerTypes, interpreter);
-        if (m_options.swap)
+        long total = 0;
+        int sheetId = 0;
+        m_hasRow = rs.next ();
+        // The rows that do not fit in a worksheet go to the next one.
+        do
         {
-            writeFormat (ws, schemaInfo, count, headerTypes);
+            Worksheet ws = m_wb.newWorksheet (getSheetName (m_options.sheetName, ++sheetId));
+            writeHeader (ws, schemaInfo);
+            // These are written with the first rows, so they are set first.
+            ws.setFitToPage (Boolean.TRUE);
+            ws.fitToWidth ((short)2);
+            ws.fitToHeight ((short)999);
+            int count = writeData (ws, rs, schemaInfo, headerTypes, interpreter);
+            if (m_options.swap)
+            {
+                writeFormat (ws, schemaInfo, count, headerTypes);
+            }
+            // A worksheet has to be complete before the next one.
+            ws.finish ();
+            total += count;
         }
+        while (m_hasRow);
 
         m_wb.finish ();
         m_os.close ();
         m_os = null;
-        return count;
+        return total;
     }
 
     @Override
