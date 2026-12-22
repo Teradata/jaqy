@@ -84,7 +84,7 @@ public class JsonUtils
                          obj instanceof Float)
                     g.write (((Number)obj).doubleValue ());
                 else
-                    g.write (((Number)obj).intValue ());
+                    g.write (((Number)obj).longValue ());
             }
             else if (obj instanceof byte[])
                 g.write ((byte[])obj);
@@ -119,7 +119,7 @@ public class JsonUtils
                          obj instanceof Float)
                     g.write (name, ((Number)obj).doubleValue ());
                 else
-                    g.write (name, ((Number)obj).intValue ());
+                    g.write (name, ((Number)obj).longValue ());
             }
             else if (obj instanceof byte[])
                 g.write (name, (byte[])obj);
@@ -203,6 +203,11 @@ public class JsonUtils
             for (int i = 0; i < columns; ++i)
             {
                 Object obj = rs.getObject (i + 1);
+                if (obj instanceof Time)
+                {
+                    // Time does not print the fraction of a second.
+                    obj = rs.getString (i + 1);
+                }
                 if (obj != null && jsonCheck[i])
                 {
                     globals.log (Level.INFO, "Column " + (i + 1) + " is a JSON column: " + obj.getClass ());

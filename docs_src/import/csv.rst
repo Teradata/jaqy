@@ -103,7 +103,8 @@ The default algorithm for schema detection is the following
 
 So the default scan can miss a number that comes later, such as the first one
 with a decimal point, or one too large for an INTEGER.  The import then fails
-or loses data.  To scan all the rows, use ``-r 0``.
+or loses data, as described in `Whole Number Columns`_.  To scan all the rows,
+use ``-r 0``.
 
 .. code-block:: sql
 
@@ -135,6 +136,19 @@ The type of a number column depends on the values found in the scan.
 * If a database's DECIMAL cannot hold that many digits, the column is DOUBLE.
   The limit comes from the JDBC driver, and is 38 digits if the driver does
   not give one.
+
+Whole Number Columns
+********************
+
+A number for an INTEGER, or another whole number column, is inserted as it is,
+so the database decides what to do if it does not fit.
+
+* A number that is too large is an error in most databases.
+* A number with a fraction, such as 1.7, is rounded to 2 by most databases.
+  SQL Server cuts it to 1.
+* SQLite stores both unchanged.
+
+This is the same for `JSON <json.html>`__.
 
 Example
 *******

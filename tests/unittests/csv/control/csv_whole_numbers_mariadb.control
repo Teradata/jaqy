@@ -1,0 +1,86 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- Importing numbers to the columns of whole numbers
+--------------------------------------------------------------------------
+.run ../common/mariadb_setup.sql
+-- Running script: ../common/mariadb_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open -u root mariadb://localhost:3307/
+-- 0/2 - 0 ----------------------------------------------------------------
+USE vagrant;
+-- success. update count = 0
+-- 1/2 - 0 ----------------------------------------------------------------
+.format table
+-- 1/3 - 0 ----------------------------------------------------------------
+
+CREATE TABLE WholeTable (id VARCHAR(20), s SMALLINT, i INTEGER, b BIGINT);
+-- success. update count = 0
+-- 2/3 - 0 ----------------------------------------------------------------
+.run lib/whole_numbers.sql
+-- Running script: lib/whole_numbers.sql
+-- 2/4 - 0 ----------------------------------------------------------------
+-- numbers that fit
+.import csv -h whole_numbers.csv
+-- 2/5 - 0 ----------------------------------------------------------------
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?);
+-- success --
+Id Affected_rows
+-- -------------
+-- activity count = 0
+-- 3/5 - 0 ----------------------------------------------------------------
+
+-- The database rounds, or cuts, a fraction.
+.import csv -h whole_numbers_fraction.csv
+-- 3/6 - 0 ----------------------------------------------------------------
+INSERT INTO WholeTable (id, s, i, b) VALUES (?, ?, ?, ?);
+-- success. update count = 1
+-- 4/6 - 0 ----------------------------------------------------------------
+
+SELECT * FROM WholeTable ORDER BY id;
+-- success --
+id            s          i                   b
+-------- ------ ---------- -------------------
+fits     -32768 2147483647 9223372036854775807
+fraction      2         -2                   3
+zeros         1          2                 300
+-- activity count = 3
+-- 5/6 - 0 ----------------------------------------------------------------
+DELETE FROM WholeTable;
+-- success. update count = 3
+-- 6/6 - 0 ----------------------------------------------------------------
+
+-- same with JSON
+.import json whole_numbers.json
+-- 6/7 - 0 ----------------------------------------------------------------
+INSERT INTO WholeTable (id, s, i, b) VALUES ({{id}}, {{s}}, {{i}}, {{b}});
+-- success --
+Id Affected_rows
+-- -------------
+-- activity count = 0
+-- success --
+Id Affected_rows
+-- -------------
+-- activity count = 0
+-- 7/7 - 0 ----------------------------------------------------------------
+
+SELECT * FROM WholeTable ORDER BY id;
+-- success --
+id            s          i                   b
+-------- ------ ---------- -------------------
+fits     -32768 2147483647 9223372036854775807
+fraction      2         -2                   3
+null          ?          ?                   ?
+string        5         -6          3000000000
+-- activity count = 4
+-- 8/7 - 0 ----------------------------------------------------------------
+DELETE FROM WholeTable;
+-- success. update count = 4
+-- 9/7 - 0 ----------------------------------------------------------------
+-- The errors have the connection number, which is not always the same.
+DROP TABLE WholeTable;
+-- success. update count = 0
+-- 10/7 - 0 ---------------------------------------------------------------
+
+.close
+-- 10/8 - 0 ---------------------------------------------------------------
