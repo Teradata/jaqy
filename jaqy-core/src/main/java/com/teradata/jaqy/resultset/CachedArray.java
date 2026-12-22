@@ -47,6 +47,11 @@ public class CachedArray implements Array
         m_elements = elements;
     }
 
+    Object[] getElements ()
+    {
+        return m_elements;
+    }
+
     private Object[] getElements (long index, int count) throws SQLException
     {
         Object[] elements = m_elements;
@@ -58,13 +63,13 @@ public class CachedArray implements Array
     }
 
     @Override
-    public String getBaseTypeName () throws SQLException
+    public String getBaseTypeName ()
     {
         return m_baseTypeName;
     }
 
     @Override
-    public int getBaseType () throws SQLException
+    public int getBaseType ()
     {
         return m_baseType;
     }

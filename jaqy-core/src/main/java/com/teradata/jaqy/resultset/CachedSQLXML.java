@@ -33,6 +33,8 @@ public class CachedSQLXML extends SQLXMLWrapper implements Comparable<CachedSQLX
 {
     private int m_length;
     private FilePath m_file;
+    /** Whether the file is deleted with this object. */
+    private boolean m_ownFile = true;
     private String m_str;
 
     public CachedSQLXML (SQLXML xml, int cacheSize, char[] charBuffer) throws SQLException
@@ -60,13 +62,26 @@ public class CachedSQLXML extends SQLXMLWrapper implements Comparable<CachedSQLX
         }
     }
 
+    /**
+     * Creates an object that was stored in a {@link RowStore}, which deletes
+     * the file.
+     */
+    CachedSQLXML (int length, String cache, FilePath file)
+    {
+        m_length = length;
+        m_str = cache;
+        m_file = file;
+        m_ownFile = false;
+    }
+
     @Override
     public void free ()
     {
         m_str = null;
         if (m_file != null)
         {
-            m_file.delete ();
+            if (m_ownFile)
+                m_file.delete ();
             m_file = null;
         }
     }
@@ -99,6 +114,30 @@ public class CachedSQLXML extends SQLXMLWrapper implements Comparable<CachedSQLX
         {
             throw new JaqyException (ex);
         }
+    }
+
+    int getLength ()
+    {
+        return m_length;
+    }
+
+    /**
+     * Gets the first part of the value, which is kept in memory.
+     */
+    String getCache ()
+    {
+        return m_str;
+    }
+
+    /**
+     * Gets the file of a large value.  The caller has to delete it.
+     *
+     * @return  null if there is no file.
+     */
+    FilePath releaseFile ()
+    {
+        m_ownFile = false;
+        return m_file;
     }
 
     @Override

@@ -33,6 +33,8 @@ public class CachedBlob extends BlobWrapper implements Comparable<CachedBlob>
 {
     private long m_length;
     private FilePath m_file;
+    /** Whether the file is deleted with this object. */
+    private boolean m_ownFile = true;
     private byte[] m_bytes;
 
     public CachedBlob (Blob blob, int cacheSize, byte[] byteBuffer) throws SQLException
@@ -60,6 +62,18 @@ public class CachedBlob extends BlobWrapper implements Comparable<CachedBlob>
         {
             throw new JaqyException (ex);
         }
+    }
+
+    /**
+     * Creates an object that was stored in a {@link RowStore}, which deletes
+     * the file.
+     */
+    CachedBlob (long length, byte[] cache, FilePath file)
+    {
+        m_length = length;
+        m_bytes = cache;
+        m_file = file;
+        m_ownFile = false;
     }
 
     @Override
@@ -119,10 +133,30 @@ public class CachedBlob extends BlobWrapper implements Comparable<CachedBlob>
             m_bytes = null;
             if (m_file != null)
             {
-                m_file.delete ();
+                if (m_ownFile)
+                    m_file.delete ();
                 m_file = null;
             }
         }
+    }
+
+    /**
+     * Gets the first part of the value, which is kept in memory.
+     */
+    byte[] getCache ()
+    {
+        return m_bytes;
+    }
+
+    /**
+     * Gets the file of a large value.  The caller has to delete it.
+     *
+     * @return  null if there is no file.
+     */
+    FilePath releaseFile ()
+    {
+        m_ownFile = false;
+        return m_file;
     }
 
     @Override

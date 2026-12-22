@@ -31,6 +31,8 @@ public class CachedClob extends ClobWrapper implements Comparable<CachedClob>
     private long m_length;
     private String m_str;
     private FilePath m_file;
+    /** Whether the file is deleted with this object. */
+    private boolean m_ownFile = true;
 
     public CachedClob (Clob clob, int cacheSize, char[] charBuffer) throws SQLException
     {
@@ -57,6 +59,18 @@ public class CachedClob extends ClobWrapper implements Comparable<CachedClob>
         {
             throw new JaqyException (ex);
         }
+    }
+
+    /**
+     * Creates an object that was stored in a {@link RowStore}, which deletes
+     * the file.
+     */
+    CachedClob (long length, String cache, FilePath file)
+    {
+        m_length = length;
+        m_str = cache;
+        m_file = file;
+        m_ownFile = false;
     }
 
     public CachedClob (String str)
@@ -119,10 +133,35 @@ public class CachedClob extends ClobWrapper implements Comparable<CachedClob>
             m_str = null;
             if (m_file != null)
             {
-                m_file.delete ();
+                if (m_ownFile)
+                    m_file.delete ();
                 m_file = null;
             }
         }
+    }
+
+    long getLength ()
+    {
+        return m_length;
+    }
+
+    /**
+     * Gets the first part of the value, which is kept in memory.
+     */
+    String getCache ()
+    {
+        return m_str;
+    }
+
+    /**
+     * Gets the file of a large value.  The caller has to delete it.
+     *
+     * @return  null if there is no file.
+     */
+    FilePath releaseFile ()
+    {
+        m_ownFile = false;
+        return m_file;
     }
 
     @Override

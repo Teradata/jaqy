@@ -15,10 +15,10 @@ Jaqy Console 1.2.0
 -- Table Schema --
 CREATE TABLE MyTable
 (
-	"a" INTEGER,
-	"b" NUMERIC(3,2),
-	"c" NUMERIC(3,2),
-	"d" NUMERIC(8,5)
+	"a" INTEGER NOT NULL,
+	"b" NUMERIC(3,2) NOT NULL,
+	"c" NUMERIC(3,2) NOT NULL,
+	"d" NUMERIC(8,5) NOT NULL
 )
 -- success. update count = 0
 -- INSERTION --

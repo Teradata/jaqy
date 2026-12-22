@@ -23,8 +23,7 @@ import java.math.BigDecimal;
 import java.net.URL;
 import java.nio.charset.Charset;
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.List;
 
 import com.teradata.jaqy.utils.ExceptionUtils;
 import com.teradata.jaqy.utils.RSSorter;
@@ -32,13 +31,14 @@ import com.teradata.jaqy.utils.ResultSetMetaDataUtils;
 import com.teradata.jaqy.utils.SortInfo;
 
 /**
- * This class keeps a copy of ResultSet passed in.
+ * This class keeps a copy of ResultSet passed in.  The rows can be in a
+ * {@link RowStore}, which writes them to a file if they use a lot of memory.
  *
  * @author  Heng Yuan
  */
 public class InMemoryResultSet extends ResultSetWrapper
 {
-    private ArrayList<Object[]> m_rows = new ArrayList<Object[]> ();
+    private List<Object[]> m_rows;
     private ResultSetMetaData m_meta;
     private int m_columnCount;
     private boolean m_closed;
@@ -47,9 +47,8 @@ public class InMemoryResultSet extends ResultSetWrapper
     private int m_dir = 1;
     private boolean m_wasNull;
     private Statement m_statement;
-    private boolean m_hasLob;
 
-    public InMemoryResultSet (ArrayList<Object[]> rows, InMemoryResultSetMetaData rsmd, Statement stmt)
+    public InMemoryResultSet (List<Object[]> rows, InMemoryResultSetMetaData rsmd, Statement stmt)
     {
         m_meta = rsmd;
         m_statement = stmt;
@@ -57,7 +56,7 @@ public class InMemoryResultSet extends ResultSetWrapper
         m_rows = rows;
     }
 
-    public ArrayList<Object[]> getRows ()
+    public List<Object[]> getRows ()
     {
         return m_rows;
     }
@@ -87,22 +86,8 @@ public class InMemoryResultSet extends ResultSetWrapper
     @Override
     public void close ()
     {
-        if (m_hasLob)
-        {
-            for (Object[] row : m_rows)
-            {
-                for (Object o : row)
-                {
-                    if (o instanceof CachedClob)
-                        ((CachedClob)o).free ();
-                    else if (o instanceof CachedBlob)
-                        ((CachedBlob)o).free ();
-                    else if (o instanceof CachedSQLXML)
-                        ((CachedSQLXML)o).free ();
-                }
-            }
-            m_hasLob = false;
-        }
+        if (m_rows instanceof RowStore)
+            ((RowStore)m_rows).close ();
         m_rows = null;
         m_meta = null;
         m_closed = true;
@@ -864,7 +849,7 @@ public class InMemoryResultSet extends ResultSetWrapper
 
     public void sort (SortInfo[] sortInfos) throws SQLException
     {
-        Collections.sort (m_rows, RSSorter.createSorter (m_meta, sortInfos));
+        m_rows.sort (RSSorter.createSorter (m_meta, sortInfos));
     }
 
 
@@ -872,10 +857,5 @@ public class InMemoryResultSet extends ResultSetWrapper
     public void finalize ()
     {
         close ();
-    }
-
-    public void setHasLob (boolean b)
-    {
-        m_hasLob = b;
     }
 }
