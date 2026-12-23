@@ -17,15 +17,17 @@ package com.teradata.jaqy.importer;
 
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.Collection;
 import java.util.Iterator;
+import java.util.List;
 
+import org.apache.avro.Schema;
 import org.apache.avro.file.DataFileReader;
 import org.apache.avro.generic.GenericDatumReader;
 import org.apache.avro.generic.GenericRecord;
 import org.apache.avro.io.DatumReader;
 
+import com.teradata.jaqy.JaqyException;
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.connection.JaqyConnection;
 import com.teradata.jaqy.connection.JaqyPreparedStatement;
@@ -37,12 +39,46 @@ import com.teradata.jaqy.schema.ParameterInfo;
 import com.teradata.jaqy.schema.SchemaInfo;
 import com.teradata.jaqy.utils.AvroCodec;
 import com.teradata.jaqy.utils.AvroUtils;
+import com.teradata.jaqy.utils.ColumnConverter;
 
 /**
  * @author Heng Yuan
  */
 public class AvroImporter implements JaqyImporter
 {
+    /**
+     * The AVRO library stops at a block that is not complete, as if it is the
+     * end of the file.
+     */
+    private static class RecordIterator implements Iterator<GenericRecord>
+    {
+        private final DataFileReader<GenericRecord> m_reader;
+        private final long m_length;
+
+        RecordIterator (DataFileReader<GenericRecord> reader, long length)
+        {
+            m_reader = reader;
+            m_length = length;
+        }
+
+        @Override
+        public boolean hasNext ()
+        {
+            if (m_reader.hasNext ())
+                return true;
+            // This is the end of the last complete block.
+            if (m_reader.previousSync () != m_length)
+                throw new JaqyException ("The AVRO file is truncated.");
+            return false;
+        }
+
+        @Override
+        public GenericRecord next ()
+        {
+            return m_reader.next ();
+        }
+    }
+
     private final Path m_file;
     private final JaqyConnection m_conn;
     private DataFileReader<GenericRecord> m_dataFileReader;
@@ -50,6 +86,7 @@ public class AvroImporter implements JaqyImporter
     private Iterator<GenericRecord> m_iter;
     private GenericRecord m_record;
     private String[] m_exps;
+    private ColumnConverter[] m_converters;
 
     public AvroImporter (JaqyConnection conn, Path file) throws IOException
     {
@@ -66,10 +103,14 @@ public class AvroImporter implements JaqyImporter
         {
             throw new IOException (getName () + " only supports file path.");
         }
-        InputStream is = file.getInputStream ();
-        m_dataFileReader = new DataFileReader<GenericRecord> (new AvroInputStream ((FileInputStream)is), reader);
+        AvroInputStream is = new AvroInputStream ((FileInputStream)file.getInputStream ());
+        m_dataFileReader = new DataFileReader<GenericRecord> (is, reader);
+        m_iter = new RecordIterator (m_dataFileReader, is.length ());
 
-        m_iter = m_dataFileReader.iterator ();
+        List<Schema.Field> fields = m_dataFileReader.getSchema ().getFields ();
+        m_converters = new ColumnConverter[fields.size ()];
+        for (int i = 0; i < m_converters.length; ++i)
+            m_converters[i] = ColumnConverter.getConverter (fields.get (i).schema ());
     }
 
     @Override
@@ -87,7 +128,7 @@ public class AvroImporter implements JaqyImporter
     @Override
     public SchemaInfo getSchema () throws IOException
     {
-        SchemaInfo schema = AvroUtils.getSchema (m_dataFileReader.getSchema (), m_iter);
+        SchemaInfo schema = AvroUtils.getSchema (m_dataFileReader.getSchema (), m_iter, m_converters);
         m_dataFileReader.close ();
         openFile (m_file);
         return schema;
@@ -98,16 +139,10 @@ public class AvroImporter implements JaqyImporter
     {
         if (m_end)
             return false;
-        try
+        if (m_iter.hasNext ())
         {
-            if (m_iter.hasNext ())
-            {
-                m_record = m_iter.next ();
-                return true;
-            }
-        }
-        catch (Exception ex)
-        {
+            m_record = m_iter.next ();
+            return true;
         }
         m_end = true;
         m_dataFileReader.close ();
@@ -138,9 +173,20 @@ public class AvroImporter implements JaqyImporter
 
     private Object getObject (int index, ParameterInfo paramInfo, JaqyInterpreter interpreter) throws Exception
     {
-        JaqyHelper helper = m_conn.getHelper ();
+        Object obj;
         if (m_exps == null)
-            return AvroUtils.getDbObject (m_record.get (index), paramInfo, helper);
-        return AvroUtils.getDbObject (m_record.get (m_exps[index]), paramInfo, helper);
+        {
+            obj = m_record.get (index);
+        }
+        else
+        {
+            // This has an error if there is no such column.
+            obj = m_record.get (m_exps[index]);
+            index = m_record.getSchema ().getField (m_exps[index]).pos ();
+        }
+        ColumnConverter converter = m_converters[index];
+        if (converter != null)
+            obj = converter.convert (obj, paramInfo);
+        return AvroUtils.getDbObject (obj, paramInfo, m_conn.getHelper ());
     }
 }

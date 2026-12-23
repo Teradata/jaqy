@@ -109,7 +109,7 @@ public class RowStoreTest
             1.5, -0.0, Double.NaN, Double.NEGATIVE_INFINITY, 1.5f, Float.NaN,
             new BigDecimal ("1.50"), new BigDecimal ("-12345678901234567890.123456789"), new BigDecimal ("1E+10"),
             new BigInteger ("-123456789012345678901234567890"),
-            Date.valueOf ("2001-02-03"), new Time (12345678), ts, new Subclass (5),
+            Date.valueOf ("2001-02-03"), new Time (12345678), new TextTime (12345678, "03:25:45.678901"), ts, new Subclass (5),
             UUID.fromString ("00112233-4455-6677-8899-aabbccddeeff"), java.time.LocalDateTime.of (2001, 2, 3, 4, 5, 6, 7), 'c'
         };
         for (Object value : values)

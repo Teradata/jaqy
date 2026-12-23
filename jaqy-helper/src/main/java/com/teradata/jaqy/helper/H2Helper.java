@@ -29,6 +29,7 @@ import com.teradata.jaqy.connection.JaqyPreparedStatement;
 import com.teradata.jaqy.connection.JdbcFeatures;
 import com.teradata.jaqy.interfaces.JaqyResultSet;
 import com.teradata.jaqy.resultset.CachedArray;
+import com.teradata.jaqy.resultset.TextTime;
 import com.teradata.jaqy.schema.BasicColumnInfo;
 import com.teradata.jaqy.schema.FullColumnInfo;
 import com.teradata.jaqy.schema.ParameterInfo;
@@ -113,7 +114,7 @@ class H2Helper extends ArrayHelper
             rs.next ();
             for (int i = 0; i < values.length; ++i)
             {
-                Object o = rs.getObject (i + 1);
+                Object o = TextTime.convert (rs.getObject (i + 1), rs, i + 1);
                 if (o != null)
                     values[i] = convertElement (o);
             }

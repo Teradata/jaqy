@@ -199,4 +199,32 @@ SELECT * FROM GeoTable ORDER BY a;
 
 DROP TABLE GeoTable;
 
+-- the largest unsigned numbers, and the fraction of a second
+CREATE TABLE ExactTable
+(
+	a  INTEGER,
+	c1 INTEGER UNSIGNED,
+	c2 BIGINT UNSIGNED,
+	c3 TIME(3),
+	c4 TIME(6)
+);
+INSERT INTO ExactTable VALUES (1, 4294967295, 18446744073709551615, '12:34:56.123', '12:34:56.123456');
+INSERT INTO ExactTable VALUES (2, 0, 0, '00:00:00', '00:00:00.000001');
+INSERT INTO ExactTable VALUES (3, NULL, NULL, NULL, NULL);
+
+.export avro t.avro
+SELECT * FROM ExactTable ORDER BY a;
+-- the rows are in memory
+.export avro t2.avro
+.sort a DESC
+SELECT * FROM ExactTable;
+DELETE FROM ExactTable;
+.import avro t.avro
+INSERT INTO ExactTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}});
+.import avro t2.avro
+INSERT INTO ExactTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}}, {{c4}});
+SELECT * FROM ExactTable ORDER BY a;
+
+DROP TABLE ExactTable;
+
 .close

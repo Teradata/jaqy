@@ -18,7 +18,9 @@ package com.teradata.jaqy.helper;
 import java.sql.Array;
 import java.sql.Blob;
 import java.sql.Clob;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Time;
 import java.sql.Types;
 import java.util.UUID;
 
@@ -27,6 +29,7 @@ import com.teradata.jaqy.connection.JaqyConnection;
 import com.teradata.jaqy.connection.JdbcFeatures;
 import com.teradata.jaqy.interfaces.JaqyResultSet;
 import com.teradata.jaqy.resultset.CachedArray;
+import com.teradata.jaqy.resultset.TextTime;
 import com.teradata.jaqy.schema.FullColumnInfo;
 
 /**
@@ -94,6 +97,23 @@ abstract class ArrayHelper extends DefaultHelper
         return o;
     }
 
+    /**
+     * Time does not have the fraction of a second, so get the text.
+     */
+    private static void setTimeText (Array array, Object[] elements) throws SQLException
+    {
+        boolean hasTime = false;
+        for (Object element : elements)
+            hasTime |= element instanceof Time;
+        if (!hasTime)
+            return;
+        try (ResultSet rs = array.getResultSet ())
+        {
+            for (int i = 0; i < elements.length && rs.next (); ++i)
+                elements[i] = TextTime.convert (elements[i], rs, 2);
+        }
+    }
+
     protected CachedArray convertArray (Array array) throws SQLException
     {
         Object[] src = (Object[])array.getArray ();
@@ -103,6 +123,7 @@ abstract class ArrayHelper extends DefaultHelper
             if (src[i] != null)
                 elements[i] = convertElement (src[i]);
         }
+        setTimeText (array, elements);
         CachedArray newArray = new CachedArray (array.getBaseType (), array.getBaseTypeName (), elements);
         array.free ();
         return newArray;
