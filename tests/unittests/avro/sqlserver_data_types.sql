@@ -5,7 +5,7 @@
 .format csv
 
 -- These types are not here, since they are not the same after the import:
--- TINYINT, SMALLINT, TIME, DATETIMEOFFSET, JSON, HIERARCHYID, SQL_VARIANT,
+-- DATETIMEOFFSET, JSON, HIERARCHYID, SQL_VARIANT,
 -- GEOMETRY, GEOGRAPHY
 
 CREATE TABLE NumTable
@@ -144,5 +144,32 @@ SELECT * FROM OtherTable ORDER BY a;
 
 DROP TABLE OtherTable;
 DROP TYPE PhoneNumber;
+
+-- small numbers, and the fraction of a second
+CREATE TABLE ExactTable
+(
+	a  INTEGER,
+	c1 TINYINT,
+	c2 SMALLINT,
+	c3 TIME
+);
+INSERT INTO ExactTable VALUES (1, 255, 32767, '12:34:56.1234567');
+INSERT INTO ExactTable VALUES (2, 0, -32768, '00:00:00');
+INSERT INTO ExactTable VALUES (3, NULL, NULL, NULL);
+
+.export avro t.avro
+SELECT * FROM ExactTable ORDER BY a;
+-- the rows are in memory
+.export avro t2.avro
+.sort a DESC
+SELECT * FROM ExactTable;
+DELETE FROM ExactTable;
+.import avro t.avro
+INSERT INTO ExactTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}});
+.import avro t2.avro
+INSERT INTO ExactTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}});
+SELECT * FROM ExactTable ORDER BY a;
+
+DROP TABLE ExactTable;
 
 .close

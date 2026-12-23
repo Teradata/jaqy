@@ -12,7 +12,7 @@ Jaqy Console 1.2.0
 -- 0/3 - 0 ----------------------------------------------------------------
 
 -- These types are not here, since they are not the same after the import:
--- TIME, DATETIMEOFFSET, JSON, HIERARCHYID, SQL_VARIANT, GEOMETRY,
+-- DATETIMEOFFSET, JSON, HIERARCHYID, SQL_VARIANT, GEOMETRY,
 -- GEOGRAPHY
 
 CREATE TABLE NumTable
@@ -306,5 +306,67 @@ DROP TABLE OtherTable;
 DROP TYPE PhoneNumber;
 -- 56/15 - 0 --------------------------------------------------------------
 
+-- small numbers, and the fraction of a second
+CREATE TABLE ExactTable
+(
+	a  INTEGER,
+	c1 TINYINT,
+	c2 SMALLINT,
+	c3 TIME
+);
+-- success. update count = 0
+-- 57/15 - 0 --------------------------------------------------------------
+INSERT INTO ExactTable VALUES (1, 255, 32767, '12:34:56.1234567');
+-- success. update count = 1
+-- 58/15 - 0 --------------------------------------------------------------
+INSERT INTO ExactTable VALUES (2, 0, -32768, '00:00:00');
+-- success. update count = 1
+-- 59/15 - 0 --------------------------------------------------------------
+INSERT INTO ExactTable VALUES (3, NULL, NULL, NULL);
+-- success. update count = 1
+-- 60/15 - 0 --------------------------------------------------------------
+
+.export pq t.parquet
+-- 60/16 - 0 --------------------------------------------------------------
+SELECT * FROM ExactTable ORDER BY a;
+-- success --
+-- activity count = 3
+-- 61/16 - 0 --------------------------------------------------------------
+-- the rows are in memory
+.export pq t2.parquet
+-- 61/17 - 0 --------------------------------------------------------------
+.sort a DESC
+-- 61/18 - 0 --------------------------------------------------------------
+SELECT * FROM ExactTable;
+-- success --
+-- activity count = 3
+-- 62/18 - 0 --------------------------------------------------------------
+DELETE FROM ExactTable;
+-- success. update count = 3
+-- 63/18 - 0 --------------------------------------------------------------
+.import pq t.parquet
+-- 63/19 - 0 --------------------------------------------------------------
+INSERT INTO ExactTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}});
+-- 64/19 - 0 --------------------------------------------------------------
+.import pq t2.parquet
+-- 64/20 - 0 --------------------------------------------------------------
+INSERT INTO ExactTable VALUES ({{a}}, {{c1}}, {{c2}}, {{c3}});
+-- 65/20 - 0 --------------------------------------------------------------
+SELECT * FROM ExactTable ORDER BY a;
+-- success --
+a,c1,c2,c3
+1,255,32767,12:34:56.1234567
+1,255,32767,12:34:56.1234567
+2,0,-32768,00:00:00.0000000
+2,0,-32768,00:00:00.0000000
+3,,,
+3,,,
+-- activity count = 6
+-- 66/20 - 0 --------------------------------------------------------------
+
+DROP TABLE ExactTable;
+-- success. update count = 0
+-- 67/20 - 0 --------------------------------------------------------------
+
 .close
--- 56/16 - 0 --------------------------------------------------------------
+-- 67/21 - 0 --------------------------------------------------------------

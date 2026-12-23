@@ -1,0 +1,111 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- import a Parquet file from another program into MySQL
+--------------------------------------------------------------------------
+.run ../common/mysql_setup.sql
+-- Running script: ../common/mysql_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open -u root mysql://localhost/?useUnicode=true&characterEncoding=utf-8&useSSL=false
+-- 0/2 - 0 ----------------------------------------------------------------
+USE vagrant;
+-- success. update count = 0
+-- 1/2 - 0 ----------------------------------------------------------------
+.format csv
+-- 1/3 - 0 ----------------------------------------------------------------
+
+.import pq data/types.parquet
+-- 1/4 - 0 ----------------------------------------------------------------
+.importschema -s
+CREATE TABLE TABLENAME
+(
+	`a` INTEGER NOT NULL,
+	`d1` DECIMAL(4,2),
+	`d2` DECIMAL(9,2),
+	`d3` DECIMAL(18,4),
+	`d4` DECIMAL(38,10),
+	`dt` DATE,
+	`t` TIME,
+	`ts` DATETIME,
+	`tss` DATETIME,
+	`tsm` DATETIME,
+	`tsn` DATETIME,
+	`tz` DATETIME,
+	`u1` INTEGER,
+	`u2` INTEGER,
+	`u4` BIGINT,
+	`u8` DECIMAL(20,0),
+	`b` BLOB
+)
+-- 1/5 - 0 ----------------------------------------------------------------
+.importtable ParquetTypes
+-- Table Schema --
+CREATE TABLE ParquetTypes
+(
+	`a` INTEGER NOT NULL,
+	`d1` DECIMAL(4,2),
+	`d2` DECIMAL(9,2),
+	`d3` DECIMAL(18,4),
+	`d4` DECIMAL(38,10),
+	`dt` DATE,
+	`t` TIME,
+	`ts` DATETIME,
+	`tss` DATETIME,
+	`tsm` DATETIME,
+	`tsn` DATETIME,
+	`tz` DATETIME,
+	`u1` INTEGER,
+	`u2` INTEGER,
+	`u4` BIGINT,
+	`u8` DECIMAL(20,0),
+	`b` BLOB
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO ParquetTypes VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+-- success. update count = 1
+-- 3/6 - 0 ----------------------------------------------------------------
+SELECT * FROM ParquetTypes ORDER BY a;
+-- success --
+a,d1,d2,d3,d4,dt,t,ts,tss,tsm,tsn,tz,u1,u2,u4,u8,b
+1,12.34,123.45,-12345678901234.5678,1234567890123456789012345678.0123456789,2001-02-03,12:34:56,2001-04-01 02:30:00,2001-02-03 04:05:06,2001-02-03 04:05:07,2001-02-03 04:05:06,2001-02-03 12:05:07,255,65535,4294967295,18446744073709551615,aabb
+2,-12.34,-0.01,0.0000,-1.0000000000,1899-12-31,00:00:00,1970-01-01 00:00:00,1969-12-31 23:59:59,1970-01-01 00:00:00,1970-01-01 00:00:00,1970-01-01 00:00:00,0,0,0,0,
+3,,,,,,,,,,,,,,,,
+-- activity count = 3
+-- 4/6 - 0 ----------------------------------------------------------------
+DROP TABLE ParquetTypes;
+-- success. update count = 0
+-- 5/6 - 0 ----------------------------------------------------------------
+
+-- keep the fraction of a second, and use a column twice
+CREATE TABLE ParquetTimes
+(
+	a  INTEGER,
+	c1 TIME(6),
+	c2 DATETIME(6),
+	c3 DATETIME(6),
+	c4 DATETIME(6),
+	b1 BLOB,
+	b2 BLOB
+);
+-- success. update count = 0
+-- 6/6 - 0 ----------------------------------------------------------------
+.import pq data/types.parquet
+-- 6/7 - 0 ----------------------------------------------------------------
+INSERT INTO ParquetTimes VALUES ({{a}}, {{t}}, {{ts}}, {{tsn}}, {{tz}}, {{b}}, {{b}});
+-- success. update count = 1
+-- 7/7 - 0 ----------------------------------------------------------------
+SELECT * FROM ParquetTimes ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,b1,b2
+1,12:34:56.123456,2001-04-01 02:30:00.123456,2001-02-03 04:05:06.123457,2001-02-03 12:05:06.500000,aabb,aabb
+2,00:00:00,1969-12-31 23:59:59.999999,1970-01-01 00:00:00,1969-12-31 23:59:59.999999,,
+3,,,,,,
+-- activity count = 3
+-- 8/7 - 0 ----------------------------------------------------------------
+DROP TABLE ParquetTimes;
+-- success. update count = 0
+-- 9/7 - 0 ----------------------------------------------------------------
+
+.close
+-- 9/8 - 0 ----------------------------------------------------------------

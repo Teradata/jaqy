@@ -35,6 +35,7 @@ import org.yuanheng.cookjson.TextJsonParser;
 import com.teradata.jaqy.Globals;
 import com.teradata.jaqy.connection.JaqyResultSetMetaData;
 import com.teradata.jaqy.interfaces.JaqyResultSet;
+import com.teradata.jaqy.resultset.TextTime;
 
 /**
  * @author  Heng Yuan
@@ -172,7 +173,7 @@ public class JsonUtils
         ResultSet rs = a.getResultSet ();
         while (rs.next ())
         {
-            Object obj = rs.getObject (2);
+            Object obj = TextTime.convert (rs.getObject (2), rs, 2);
             print (g, obj);
         }
         g.writeEnd ();
@@ -203,11 +204,6 @@ public class JsonUtils
             for (int i = 0; i < columns; ++i)
             {
                 Object obj = rs.getObject (i + 1);
-                if (obj instanceof Time)
-                {
-                    // Time does not print the fraction of a second.
-                    obj = rs.getString (i + 1);
-                }
                 if (obj != null && jsonCheck[i])
                 {
                     globals.log (Level.INFO, "Column " + (i + 1) + " is a JSON column: " + obj.getClass ());

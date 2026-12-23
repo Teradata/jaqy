@@ -23,3 +23,10 @@ pq_io_large.sql
 pq_schema_derby.sql
 sqlite_data_types.sql
 sqlserver_data_types.sql
+pq_types_duckdb.sql
+pq_types_h2.sql
+pq_types_mariadb.sql
+pq_types_mysql.sql
+pq_types_postgresql.sql
+pq_types_sqlite.sql
+pq_types_sqlserver.sql

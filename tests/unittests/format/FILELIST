@@ -7,3 +7,9 @@ table.sql
 table_scan.sql
 table_derby_data_types.sql
 table_postgresql_data_types.sql
+time_fraction_duckdb.sql
+time_fraction_h2.sql
+time_fraction_mariadb.sql
+time_fraction_mysql.sql
+time_fraction_postgresql.sql
+time_fraction_sqlserver.sql

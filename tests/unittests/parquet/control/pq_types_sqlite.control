@@ -1,0 +1,108 @@
+Jaqy Console 1.2.0
+-- 0/0 - 0 ----------------------------------------------------------------
+--------------------------------------------------------------------------
+-- import a Parquet file from another program into SQLite
+--------------------------------------------------------------------------
+.run ../common/sqlite_setup.sql
+-- Running script: ../common/sqlite_setup.sql
+-- 0/1 - 0 ----------------------------------------------------------------
+.open sqlite::memory:
+-- 0/2 - 0 ----------------------------------------------------------------
+.format csv
+-- 0/3 - 0 ----------------------------------------------------------------
+
+.import pq data/types.parquet
+-- 0/4 - 0 ----------------------------------------------------------------
+.importschema -s
+CREATE TABLE TABLENAME
+(
+	"a" INTEGER NOT NULL,
+	"d1" NUMERIC(4,2),
+	"d2" NUMERIC(9,2),
+	"d3" NUMERIC(18,4),
+	"d4" NUMERIC(38,10),
+	"dt" null,
+	"t" null,
+	"ts" null,
+	"tss" null,
+	"tsm" null,
+	"tsn" null,
+	"tz" null,
+	"u1" INTEGER,
+	"u2" INTEGER,
+	"u4" INTEGER,
+	"u8" NUMERIC(20,0),
+	"b" BLOB
+)
+-- 0/5 - 0 ----------------------------------------------------------------
+.importtable ParquetTypes
+-- Table Schema --
+CREATE TABLE ParquetTypes
+(
+	"a" INTEGER NOT NULL,
+	"d1" NUMERIC(4,2),
+	"d2" NUMERIC(9,2),
+	"d3" NUMERIC(18,4),
+	"d4" NUMERIC(38,10),
+	"dt" null,
+	"t" null,
+	"ts" null,
+	"tss" null,
+	"tsm" null,
+	"tsn" null,
+	"tz" null,
+	"u1" INTEGER,
+	"u2" INTEGER,
+	"u4" INTEGER,
+	"u8" NUMERIC(20,0),
+	"b" BLOB
+)
+-- success. update count = 0
+-- INSERTION --
+INSERT INTO ParquetTypes VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+-- success. update count = 0
+-- 2/6 - 0 ----------------------------------------------------------------
+SELECT * FROM ParquetTypes ORDER BY a;
+-- success --
+a,d1,d2,d3,d4,dt,t,ts,tss,tsm,tsn,tz,u1,u2,u4,u8,b
+1,12.34,123.45,-12345678901234.568,1.2345678901234569e+27,2001-02-03,12:34:56.123456,2001-04-01 02:30:00.123456,2001-02-03 04:05:06,2001-02-03 04:05:06.789,2001-02-03 04:05:06.123456789,2001-02-03 12:05:06.5,255,65535,4294967295,1.8446744073709552e+19,aabb
+2,-12.34,-0.01,0,-1,1899-12-31,00:00:00,1969-12-31 23:59:59.999999,1969-12-31 23:59:59,1969-12-31 23:59:59.999,1969-12-31 23:59:59.999999999,1969-12-31 23:59:59.999999,0,0,0,0,
+3,,,,,,,,,,,,,,,,
+-- activity count = 3
+-- 3/6 - 0 ----------------------------------------------------------------
+DROP TABLE ParquetTypes;
+-- success. update count = 1
+-- 4/6 - 0 ----------------------------------------------------------------
+
+-- keep the fraction of a second, and use a column twice
+CREATE TABLE ParquetTimes
+(
+	a  INTEGER,
+	c1 TIME,
+	c2 TIMESTAMP,
+	c3 TIMESTAMP,
+	c4 TIMESTAMP,
+	b1 BLOB,
+	b2 BLOB
+);
+-- success. update count = 1
+-- 5/6 - 0 ----------------------------------------------------------------
+.import pq data/types.parquet
+-- 5/7 - 0 ----------------------------------------------------------------
+INSERT INTO ParquetTimes VALUES ({{a}}, {{t}}, {{ts}}, {{tsn}}, {{tz}}, {{b}}, {{b}});
+-- success. update count = 0
+-- 6/7 - 0 ----------------------------------------------------------------
+SELECT * FROM ParquetTimes ORDER BY a;
+-- success --
+a,c1,c2,c3,c4,b1,b2
+1,12:34:56.123456,2001-04-01 02:30:00.123456,2001-02-03 04:05:06.123456789,2001-02-03 12:05:06.5,aabb,aabb
+2,00:00:00,1969-12-31 23:59:59.999999,1969-12-31 23:59:59.999999999,1969-12-31 23:59:59.999999,,
+3,,,,,,
+-- activity count = 3
+-- 7/7 - 0 ----------------------------------------------------------------
+DROP TABLE ParquetTimes;
+-- success. update count = 1
+-- 8/7 - 0 ----------------------------------------------------------------
+
+.close
+-- 8/8 - 0 ----------------------------------------------------------------

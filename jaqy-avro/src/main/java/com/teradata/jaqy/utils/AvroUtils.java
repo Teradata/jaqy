@@ -16,6 +16,7 @@
 package com.teradata.jaqy.utils;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.ByteBuffer;
 import java.sql.*;
 import java.util.ArrayList;
@@ -31,6 +32,7 @@ import org.apache.parquet.hadoop.ParquetWriter;
 
 import com.teradata.jaqy.interfaces.JaqyHelper;
 import com.teradata.jaqy.interfaces.JaqyResultSet;
+import com.teradata.jaqy.resultset.TextTime;
 import com.teradata.jaqy.schema.BasicColumnInfo;
 import com.teradata.jaqy.schema.FullColumnInfo;
 import com.teradata.jaqy.schema.ParameterInfo;
@@ -46,6 +48,8 @@ public class AvroUtils
         String  name;
         int     type;
         int     maxLength = -1;
+        int     precision;
+        int     scale;
 
         boolean nullable;
         boolean varlength;
@@ -63,9 +67,11 @@ public class AvroUtils
             case Types.TINYINT:
             case Types.SMALLINT:
             case Types.INTEGER:
-                return Schema.Type.INT;
+                // INTEGER UNSIGNED of MySQL is a Long.
+                return "java.lang.Long".equals (columnInfo.className) ? Schema.Type.LONG : Schema.Type.INT;
             case Types.BIGINT:
-                return Schema.Type.LONG;
+                // BIGINT UNSIGNED of MySQL does not fit in LONG.
+                return "java.math.BigInteger".equals (columnInfo.className) ? Schema.Type.STRING : Schema.Type.LONG;
             case Types.DECIMAL:
             case Types.NUMERIC:
             case Types.REAL:
@@ -230,11 +236,29 @@ public class AvroUtils
                 Schema.Type childType = getAvroType (columnInfo.children[0]);
                 while (rs.next ())
                 {
-                    Object o = rs.getObject (2);
+                    Object o = TextTime.convert (rs.getObject (2), rs, 2);
                     arr.add (o == null ? null : getAvroObject (o, childType, columnInfo.children[0], null));
                 }
                 rs.close ();
                 return arr;
+            }
+            case INT:
+            {
+                // AVRO only accepts Integer, not Short or Byte.
+                if (obj instanceof Number && !(obj instanceof Integer))
+                {
+                    long value = getLong ((Number)obj, avroType);
+                    if (value != (int)value)
+                        throw new IllegalArgumentException (obj + " is too large for " + avroType);
+                    return (int)value;
+                }
+                return obj;
+            }
+            case LONG:
+            {
+                if (obj instanceof Number)
+                    return getLong ((Number)obj, avroType);
+                return obj;
             }
             case DOUBLE:
             {
@@ -252,6 +276,23 @@ public class AvroUtils
             }
         }
         throw new IllegalArgumentException ("Cannot convert " + obj.getClass () + " to " + avroType);
+    }
+
+    private static long getLong (Number number, Schema.Type avroType)
+    {
+        if (number instanceof Long ||
+            number instanceof Integer ||
+            number instanceof Short ||
+            number instanceof Byte)
+            return number.longValue ();
+        try
+        {
+            return new BigDecimal (number.toString ()).longValueExact ();
+        }
+        catch (ArithmeticException | NumberFormatException ex)
+        {
+            throw new IllegalArgumentException ("Cannot convert " + number + " to " + avroType, ex);
+        }
     }
 
     public static long print (DataFileWriter<GenericRecord> writer, Schema schema, JaqyResultSet rs, SchemaInfo schemaInfo) throws Exception
@@ -443,6 +484,8 @@ public class AvroUtils
 
             columnInfo.nullable = scanColumnInfo.nullable ? ResultSetMetaData.columnNullable : ResultSetMetaData.columnNoNulls;
             columnInfo.type = scanColumnInfo.type;
+            columnInfo.precision = scanColumnInfo.precision;
+            columnInfo.scale = scanColumnInfo.scale;
 
             if (scanColumnInfo.type == Types.CHAR)
             {
@@ -481,9 +524,11 @@ public class AvroUtils
      * Get the database schema from AVRO schema
      * @param   avroSchema
      *          the AVRO schema
+     * @param   converters
+     *          the converters of the columns.
      * @return  database schema
      */
-    public static SchemaInfo getSchema (Schema avroSchema, Iterator<GenericRecord> iter)
+    public static SchemaInfo getSchema (Schema avroSchema, Iterator<GenericRecord> iter, ColumnConverter[] converters)
     {
         List<Schema.Field> fields = avroSchema.getFields ();
         int numCols = fields.size ();
@@ -493,9 +538,18 @@ public class AvroUtils
         for (Schema.Field field  : fields)
         {
             ScanColumnInfo scanColumnInfo = new ScanColumnInfo ();
+            ColumnConverter converter = converters[i];
             scanColumnInfos[i++] = scanColumnInfo;
 
             scanColumnInfo.name = field.name ();
+            if (converter != null)
+            {
+                scanColumnInfo.type = converter.getType ();
+                scanColumnInfo.precision = converter.getPrecision ();
+                scanColumnInfo.scale = converter.getScale ();
+                scanColumnInfo.nullable = field.schema ().isNullable ();
+                continue;
+            }
             doScan |= updateType (field.schema (), scanColumnInfo);
         }
         int numFields = i;
@@ -644,10 +698,7 @@ public class AvroUtils
             {
                 if (v instanceof ByteBuffer)
                 {
-                    ByteBuffer bb = (ByteBuffer) v;
-                    byte[] bytes = new byte[bb.remaining ()];
-                    bb.get (bytes);
-                    return bytes;
+                    return getBytes ((ByteBuffer)v);
                 }
                 break;
             }
@@ -681,14 +732,14 @@ public class AvroUtils
             }
             case Types.OTHER:
             {
+                // Such as UBIGINT of DuckDB.
+                if (v instanceof BigDecimal)
+                    return ((BigDecimal)v).toPlainString ();
                 if (v instanceof CharSequence)
                     return v.toString ();
                 if (v instanceof ByteBuffer)
                 {
-                    ByteBuffer bb = (ByteBuffer) v;
-                    byte[] bytes = new byte[bb.remaining ()];
-                    bb.get (bytes);
-                    return bytes;
+                    return getBytes ((ByteBuffer)v);
                 }
                 break;
             }
@@ -699,15 +750,21 @@ public class AvroUtils
                     return v.toString ();
                 if (v instanceof ByteBuffer)
                 {
-                    ByteBuffer bb = (ByteBuffer) v;
-                    byte[] bytes = new byte[bb.remaining ()];
-                    bb.get (bytes);
-                    return bytes;
+                    return getBytes ((ByteBuffer)v);
                 }
                 return v;
             }
         }
         throw new IOException ("Type mismatch: object is " + v.getClass () + ", target type is " + TypesUtils.getTypeName (paramInfo.type));
+    }
+
+    private static byte[] getBytes (ByteBuffer buffer)
+    {
+        // Do not change the position, since a column can be used twice.
+        ByteBuffer bb = buffer.duplicate ();
+        byte[] bytes = new byte[bb.remaining ()];
+        bb.get (bytes);
+        return bytes;
     }
 
     public static Object unwrapAvroObject (Object v)
@@ -716,10 +773,7 @@ public class AvroUtils
             return v.toString ();
         if (v instanceof ByteBuffer)
         {
-            ByteBuffer bb = (ByteBuffer)v;
-            byte[] bytes = new byte[bb.remaining ()];
-            bb.get (bytes);
-            return bytes;
+            return getBytes ((ByteBuffer)v);
         }
         return v;
     }

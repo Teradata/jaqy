@@ -78,6 +78,7 @@ class RowCodec
     private final static int ARRAY = 21;
     private final static int SERIALIZED = 22;
     private final static int OBJECT = 23;
+    private final static int TEXTTIME = 24;
 
     private static class Buffer extends ByteArrayOutputStream
     {
@@ -282,6 +283,12 @@ class RowCodec
             m_os.writeByte (TIME);
             m_os.writeLong (((Time)o).getTime ());
         }
+        else if (c == TextTime.class)
+        {
+            m_os.writeByte (TEXTTIME);
+            m_os.writeLong (((Time)o).getTime ());
+            writeString (o.toString ());
+        }
         else if (c == Timestamp.class)
         {
             m_os.writeByte (TIMESTAMP);
@@ -368,6 +375,8 @@ class RowCodec
                 return new Date (is.readLong ());
             case TIME:
                 return new Time (is.readLong ());
+            case TEXTTIME:
+                return new TextTime (is.readLong (), readString (is, is.readByte ()));
             case TIMESTAMP:
             {
                 Timestamp ts = new Timestamp (is.readLong ());

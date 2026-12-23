@@ -17,11 +17,15 @@ package com.teradata.jaqy.importer;
 
 import java.io.IOException;
 import java.util.Collection;
+import java.util.List;
 
+import org.apache.avro.Schema;
 import org.apache.avro.generic.GenericData;
 import org.apache.avro.generic.GenericRecord;
 import org.apache.parquet.avro.AvroParquetReader;
+import org.apache.parquet.hadoop.ParquetFileReader;
 import org.apache.parquet.hadoop.ParquetReader;
+import org.apache.parquet.schema.MessageType;
 
 import com.teradata.jaqy.JaqyInterpreter;
 import com.teradata.jaqy.connection.JaqyConnection;
@@ -33,6 +37,7 @@ import com.teradata.jaqy.path.FilePath;
 import com.teradata.jaqy.schema.ParameterInfo;
 import com.teradata.jaqy.schema.SchemaInfo;
 import com.teradata.jaqy.utils.AvroUtils;
+import com.teradata.jaqy.utils.ColumnConverter;
 import com.teradata.jaqy.utils.JaqyParquetCodecFactory;
 import com.teradata.jaqy.utils.JaqyParquetInputFile;
 import com.teradata.jaqy.utils.JaqyParquetIterator;
@@ -46,7 +51,9 @@ class ParquetImporter implements JaqyImporter
     private final JaqyConnection m_conn;
     private ParquetReader<GenericRecord> m_reader;
     private GenericRecord m_record;
+    private MessageType m_parquetSchema;
     private String[] m_exps;
+    private ColumnConverter[] m_converters;
 
     public ParquetImporter (JaqyConnection conn, Path file) throws IOException
     {
@@ -61,7 +68,15 @@ class ParquetImporter implements JaqyImporter
         {
             throw new IOException (getName () + " only supports file path.");
         }
-        m_reader = AvroParquetReader.<GenericRecord>builder (new JaqyParquetInputFile ((FilePath)file))
+        JaqyParquetInputFile inputFile = new JaqyParquetInputFile ((FilePath)file);
+        if (m_parquetSchema == null)
+        {
+            try (ParquetFileReader reader = ParquetFileReader.open (inputFile))
+            {
+                m_parquetSchema = reader.getFileMetaData ().getSchema ();
+            }
+        }
+        m_reader = AvroParquetReader.<GenericRecord>builder (inputFile)
                 .withDataModel (GenericData.get ())
                 .withCodecFactory (new JaqyParquetCodecFactory ())
                 .build ();
@@ -92,16 +107,31 @@ class ParquetImporter implements JaqyImporter
         // scanned as well.
         m_reader.close ();
         openFile (m_file);
-        SchemaInfo schema = AvroUtils.getSchema (record.getSchema (), new JaqyParquetIterator (m_reader));
+        SchemaInfo schema = AvroUtils.getSchema (record.getSchema (), new JaqyParquetIterator (m_reader), getConverters (record.getSchema ()));
         m_reader.close ();
         openFile (m_file);
         return schema;
+    }
+
+    private ColumnConverter[] getConverters (Schema schema)
+    {
+        List<Schema.Field> fields = schema.getFields ();
+        ColumnConverter[] converters = new ColumnConverter[fields.size ()];
+        for (int i = 0; i < converters.length; ++i)
+        {
+            String name = fields.get (i).name ();
+            if (m_parquetSchema.containsField (name))
+                converters[i] = ColumnConverter.getConverter (m_parquetSchema.getType (name));
+        }
+        return converters;
     }
 
     @Override
     public boolean next () throws Exception
     {
         m_record = m_reader.read ();
+        if (m_converters == null && m_record != null)
+            m_converters = getConverters (m_record.getSchema ());
         return m_record != null;
     }
 
@@ -129,9 +159,20 @@ class ParquetImporter implements JaqyImporter
 
     private Object getObject (int index, ParameterInfo paramInfo, JaqyInterpreter interpreter) throws Exception
     {
-        JaqyHelper helper = m_conn.getHelper ();
+        Object obj;
         if (m_exps == null)
-            return AvroUtils.getDbObject (m_record.get (index), paramInfo, helper);
-        return AvroUtils.getDbObject (m_record.get (m_exps[index]), paramInfo, helper);
+        {
+            obj = m_record.get (index);
+        }
+        else
+        {
+            // This has an error if there is no such column.
+            obj = m_record.get (m_exps[index]);
+            index = m_record.getSchema ().getField (m_exps[index]).pos ();
+        }
+        ColumnConverter converter = m_converters[index];
+        if (converter != null)
+            obj = converter.convert (obj, paramInfo);
+        return AvroUtils.getDbObject (obj, paramInfo, m_conn.getHelper ());
     }
 }

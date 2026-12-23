@@ -21,6 +21,7 @@ import java.sql.SQLException;
 import com.teradata.jaqy.interfaces.JaqyHelper;
 import com.teradata.jaqy.interfaces.JaqyResultSet;
 import com.teradata.jaqy.resultset.InMemoryResultSet;
+import com.teradata.jaqy.resultset.TextTime;
 import com.teradata.jaqy.utils.SortInfo;
 
 /**
@@ -124,7 +125,7 @@ public class JaqyDefaultResultSet implements JaqyResultSet
 
     public Object getObjectInternal (int column) throws SQLException
     {
-        return m_rs.getObject (column);
+        return TextTime.convert (m_rs.getObject (column), m_rs, column);
     }
 
     @Override

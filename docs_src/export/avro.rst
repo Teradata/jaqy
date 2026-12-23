@@ -36,6 +36,12 @@ Database Type to AVRO Type Mapping
 +---------------+-----------------+
 | BIGINT        | LONG            |
 +---------------+-----------------+
+| INTEGER       | LONG            |
+| UNSIGNED      |                 |
++---------------+-----------------+
+| BIGINT        | STRING          |
+| UNSIGNED      |                 |
++---------------+-----------------+
 | FLOAT         | FLOAT           |
 +---------------+-----------------+
 | DOUBLE        | DOUBLE          |
@@ -58,6 +64,8 @@ Database Type to AVRO Type Mapping
 .. note::
 
 	* DECIMAL is converted to string to preserve the precision.
+	* INTEGER UNSIGNED and BIGINT UNSIGNED are the types of MySQL and MariaDB.
+	  The largest values do not fit in INTEGER and LONG.
 	* `Array <https://docs.oracle.com/javase/8/docs/api/java/sql/Array.html>`__
 	  is in general treated as array of string types.  The primary reason is
 	  that there is no way to get the array element type in JDBC.
