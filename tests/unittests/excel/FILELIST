@@ -3,6 +3,7 @@ excel_export_2.sql
 excel_export_3.sql
 excel_export_4.sql
 excel_export_5.sql
+excel_export_sheets.sql
 excel_import_1.sql
 excel_import_2.sql
 excel_import_3.sql
@@ -15,3 +16,4 @@ excel_io_2.sql
 excel_io_3.sql
 type_datetime_mysql.sql
 type_datetime_postgresql.sql
+excel_import_blank.sql

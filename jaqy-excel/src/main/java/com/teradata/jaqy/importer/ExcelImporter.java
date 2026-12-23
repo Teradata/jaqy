@@ -165,11 +165,11 @@ public class ExcelImporter implements JaqyImporter
     @Override
     public boolean next () throws Exception
     {
-        if (m_rowIter.hasNext ())
+        while (m_rowIter.hasNext ())
         {
             m_row = m_rowIter.next ();
-            // The code below is to avoid the situation when the last row
-            // has nothing.
+            // Skip the rows that have nothing, which can be anywhere, such as
+            // the last row.
             if (!m_row.hasCell (0) || m_row.getCell (0).getText ().isEmpty ())
             {
                 if (m_numColumns < 1)
@@ -181,7 +181,7 @@ public class ExcelImporter implements JaqyImporter
                     if (m_row.hasCell (i) && m_row.getCell (i).getText ().length () > 0)
                         return true;
                 }
-                return false;
+                continue;
             }
             return true;
         }

@@ -9,7 +9,11 @@ Note that while Excel exporter supports swap option, the importer does not
 support it.
 
 The expectation is that the table should be at the top left corner.  If
-there is a header row, then that must be at row 1.
+there is a header row, then that must be at row 1.  Rows without any value are
+skipped.
+
+Only one worksheet is imported at a time.  If an export has more than one,
+import each of them using ``-i`` or ``-n``.
 
 Options
 *******
